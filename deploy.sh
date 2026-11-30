@@ -1,1 +1,25 @@
-#!/usr/bin/env bashset -euo pipefailAPP_REPO="/var/www/TiendaBellaAfrodita"JAR_SOURCE="backend/target/TiendaBellaAfrodita-0.0.1-SNAPSHOT.jar"JAR_TARGET="/opt/bella-afrodita/app.jar"SERVICE_NAME="bella-afrodita"echo "==> [1/5] Actualizando repositorio en ${APP_REPO}..."cd "${APP_REPO}"git pull origin mainecho "==> [2/5] Compilando JAR productivo (sin detener el servicio en vivo)..."./mvnw -f backend/pom.xml clean package -DskipTests -qif [[ ! -f "${JAR_SOURCE}" ]]; then    echo "ERROR: No se encontró el JAR compilado en ${JAR_SOURCE}." >&2    exit 1fiecho "==> [3/5] Deteniendo servicio ${SERVICE_NAME}..."systemctl stop "${SERVICE_NAME}"echo "==> [4/5] Instalando nuevo artefacto en ${JAR_TARGET}..."cp "${JAR_SOURCE}" "${JAR_TARGET}"chown www-data:www-data "${JAR_TARGET}"chmod 755 "${JAR_TARGET}"echo "==> [5/5] Iniciando servicio ${SERVICE_NAME} y verificando estado..."systemctl start "${SERVICE_NAME}"sleep 2if systemctl is-active --quiet "${SERVICE_NAME}"; then    echo "OK: ${SERVICE_NAME} está activo y corriendo."    systemctl --no-pager --lines=5 status "${SERVICE_NAME}"else    echo "ERROR: ${SERVICE_NAME} no logró iniciar correctamente." >&2    systemctl --no-pager --lines=20 status "${SERVICE_NAME}" || true    exit 1fi
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_DIR="/var/www/TiendaBellaAfrodita"
+JAR_SRC="$APP_DIR/backend/target/TiendaBellaAfrodita-0.0.1-SNAPSHOT.jar"
+JAR_DEST="/opt/bella-afrodita/app.jar"
+SERVICE="bella-afrodita"
+
+echo "==> [1/4] Compilando paquete de produccion..."
+cd "$APP_DIR"
+./mvnw -f backend/pom.xml clean package -DskipTests
+
+echo "==> [2/4] Actualizando JAR..."
+systemctl stop "$SERVICE"
+/bin/cp -f "$JAR_SRC" "$JAR_DEST"
+chown www-data:www-data "$JAR_DEST"
+chmod 755 "$JAR_DEST"
+
+echo "==> [3/4] Iniciando servicio $SERVICE..."
+systemctl start "$SERVICE"
+sleep 2
+
+echo "==> [4/4] Verificando estado..."
+systemctl is-active --quiet "$SERVICE" && echo "OK: $SERVICE activo y corriendo."
+systemctl status "$SERVICE" --no-pager -l | head -n 10
