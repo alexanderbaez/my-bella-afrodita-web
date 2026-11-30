@@ -28,6 +28,9 @@ public class Orden {
     @Column(name = "fecha_creacion", nullable = false, updatable = false)
     private LocalDateTime fechaCreacion;
 
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
     @Column(name = "cliente_nombre", nullable = false, length = 150)
     private String clienteNombre;
 
@@ -80,6 +83,9 @@ public class Orden {
         if (this.fechaCreacion == null) {
             this.fechaCreacion = LocalDateTime.now(ZoneId.of("America/Argentina/San_Juan"));
         }
+        if (this.fechaActualizacion == null) {
+            this.fechaActualizacion = LocalDateTime.now(ZoneId.of("America/Argentina/San_Juan"));
+        }
         if (this.estado == null) {
             this.estado = EstadoOrden.PENDIENTE;
         }
@@ -92,6 +98,11 @@ public class Orden {
         if (this.costoEnvio == null) {
             this.costoEnvio = BigDecimal.ZERO;
         }
+    }
+
+    @PreUpdate
+    public void preUpdate() {
+        this.fechaActualizacion = LocalDateTime.now(ZoneId.of("America/Argentina/San_Juan"));
     }
 
     public void addItem(OrdenItem item) {

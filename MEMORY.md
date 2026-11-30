@@ -13,7 +13,7 @@
 
 ## 2. Comandos Operativos
 - **Build:** `mvn -f backend/pom.xml clean package -DskipTests`
-- **Tests:** `mvn -f backend/pom.xml test` (suite actual: **30/30 tests en verde** en 7 clases de test contra MySQL 8 local)
+- **Tests:** `mvn -f backend/pom.xml test` (suite actual: **34/34 tests en verde** en 8 clases de test contra MySQL 8 local)
 - **Lint / Chequeo:** `mvn -f backend/pom.xml test-compile` + `node --check` sobre `backend/src/main/resources/static/js/*.js` (5/5 archivos JS sin errores de sintaxis)
 - **Deploy:** `java -jar backend/target/TiendaBellaAfrodita-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod`
 
@@ -50,10 +50,22 @@
   - `RateLimitFilter` liviano en memoria (`ConcurrentHashMap` con TTL y purga periódica) protegiendo `POST /api/auth/login` (5/min), `POST /api/ordenes` y `/api/ordenes/checkout` (10/min combinados) y `POST /api/resenas` (5/min) con `HTTP 429` en `es-AR` y cabecera `Retry-After`.
   - Estandarización horaria con `ZoneId.of("America/Argentina/San_Juan")` en `RateLimitFilter`, `ProductionConfigValidator`, `DataInitializer`, `Usuario` y `Orden`.
   - Suite ampliada a **30/30 tests en verde** con `SecurityHardeningIntegrationTest`.
+- **Spec 002 — `002-concurrencia-stock-cancelaciones` (2026-11-30, Implementada):**
+  - Concurrencia segura: `ProductoRepository.findByIdForUpdate` con `@Lock(LockModeType.PESSIMISTIC_WRITE)` sobre la fila del producto en MySQL InnoDB para evitar sobreventa en checkout simultáneo.
+  - Prevención de deadlocks: ordenamiento determinista de ítems por `productoId` ascendente previo a la adquisición de bloqueos pesimistas en `crearOrden`, `restituirStock` y `descontarStock`.
+  - Reversión transaccional total: ante stock insuficiente en cualquier ítem, se dispara `StockInsuficienteException` y rollback completo en `@Transactional`.
+  - Ciclo de cancelaciones e idempotencia: al pasar a `EstadoOrden.CANCELADO` se restituyen atómicamente las unidades al stock por talle y se reevalúa `tieneStockGeneral()`. Re-cancelar de forma consecutiva es estrictamente idempotente.
+  - Reactivación controlada: reactivar una orden cancelada hacia un estado activo revalida y descuenta stock; si no hay disponibilidad, rechaza la reactivación con `StockInsuficienteException`.
+  - Trazabilidad y auditoría: `Orden.preUpdate()` y `OrdenResponse.fechaActualizacion` sincronizados en `ZoneId.of("America/Argentina/San_Juan")`.
+  - Suite ampliada a **34/34 tests en verde** con `InventarioConcurrenciaIntegrationTest`.
 
 ## 5. Reglas de Dominio Invariables
 - **Precio Mayorista Automático:** Se activa al llevar `>= 3` unidades en el carrito; si un producto tiene `precioMayorista > 0`, se aplica ese importe; de lo contrario conserva `precioMinorista`.
-- **Integridad de Precios y Stock:** El backend recalcula subtotales, descuentos y totales desde MySQL y descuenta stock por talle dentro de `@Transactional`; si el stock disponible es menor al solicitado lanza `StockInsuficienteException`.
+- **Integridad de Precios y Stock:** El backend recalcula subtotales, descuentos y totales desde MySQL y descuenta stock por talle dentro de `@Transactional` bajo bloqueo pesimista (`findByIdForUpdate`); si el stock disponible es menor al solicitado lanza `StockInsuficienteException` provocando rollback total.
+- **Concurrencia e Idempotencia de Inventario:**
+  - Los ítems de compra y actualización se ordenan siempre por `productoId` ascendente para eliminar riesgo de deadlocks entre transacciones concurrentes.
+  - Al cancelar una orden activa (`CANCELADO`), el stock de cada variante se restituye atómicamente. Si la orden ya estaba cancelada, no se duplica la restitución.
+  - Al reactivar una orden cancelada, se valida disponibilidad física en tiempo real antes de descontar nuevamente el stock.
 - **Logística 100% Online (San Juan):** Envío en moto en San Juan (`COSTO_SAN_JUAN = $2.500`), envío nacional (`COSTO_NACIONAL = $6.500`) o cotización manual desde admin (`cotizarEnvio`). Sin local físico / boutique presencial.
 - **Política Sanitaria:** Prendas íntimas sin cambio (homologada en copy y modales).
 - **Moderación de Reseñas:** Toda reseña pública ingresa con `aprobada=false` y `destacadaHome=false`; al desaprobarse se quita automáticamente de portada.
@@ -65,6 +77,8 @@
 - **Exclusión de `static/images/**` en el JAR (`pom.xml`):** Mantiene liviano el paquete desplegable sirviendo imágenes desde disco externo en producción (`/opt/bella-afrodita/images`).
 - **Rate Limiting en memoria (`ConcurrentHashMap` + purga TTL perezosa):** Se descartó Redis/Bucket4j para evitar consumo adicional de RAM y servicios extra en VPS single-node; `RateLimitFilter` se registra únicamente dentro de `SecurityFilterChain` (deshabilitando auto-registro de servlet vía `FilterRegistrationBean`) inmediatamente después de `CorsFilter`.
 - **Perfiles `dev` vs `prod` con `ProductionConfigValidator` fail-fast:** Se separó `application-dev.properties` (fallbacks locales para desarrollo/tests) de `application-prod.properties` (cero credenciales embebidas), validando obligatoriamente en arranque de `prod` que existan `DB_URL`, `DB_USER`, `DB_PASSWORD`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` y `CORS_ALLOWED_ORIGINS` sin `*`.
+- **Locking pesimista (`PESSIMISTIC_WRITE`) vs optimista (`@Version`):** Para variantes de productos embebidas en columnas JSON con alta contención en promociones y últimas unidades, el bloqueo pesimista en MySQL InnoDB (`SELECT ... FOR UPDATE`) garantiza consistencia estricta en ráfagas sin sobrecargar el pool HikariCP con bucles de reintentos por `OptimisticLockException`.
+- **Orden determinista de locks por `productoId` ascendente:** Previene interbloqueos cruzados (deadlocks en MySQL) cuando dos clientes compran simultáneamente múltiples productos en orden inverso.
 
 ## 7. Aprendizajes y Errores a Evitar
 - **Orden en `SecurityConfig`:** `/admin.html` y `/js/admin.js` deben declararse **antes** de `/js/**`, `RateLimitFilter` debe ir después de `CorsFilter` (con `FilterRegistrationBean.setEnabled(false)` para evitar doble registro), y los endpoints públicos deben permitir explícitamente `HttpMethod.HEAD`.
@@ -82,5 +96,4 @@
 - **Tests en Windows / Maven:** Ejecutar con `mvn -f backend/pom.xml test` teniendo el servicio MySQL local activo en `127.0.0.1:3306`.
 
 ## 8. Próximos Pasos (Backlog Priorizado)
-1. **Concurrencia de Stock y Restitución al Cancelar Órdenes (`002-concurrencia-stock-cancelaciones`):** Evitar race conditions al descontar variantes en checkout simultáneo y restituir stock automáticamente cuando una orden pasa a `CANCELADA`.
-2. **Aislamiento de Suite de Tests y Cobertura de APIs (`003-aislamiento-tests-y-cobertura`):** Separar configuración/BD de tests (perfil `test`) para no tocar la BD de desarrollo y sumar tests de integración para `ResenaController`, `ProductoController` y `FileUploadController`.
+1. **Aislamiento de Suite de Tests y Cobertura de APIs (`003-aislamiento-tests-y-cobertura`):** Separar configuración/BD de tests (perfil `test`) para no tocar la BD de desarrollo y sumar tests de integración para `ResenaController`, `ProductoController` y `FileUploadController`.

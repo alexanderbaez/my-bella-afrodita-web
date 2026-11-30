@@ -28,6 +28,25 @@ public enum EstadoOrden {
                 return estado;
             }
         }
+        if ("CANCELADA".equals(normalizado)) {
+            return CANCELADO;
+        }
+        if ("CONFIRMADA".equals(normalizado) || "CONFIRMADO".equals(normalizado)) {
+            return PAGADO;
+        }
+        if ("PREPARANDO".equals(normalizado) || "PREPARACION".equals(normalizado)) {
+            return EN_PREPARACION;
+        }
+        if ("ENVIADA".equals(normalizado)) {
+            return ENVIADO;
+        }
+        if ("ENTREGADA".equals(normalizado)) {
+            return ENTREGADO;
+        }
         return PENDIENTE_COTIZACION;
+    }
+
+    public boolean esCancelado() {
+        return this == CANCELADO;
     }
 }

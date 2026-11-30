@@ -20,7 +20,10 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
@@ -88,11 +91,15 @@ public class OrdenService {
         BigDecimal subtotalCalculado = BigDecimal.ZERO;
         BigDecimal totalCalculado = BigDecimal.ZERO;
 
-        for (CheckoutItemRequest itemReq : request.getItems()) {
+        // Ordenar ítems por productoId ascendente para evitar deadlocks entre transacciones concurrentes
+        List<CheckoutItemRequest> itemsOrdenados = new ArrayList<>(request.getItems());
+        itemsOrdenados.sort(Comparator.comparing(CheckoutItemRequest::getProductoId));
+
+        for (CheckoutItemRequest itemReq : itemsOrdenados) {
             int cantidad = itemReq.getCantidad() != null && itemReq.getCantidad() > 0 ? itemReq.getCantidad() : 1;
 
-            // Consultar producto real en BD para evitar manipulación de precios
-            Producto producto = productoRepository.findById(itemReq.getProductoId())
+            // Consultar producto real en BD bajo bloqueo pesimista para evitar sobreventa concurrente
+            Producto producto = productoRepository.findByIdForUpdate(itemReq.getProductoId())
                     .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado con ID: " + itemReq.getProductoId()));
 
             String talleSolicitado = itemReq.getTalle() != null && !itemReq.getTalle().isBlank()
@@ -174,12 +181,114 @@ public class OrdenService {
 
     @Transactional
     public OrdenResponse actualizarEstado(Long ordenId, EstadoOrden nuevoEstado) {
+        if (nuevoEstado == null) {
+            throw new IllegalArgumentException("El nuevo estado no puede ser nulo.");
+        }
+
         Orden orden = ordenRepository.findById(ordenId)
                 .orElseThrow(() -> new IllegalArgumentException("Orden no encontrada con ID: " + ordenId));
 
+        EstadoOrden estadoAnterior = orden.getEstado();
+        // Idempotencia estricta: si el estado no cambia, retornar sin mutaciones
+        if (estadoAnterior == nuevoEstado) {
+            return mapearAResponse(orden, null);
+        }
+
+        // 1. Transición hacia CANCELADO desde un estado activo -> Restituir stock atómicamente
+        if (nuevoEstado == EstadoOrden.CANCELADO && estadoAnterior != EstadoOrden.CANCELADO) {
+            restituirStock(orden);
+        }
+        // 2. Reactivación desde CANCELADO hacia un estado activo -> Validar y volver a descontar stock
+        else if (estadoAnterior == EstadoOrden.CANCELADO && nuevoEstado != EstadoOrden.CANCELADO) {
+            descontarStock(orden);
+        }
+
         orden.setEstado(nuevoEstado);
+        orden.setFechaActualizacion(LocalDateTime.now(ZoneId.of("America/Argentina/San_Juan")));
         Orden actualizada = ordenRepository.save(orden);
         return mapearAResponse(actualizada, null);
+    }
+
+    private void restituirStock(Orden orden) {
+        if (orden.getItems() == null || orden.getItems().isEmpty()) {
+            return;
+        }
+
+        // Ordenar por productoId ascendente para evitar deadlocks entre transacciones concurrentes
+        List<OrdenItem> itemsOrdenados = new ArrayList<>(orden.getItems());
+        itemsOrdenados.sort(Comparator.comparing(OrdenItem::getProductoId));
+
+        for (OrdenItem item : itemsOrdenados) {
+            if (item.getProductoId() == null) continue;
+            int cantidad = item.getCantidad() != null && item.getCantidad() > 0 ? item.getCantidad() : 1;
+            String talleSolicitado = item.getTalle() != null && !item.getTalle().isBlank()
+                    ? item.getTalle().trim()
+                    : "Único";
+
+            Producto producto = productoRepository.findByIdForUpdate(item.getProductoId()).orElse(null);
+            if (producto != null) {
+                if (producto.getVariantes() != null && !producto.getVariantes().isEmpty()) {
+                    ProductoVarianteDto variante = producto.getVariantes().stream()
+                            .filter(v -> v.getTalle() != null && v.getTalle().equalsIgnoreCase(talleSolicitado))
+                            .findFirst()
+                            .orElse(null);
+
+                    if (variante != null) {
+                        int stockActual = variante.getStock() != null ? variante.getStock() : 0;
+                        variante.setStock(stockActual + cantidad);
+                    } else {
+                        producto.addVariante(ProductoVarianteDto.builder()
+                                .talle(talleSolicitado)
+                                .stock(cantidad)
+                                .build());
+                    }
+                }
+                producto.setStock(producto.tieneStockGeneral());
+                productoRepository.save(producto);
+            }
+        }
+    }
+
+    private void descontarStock(Orden orden) {
+        if (orden.getItems() == null || orden.getItems().isEmpty()) {
+            return;
+        }
+
+        // Ordenar por productoId ascendente para evitar deadlocks entre transacciones concurrentes
+        List<OrdenItem> itemsOrdenados = new ArrayList<>(orden.getItems());
+        itemsOrdenados.sort(Comparator.comparing(OrdenItem::getProductoId));
+
+        for (OrdenItem item : itemsOrdenados) {
+            if (item.getProductoId() == null) continue;
+            int cantidad = item.getCantidad() != null && item.getCantidad() > 0 ? item.getCantidad() : 1;
+            String talleSolicitado = item.getTalle() != null && !item.getTalle().isBlank()
+                    ? item.getTalle().trim()
+                    : "Único";
+
+            Producto producto = productoRepository.findByIdForUpdate(item.getProductoId())
+                    .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado con ID: " + item.getProductoId()));
+
+            if (producto.getVariantes() != null && !producto.getVariantes().isEmpty()) {
+                ProductoVarianteDto variante = producto.getVariantes().stream()
+                        .filter(v -> v.getTalle() != null && v.getTalle().equalsIgnoreCase(talleSolicitado))
+                        .findFirst()
+                        .orElse(null);
+
+                if (variante != null) {
+                    int stockDisponible = variante.getStock() != null ? variante.getStock() : 0;
+                    if (stockDisponible < cantidad) {
+                        throw new StockInsuficienteException(
+                                "No es posible reactivar la orden: Stock insuficiente para el producto '" + producto.getNombre() +
+                                "' en talle '" + talleSolicitado + "'. Disponibles: " + stockDisponible +
+                                ", solicitados: " + cantidad + "."
+                        );
+                    }
+                    variante.setStock(stockDisponible - cantidad);
+                }
+            }
+            producto.setStock(producto.tieneStockGeneral());
+            productoRepository.save(producto);
+        }
     }
 
     @Transactional
@@ -293,6 +402,7 @@ public class OrdenService {
                 .id(orden.getId())
                 .codigoSeguimiento(orden.getCodigoSeguimiento())
                 .fechaCreacion(orden.getFechaCreacion())
+                .fechaActualizacion(orden.getFechaActualizacion())
                 .clienteNombre(orden.getClienteNombre())
                 .clienteTelefono(orden.getClienteTelefono())
                 .clienteEmail(orden.getClienteEmail())

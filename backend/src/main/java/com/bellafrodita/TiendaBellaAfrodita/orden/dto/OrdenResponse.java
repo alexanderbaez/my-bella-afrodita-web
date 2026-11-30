@@ -19,6 +19,7 @@ public class OrdenResponse {
     private Long id;
     private String codigoSeguimiento;
     private LocalDateTime fechaCreacion;
+    private LocalDateTime fechaActualizacion;
     private String clienteNombre;
     private String clienteTelefono;
     private String clienteEmail;
