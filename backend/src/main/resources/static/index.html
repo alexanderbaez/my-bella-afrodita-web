@@ -115,15 +115,61 @@
                                 Precios Mayoristas x3 <i class="fas fa-chevron-down ms-1" aria-hidden="true"></i>
                             </a>
                         </div>
+
+                        <!-- Selector Interactivo de 3 Escenas del Lookbook -->
+                        <div class="ba-hero-tabs-wrap">
+                            <span class="ba-hero-tabs-label">Explorá los looks destacados</span>
+                            <div class="ba-hero-tabs" id="ba-hero-tabs" role="tablist" aria-label="Escenas del lookbook">
+                                <button type="button" class="ba-hero-tab-pill active" role="tab" aria-selected="true" data-scene="0" onclick="cambiarEscenaHero(0)">
+                                    Encaje &amp; Seducción
+                                </button>
+                                <button type="button" class="ba-hero-tab-pill" role="tab" aria-selected="false" data-scene="1" onclick="cambiarEscenaHero(1)">
+                                    Confort Segunda Piel
+                                </button>
+                                <button type="button" class="ba-hero-tab-pill" role="tab" aria-selected="false" data-scene="2" onclick="cambiarEscenaHero(2)">
+                                    Esenciales &amp; Detalles
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Columna Derecha: Fotografía Editorial 4:5 + Tarjeta Flotante Sutil -->
+                    <!-- Columna Derecha: Lookbook Interactivo 4:5 + Hotspots + Tilt 3D -->
                     <div class="ba-hero-media">
-                        <div class="ba-hero-frame">
-                            <img src="./images/session-Conjuntos.jpg" alt="Colección de Lencería Mi Bella Afrodita en San Juan" class="ba-hero-img" fetchpriority="high" decoding="async">
-                            <div class="ba-hero-float-card">
-                                <i class="fas fa-motorcycle" aria-hidden="true"></i>
-                                <span>Envíos discretos en el día &bull; San Juan</span>
+                        <div class="ba-hero-frame" id="ba-hero-stage" aria-live="polite">
+                            <img src="./images/session-Conjuntos.jpg" alt="Encaje y Seducción — Lencería Mi Bella Afrodita" class="ba-hero-img" id="ba-hero-img" fetchpriority="high" decoding="async">
+                            <div class="ba-hero-sheen" id="ba-hero-sheen" aria-hidden="true"></div>
+
+                            <!-- Indicador sutil de escena arriba -->
+                            <div class="ba-hero-scene-badge" id="ba-hero-scene-badge">
+                                <span class="ba-hero-scene-dot" aria-hidden="true"></span>
+                                <span id="ba-hero-scene-name">Encaje &amp; Seducción</span>
+                            </div>
+
+                            <!-- Controles discretos Prev / Next -->
+                            <button type="button" class="ba-hero-nav-btn ba-hero-nav-prev" onclick="navegarEscenaHero(-1)" aria-label="Look anterior">
+                                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="ba-hero-nav-btn ba-hero-nav-next" onclick="navegarEscenaHero(1)" aria-label="Siguiente look">
+                                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                            </button>
+
+                            <!-- Hotspots pulsantes ("Comprá el Look") -->
+                            <div class="ba-hero-hotspots" id="ba-hero-hotspots"></div>
+
+                            <!-- Tarjeta flotante Glassmorphism del Hotspot activo -->
+                            <div class="ba-hotspot-card d-none" id="ba-hero-hotspot-card" role="dialog" aria-label="Detalle de prenda del look" aria-hidden="true"></div>
+
+                            <!-- Barra inferior: Progreso de escenas + envío San Juan -->
+                            <div class="ba-hero-bottom-bar">
+                                <div class="ba-hero-dots" id="ba-hero-dots" role="tablist" aria-label="Indicadores de look">
+                                    <button type="button" class="ba-hero-dot active" data-scene="0" onclick="cambiarEscenaHero(0)" aria-label="Ver look 1: Encaje y Seducción"></button>
+                                    <button type="button" class="ba-hero-dot" data-scene="1" onclick="cambiarEscenaHero(1)" aria-label="Ver look 2: Confort Segunda Piel"></button>
+                                    <button type="button" class="ba-hero-dot" data-scene="2" onclick="cambiarEscenaHero(2)" aria-label="Ver look 3: Esenciales y Detalles"></button>
+                                </div>
+                                <div class="ba-hero-float-card">
+                                    <i class="fas fa-motorcycle" aria-hidden="true"></i>
+                                    <span>Envíos discretos en el día &bull; San Juan</span>
+                                </div>
                             </div>
                         </div>
                     </div>

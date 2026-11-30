@@ -35,3 +35,8 @@ build/
 ### Runtime Assets ###
 thumbnails/
 uploads/
+
+### Local Deploy & Secrets (NUNCA versionar) ###
+deploy.ps1
+.env
+.env.*

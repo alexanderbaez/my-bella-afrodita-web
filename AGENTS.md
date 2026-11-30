@@ -15,7 +15,10 @@
 - **Compilar / Build:** `mvn -f backend/pom.xml clean package -DskipTests` (alternativa wrapper: `.\backend\mvnw.cmd -f backend\pom.xml clean package -DskipTests`)
 - **Ejecutar suite de tests:** `mvn -f backend/pom.xml test` (requiere MySQL local activo en `127.0.0.1:3306/bella_afrodita_db`)
 - **Chequeo estático / Lint:** `mvn -f backend/pom.xml test-compile` para Java y `node --check <archivo.js>` sobre `backend/src/main/resources/static/js/*.js` (no hay ESLint/Checkstyle configurado).
-- **Despliegue (solo bajo autorización explícita):** `java -jar backend/target/TiendaBellaAfrodita-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod` (con variables de entorno `DB_URL`, `DB_USER`, `DB_PASSWORD`, `APP_BASE_URL`, `UPLOAD_DIR`, `STATIC_IMAGES_DIR`, `THUMBNAILS_DIR`).
+- **Despliegue (solo bajo autorización explícita):**
+  - Automatizado en 1 comando desde Windows: `.\deploy.ps1 "mensaje de commit"` (copia local ignorada por Git creada a partir de `deploy.ps1.example`, que hace commit/push a `origin/main` y ejecuta `/var/www/TiendaBellaAfrodita/deploy.sh` en el VPS vía SSH).
+  - **Recordatorio obligatorio antes de desplegar:** Si el cambio agrega columnas o modifica tipos en entidades JPA, ejecutar primero el script `ALTER TABLE` correspondiente en el MySQL de producción antes de lanzar `.\deploy.ps1`, ya que `prod` arranca con `spring.jpa.hibernate.ddl-auto=validate`.
+  - Arranque manual del JAR: `java -jar backend/target/TiendaBellaAfrodita-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod` (con variables de entorno `DB_URL`, `DB_USER`, `DB_PASSWORD`, `APP_BASE_URL`, `UPLOAD_DIR`, `STATIC_IMAGES_DIR`, `THUMBNAILS_DIR`).
 
 ## 3. Convenciones de Código e Idioma
 - **Modelo de Acceso (Single-Tenant con Roles — RBAC):** El proyecto es **single-tenant** (una única tienda). La seguridad se basa en autenticación por sesión HTTP (`DaoAuthenticationProvider` + `BCryptPasswordEncoder`) y roles (`ROLE_ADMIN`, `ROLE_CLIENTE`), siguiendo `.agents/skills/role-security/SKILL.md`. Todo endpoint de administración (`/api/admin/**`, `/api/productos` mutaciones, `/api/ordenes` listado/gestión, `/api/resenas/admin/**`, `/api/upload/**`, `/admin.html`, `/js/admin.js`) debe permanecer estrictamente protegido con `hasRole("ADMIN")`.

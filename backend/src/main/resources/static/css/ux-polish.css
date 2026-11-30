@@ -2535,3 +2535,420 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
     padding: 40px 0 24px !important;
 }
 
+/* ---------- 16. PORTADA INTERACTIVA LOOKBOOK (SPEC 010 — HOTSPOTS & TILT 3D) ---------- */
+
+/* 16.1 Selector de 3 píldoras de colección (#ba-hero-tabs) */
+.ba-hero-tabs-wrap {
+    margin-top: 12px;
+    width: 100%;
+}
+
+.ba-hero-tabs-label {
+    display: block;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.ba-hero-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ba-hero-tab-pill {
+    min-height: 40px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-control);
+    background-color: var(--bg-white);
+    color: var(--text-taupe);
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background-color var(--dur-base) var(--ease-out),
+                color var(--dur-base) var(--ease-out),
+                border-color var(--dur-base) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out);
+}
+
+.ba-hero-tab-pill:hover {
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+    background-color: var(--bg-rose-subtle);
+}
+
+.ba-hero-tab-pill.active {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .ba-hero-tab-pill {
+    background-color: var(--surface-elevated);
+    color: var(--text-taupe);
+    border-color: var(--border-control);
+}
+
+[data-theme="dark"] .ba-hero-tab-pill:hover {
+    border-color: var(--gold-champagne);
+    color: var(--gold-champagne);
+}
+
+[data-theme="dark"] .ba-hero-tab-pill.active {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: #FFFFFF;
+}
+
+/* 16.2 Escenario Lookbook 3D + Reflejo de Luz GPU-Accelerated */
+.ba-hero-frame {
+    will-change: transform;
+    transition: transform 0.25s var(--ease-out);
+    transform-style: preserve-3d;
+}
+
+.ba-hero-img {
+    transition: opacity 0.24s var(--ease-out), transform 0.35s var(--ease-out);
+    will-change: opacity, transform;
+}
+
+.ba-hero-img.is-switching {
+    opacity: 0.28;
+    transform: scale(1.03);
+}
+
+.ba-hero-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s var(--ease-out);
+    background: radial-gradient(
+        circle 220px at var(--sheen-x, 50%) var(--sheen-y, 50%),
+        rgba(255, 250, 245, 0.22),
+        transparent 70%
+    );
+    z-index: 2;
+}
+
+/* Badge superior de escena */
+.ba-hero-scene-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(17, 14, 16, 0.62);
+    color: #FAF7F4;
+    border: 1px solid rgba(223, 192, 138, 0.42);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.ba-hero-scene-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #DFC08A;
+}
+
+/* Botones discretos Prev / Next sobre la imagen */
+.ba-hero-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(223, 192, 138, 0.45);
+    background: rgba(17, 14, 16, 0.48);
+    color: #FAF7F4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background-color var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.ba-hero-nav-btn:hover {
+    background: rgba(110, 24, 47, 0.88);
+    color: #FFFFFF;
+}
+
+.ba-hero-nav-prev { left: 10px; }
+.ba-hero-nav-next { right: 10px; }
+
+/* 16.3 Hotspots Pulsantes (44x44px accesible) */
+.ba-hero-hotspots {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.ba-hotspot-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.ba-hotspot-core {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #FAF7F4;
+    border: 2.5px solid #6E182F;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.ba-hotspot-pin:hover .ba-hotspot-core,
+.ba-hotspot-pin.is-active .ba-hotspot-core {
+    transform: scale(1.22);
+    background-color: #DFC08A;
+}
+
+.ba-hotspot-ring {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(250, 247, 244, 0.85);
+    animation: baHotspotPulse 2.1s ease-out infinite;
+}
+
+@keyframes baHotspotPulse {
+    0% {
+        transform: scale(0.75);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1.55);
+        opacity: 0;
+    }
+}
+
+/* 16.4 Tarjeta Flotante Glassmorphism ("Comprá el Look") */
+.ba-hotspot-card {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 72px;
+    z-index: 7;
+    border-radius: 12px;
+    padding: 12px;
+    background: rgba(250, 247, 244, 0.92);
+    color: #1F1A1C;
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 14px 36px rgba(17, 14, 16, 0.24);
+    animation: baHotspotReveal 0.2s var(--ease-out);
+}
+
+@keyframes baHotspotReveal {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+[data-theme="dark"] .ba-hotspot-card {
+    background: rgba(27, 22, 25, 0.92);
+    color: #F6EFEA;
+    border-color: rgba(223, 192, 138, 0.42);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.ba-hotspot-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.72;
+}
+
+.ba-hotspot-close:hover {
+    opacity: 1;
+}
+
+.ba-hotspot-card-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 20px;
+}
+
+.ba-hotspot-thumb {
+    width: 62px;
+    height: 82px;
+    border-radius: 8px;
+    object-fit: cover;
+    object-position: center top;
+    flex-shrink: 0;
+    border: 1px solid var(--border-subtle);
+}
+
+.ba-hotspot-meta {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.ba-hotspot-eyebrow {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+}
+
+.ba-hotspot-title {
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 2px 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ba-hotspot-price {
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ba-hotspot-wholesale {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--color-secondary);
+    margin-bottom: 6px;
+}
+
+[data-theme="dark"] .ba-hotspot-wholesale {
+    color: var(--gold-champagne);
+}
+
+.ba-hotspot-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background-color: var(--color-secondary);
+    color: #FFFFFF !important;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.ba-hotspot-cta:hover {
+    background-color: var(--color-secondary-hover);
+    color: #FFFFFF !important;
+}
+
+/* 16.5 Barra inferior de progreso + envío San Juan */
+.ba-hero-bottom-bar {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ba-hero-bottom-bar .ba-hero-float-card {
+    position: static;
+    width: 100%;
+}
+
+.ba-hero-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ba-hero-dot {
+    width: 24px;
+    height: 4px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(250, 247, 244, 0.45);
+    cursor: pointer;
+    transition: width var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+}
+
+.ba-hero-dot.active {
+    width: 40px;
+    background: #DFC08A;
+}
+
+@media (max-width: 575.98px) {
+    .ba-hero-tabs {
+        gap: 6px;
+    }
+
+    .ba-hero-tab-pill {
+        flex: 1 1 auto;
+        font-size: 0.7rem;
+        padding: 6px 10px;
+    }
+
+    .ba-hero-nav-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .ba-hotspot-card {
+        bottom: 68px;
+        padding: 10px;
+    }
+}
+

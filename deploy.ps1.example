@@ -1,0 +1,32 @@
+param(
+    [Parameter(Mandatory = $true, Position = 0)]
+    [ValidateNotNullOrEmpty()]
+    [string]$Mensaje
+)
+
+$ErrorActionPreference = "Stop"
+
+# Reemplazar por el usuario e IP real de tu VPS en tu copia local deploy.ps1 (ignorada por Git)
+$VPS_HOST = "root@REEMPLAZAR_IP_VPS"
+
+if ($VPS_HOST -eq "root@REEMPLAZAR_IP_VPS") {
+    Write-Error "Configurá primero tu IP real en `$VPS_HOST dentro de deploy.ps1 antes de desplegar."
+    exit 1
+}
+
+Write-Host "==> Verificando cambios locales en Git..." -ForegroundColor Cyan
+$cambios = git status --porcelain
+if ($cambios) {
+    Write-Host "==> Haciendo commit y push a origin/main..." -ForegroundColor Cyan
+    git add .
+    git commit -m "$Mensaje"
+    git push origin main
+} else {
+    Write-Host "==> Sin cambios pendientes locales; sincronizando origin/main..." -ForegroundColor Yellow
+    git push origin main
+}
+
+Write-Host "==> Ejecutando despliegue remoto en $VPS_HOST..." -ForegroundColor Cyan
+ssh $VPS_HOST "sed -i 's/\r$//' /var/www/TiendaBellaAfrodita/deploy.sh && chmod +x /var/www/TiendaBellaAfrodita/deploy.sh && /var/www/TiendaBellaAfrodita/deploy.sh"
+
+Write-Host "==> Despliegue completado con éxito." -ForegroundColor Green

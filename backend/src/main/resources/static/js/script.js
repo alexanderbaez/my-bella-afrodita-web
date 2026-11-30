@@ -167,6 +167,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 1. CARGA DE PRENDAS DESTACADAS EN PORTADA (SI EXISTE EL CONTENEDOR EN INDEX.HTML)
     cargarDestacadosInicio();
 
+    // 1.05 LOOKBOOK INTERACTIVO EN HERO DE PORTADA (SPEC 010)
+    inicializarLookbookHero();
+
     // 1.1 CARGA DE RESEÑAS DESTACADAS DE CLIENTAS
     cargarResenasDestacadas();
 
@@ -2204,3 +2207,327 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 150);
     });
 });
+
+// ==========================================================================
+// LOOKBOOK INTERACTIVO DE PORTADA (3 ESCENAS + HOTSPOTS + TILT 3D — SPEC 010)
+// ==========================================================================
+let heroEscenaActiva = 0;
+let heroHotspotAbiertoIdx = -1;
+
+const HERO_ESCENAS = [
+    {
+        id: 'encaje',
+        titulo: 'Encaje & Seducción',
+        categoriaFallback: 'CONJUNTOS',
+        imagen: './images/session-Conjuntos.jpg',
+        alt: 'Encaje y Seducción — Lencería Mi Bella Afrodita',
+        hotspots: [
+            { top: '38%', left: '54%', label: 'Ver conjunto principal del look', producto: null },
+            { top: '66%', left: '42%', label: 'Ver detalle de encaje', producto: null }
+        ]
+    },
+    {
+        id: 'confort',
+        titulo: 'Confort Segunda Piel',
+        categoriaFallback: 'CONJUNTOS',
+        imagen: './images/session-Conjuntos.jpg',
+        alt: 'Confort Segunda Piel — Lencería Mi Bella Afrodita',
+        hotspots: [
+            { top: '42%', left: '48%', label: 'Ver prenda segunda piel', producto: null }
+        ]
+    },
+    {
+        id: 'esenciales',
+        titulo: 'Esenciales & Detalles',
+        categoriaFallback: 'BOMBACHAS',
+        imagen: './images/session-bombis.jpg',
+        alt: 'Esenciales y Detalles — Lencería Mi Bella Afrodita',
+        hotspots: [
+            { top: '46%', left: '52%', label: 'Ver bombacha destacada', producto: null },
+            { top: '64%', left: '38%', label: 'Ver esencial del look', producto: null }
+        ]
+    }
+];
+
+function esTextoConfortSegundaPiel(prod) {
+    const txt = `${prod.nombre || ''} ${prod.descripcion || ''}`.toLowerCase();
+    return txt.includes('top') || txt.includes('seamless') || txt.includes('sin costura') || txt.includes('algod') || txt.includes('microfibra');
+}
+
+function enlazarProductosAEscenasHero(productos) {
+    if (!Array.isArray(productos) || productos.length === 0) return;
+
+    const conFoto = productos.filter(p => p && p.stock !== false && Array.isArray(p.imagenes) && p.imagenes.length > 0);
+    const pool = conFoto.length > 0 ? conFoto : productos;
+
+    const conjuntos = pool.filter(p => (p.categoria || '').toLowerCase().includes('conjunto'));
+    const confort = pool.filter(esTextoConfortSegundaPiel);
+    const bombachas = pool.filter(p => (p.categoria || '').toLowerCase().includes('bombacha'));
+
+    // Escena 0: Encaje & Seducción (Conjuntos)
+    const pEncaje1 = conjuntos[0] || pool[0] || null;
+    const pEncaje2 = conjuntos[1] || bombachas[0] || pool[1] || null;
+    if (pEncaje1) {
+        HERO_ESCENAS[0].imagen = normalizarUrlImagen(pEncaje1.imagenes?.[0]) || HERO_ESCENAS[0].imagen;
+        HERO_ESCENAS[0].hotspots[0].producto = pEncaje1;
+        HERO_ESCENAS[0].hotspots[0].label = `Ver ${pEncaje1.nombre}`;
+    }
+    if (pEncaje2 && HERO_ESCENAS[0].hotspots[1]) {
+        HERO_ESCENAS[0].hotspots[1].producto = pEncaje2;
+        HERO_ESCENAS[0].hotspots[1].label = `Ver ${pEncaje2.nombre}`;
+    } else {
+        HERO_ESCENAS[0].hotspots = HERO_ESCENAS[0].hotspots.slice(0, 1);
+    }
+
+    // Escena 1: Confort Segunda Piel (Tops / Sin costura / Conjuntos alternativos)
+    const pConfort = confort.find(p => !pEncaje1 || p.id !== pEncaje1.id) || conjuntos[2] || pool[2] || pool[0] || null;
+    if (pConfort) {
+        HERO_ESCENAS[1].imagen = normalizarUrlImagen(pConfort.imagenes?.[0]) || HERO_ESCENAS[1].imagen;
+        HERO_ESCENAS[1].hotspots[0].producto = pConfort;
+        HERO_ESCENAS[1].hotspots[0].label = `Ver ${pConfort.nombre}`;
+    }
+
+    // Escena 2: Esenciales & Detalles (Bombachas / Less)
+    const pBombacha1 = bombachas[0] || pool[3] || pool[0] || null;
+    const pBombacha2 = bombachas[1] || pool[4] || null;
+    if (pBombacha1) {
+        HERO_ESCENAS[2].imagen = normalizarUrlImagen(pBombacha1.imagenes?.[0]) || HERO_ESCENAS[2].imagen;
+        HERO_ESCENAS[2].hotspots[0].producto = pBombacha1;
+        HERO_ESCENAS[2].hotspots[0].label = `Ver ${pBombacha1.nombre}`;
+    }
+    if (pBombacha2 && HERO_ESCENAS[2].hotspots[1]) {
+        HERO_ESCENAS[2].hotspots[1].producto = pBombacha2;
+        HERO_ESCENAS[2].hotspots[1].label = `Ver ${pBombacha2.nombre}`;
+    } else {
+        HERO_ESCENAS[2].hotspots = HERO_ESCENAS[2].hotspots.slice(0, 1);
+    }
+}
+
+function renderizarHotspotsEscena(escena) {
+    const mount = document.getElementById('ba-hero-hotspots');
+    if (!mount) return;
+
+    const esPunteroFino = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    mount.innerHTML = escena.hotspots.map((h, idx) => `
+        <button type="button"
+                class="ba-hotspot-pin"
+                style="top: ${h.top}; left: ${h.left};"
+                data-hotspot-idx="${idx}"
+                aria-label="${(h.label || 'Ver prenda del look').replace(/"/g, '&quot;')}"
+                aria-expanded="false">
+            <span class="ba-hotspot-ring" aria-hidden="true"></span>
+            <span class="ba-hotspot-core" aria-hidden="true"></span>
+        </button>
+    `).join('');
+
+    mount.querySelectorAll('.ba-hotspot-pin').forEach(btn => {
+        const idx = Number(btn.dataset.hotspotIdx);
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (heroHotspotAbiertoIdx === idx) {
+                cerrarHotspotHero();
+            } else {
+                abrirHotspotHero(idx);
+            }
+        });
+        if (esPunteroFino) {
+            btn.addEventListener('mouseenter', () => {
+                abrirHotspotHero(idx);
+            });
+        }
+    });
+}
+
+function abrirHotspotHero(idx) {
+    const escena = HERO_ESCENAS[heroEscenaActiva];
+    const card = document.getElementById('ba-hero-hotspot-card');
+    if (!escena || !card || !escena.hotspots[idx]) return;
+
+    const hotspot = escena.hotspots[idx];
+    const prod = hotspot.producto;
+    heroHotspotAbiertoIdx = idx;
+
+    document.querySelectorAll('.ba-hotspot-pin').forEach(pin => {
+        const activo = Number(pin.dataset.hotspotIdx) === idx;
+        pin.classList.toggle('is-active', activo);
+        pin.setAttribute('aria-expanded', activo ? 'true' : 'false');
+    });
+
+    const thumb = prod && prod.imagenes && prod.imagenes.length > 0
+        ? normalizarUrlImagen(prod.imagenes[0])
+        : escena.imagen;
+    const nombre = prod ? prod.nombre : escena.titulo;
+    const precioMin = prod && prod.precioMinorista
+        ? `$${Number(prod.precioMinorista).toLocaleString('es-AR')}`
+        : 'Consultar precio';
+    const precioMayHtml = prod && prod.precioMayorista
+        ? `<div class="ba-hotspot-wholesale">3+ prendas: $${Number(prod.precioMayorista).toLocaleString('es-AR')} c/u</div>`
+        : `<div class="ba-hotspot-wholesale">Precio mayorista desde 3+ prendas</div>`;
+    const hrefDestino = prod && prod.id
+        ? `./producto.html?id=${encodeURIComponent(prod.id)}`
+        : `./productos.html?categoria=${encodeURIComponent(escena.categoriaFallback)}`;
+
+    card.innerHTML = `
+        <button type="button" class="ba-hotspot-close" onclick="cerrarHotspotHero()" aria-label="Cerrar detalle">&times;</button>
+        <div class="ba-hotspot-card-body">
+            <img src="${thumb}" alt="${nombre.replace(/"/g, '&quot;')}" class="ba-hotspot-thumb" onerror="imgError(this)">
+            <div class="ba-hotspot-meta">
+                <span class="ba-hotspot-eyebrow">Comprá el look</span>
+                <div class="ba-hotspot-title">${nombre}</div>
+                <div class="ba-hotspot-price">${precioMin}</div>
+                ${precioMayHtml}
+                <a href="${hrefDestino}" class="ba-hotspot-cta">
+                    Ver prenda y talles <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    `;
+
+    card.classList.remove('d-none');
+    card.setAttribute('aria-hidden', 'false');
+}
+
+window.cerrarHotspotHero = function () {
+    const card = document.getElementById('ba-hero-hotspot-card');
+    if (card) {
+        card.classList.add('d-none');
+        card.setAttribute('aria-hidden', 'true');
+    }
+    heroHotspotAbiertoIdx = -1;
+    document.querySelectorAll('.ba-hotspot-pin').forEach(pin => {
+        pin.classList.remove('is-active');
+        pin.setAttribute('aria-expanded', 'false');
+    });
+};
+
+window.cambiarEscenaHero = function (indice) {
+    const total = HERO_ESCENAS.length;
+    const nextIdx = ((indice % total) + total) % total;
+    heroEscenaActiva = nextIdx;
+    const escena = HERO_ESCENAS[nextIdx];
+
+    cerrarHotspotHero();
+
+    const imgEl = document.getElementById('ba-hero-img');
+    const nameEl = document.getElementById('ba-hero-scene-name');
+    if (imgEl) {
+        imgEl.classList.add('is-switching');
+        setTimeout(() => {
+            imgEl.src = escena.imagen;
+            imgEl.alt = escena.alt;
+            imgEl.classList.remove('is-switching');
+        }, 130);
+    }
+    if (nameEl) nameEl.textContent = escena.titulo;
+
+    document.querySelectorAll('#ba-hero-tabs .ba-hero-tab-pill').forEach(btn => {
+        const activo = Number(btn.dataset.scene) === nextIdx;
+        btn.classList.toggle('active', activo);
+        btn.setAttribute('aria-selected', activo ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('#ba-hero-dots .ba-hero-dot').forEach(dot => {
+        dot.classList.toggle('active', Number(dot.dataset.scene) === nextIdx);
+    });
+
+    renderizarHotspotsEscena(escena);
+};
+
+window.navegarEscenaHero = function (delta) {
+    cambiarEscenaHero(heroEscenaActiva + delta);
+};
+
+async function inicializarLookbookHero() {
+    const stage = document.getElementById('ba-hero-stage');
+    if (!stage) return;
+
+    // 1. Render inmediato con fallback local (cero bloqueo del primer pintado)
+    renderizarHotspotsEscena(HERO_ESCENAS[0]);
+
+    // 2. Cierre limpio al hacer clic fuera o presionar Escape
+    document.addEventListener('click', (e) => {
+        if (heroHotspotAbiertoIdx === -1) return;
+        const card = document.getElementById('ba-hero-hotspot-card');
+        if (card && !card.contains(e.target) && !e.target.closest('.ba-hotspot-pin')) {
+            cerrarHotspotHero();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && heroHotspotAbiertoIdx !== -1) {
+            cerrarHotspotHero();
+        }
+    });
+
+    // 3. Navegación táctil swipe izquierda/derecha en celular
+    let heroTouchX = 0;
+    let heroTouchY = 0;
+    stage.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) {
+            heroTouchX = e.touches[0].clientX;
+            heroTouchY = e.touches[0].clientY;
+        }
+    }, { passive: true });
+
+    stage.addEventListener('touchend', (e) => {
+        if (e.changedTouches && e.changedTouches[0]) {
+            const dx = e.changedTouches[0].clientX - heroTouchX;
+            const dy = e.changedTouches[0].clientY - heroTouchY;
+            if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+                navegarEscenaHero(dx < 0 ? 1 : -1);
+            }
+        }
+    }, { passive: true });
+
+    // 4. Micro-interacción magnética 3D sutil (max 4deg) + reflejo de luz solo en puntero fino
+    const soportaPunteroFino = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const prefiereMenosMovimiento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sheen = document.getElementById('ba-hero-sheen');
+
+    if (soportaPunteroFino && !prefiereMenosMovimiento) {
+        stage.addEventListener('mousemove', (e) => {
+            const rect = stage.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            const rotY = (px - 0.5) * 8;   // -4deg a +4deg
+            const rotX = (0.5 - py) * 8;   // -4deg a +4deg
+            stage.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+            if (sheen) {
+                sheen.style.setProperty('--sheen-x', `${(px * 100).toFixed(1)}%`);
+                sheen.style.setProperty('--sheen-y', `${(py * 100).toFixed(1)}%`);
+                sheen.style.opacity = '1';
+            }
+        });
+
+        stage.addEventListener('mouseleave', () => {
+            stage.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+            if (sheen) sheen.style.opacity = '0';
+        });
+    }
+
+    // 5. Enriquecer escenas con productos reales desde /api/productos
+    try {
+        let productos = Array.isArray(window.PRODUCTOS) && window.PRODUCTOS.length > 0 ? window.PRODUCTOS : null;
+        if (!productos) {
+            const res = await fetch(API_PRODUCTOS);
+            if (res.ok) {
+                productos = await res.json();
+                window.PRODUCTOS = productos;
+                PRODUCTOS = productos;
+            }
+        }
+        if (Array.isArray(productos) && productos.length > 0) {
+            enlazarProductosAEscenasHero(productos);
+            const escenaActual = HERO_ESCENAS[heroEscenaActiva];
+            const imgEl = document.getElementById('ba-hero-img');
+            if (imgEl && escenaActual.imagen) {
+                imgEl.src = escenaActual.imagen;
+                imgEl.alt = escenaActual.alt;
+            }
+            renderizarHotspotsEscena(escenaActual);
+        }
+    } catch (err) {
+        console.debug('[LOOKBOOK] Usando escenas locales de fallback:', err);
+    }
+}
