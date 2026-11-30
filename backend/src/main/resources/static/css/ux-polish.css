@@ -1019,3 +1019,141 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
     }
 }
 
+/* ---------- 12. PANEL ADMIN: FILTROS DE FECHA, EXPORT CSV Y TOP 5 PRENDAS ---------- */
+.btn-export-csv {
+    min-height: var(--tap);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background-color: var(--bg-white);
+    color: var(--color-secondary);
+    border: 1.5px solid var(--color-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: var(--transition-editorial);
+}
+
+.btn-export-csv:hover {
+    background-color: var(--color-secondary);
+    color: #FFFFFF;
+    border-color: var(--color-secondary);
+    transform: translateY(-1px);
+    box-shadow: var(--elev-1);
+}
+
+.btn-date-preset {
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background-color: var(--bg-white);
+    color: var(--text-taupe);
+    border: 1px solid var(--border-control);
+    cursor: pointer;
+    transition: var(--transition-editorial);
+}
+
+.btn-date-preset:hover {
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+    background-color: var(--bg-rose-subtle);
+}
+
+.btn-date-preset.active {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: #FFFFFF;
+}
+
+.top-prendas-card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--elev-1);
+}
+
+.top-prendas-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+}
+
+.top-prendas-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background-color: var(--bg-warm-subtle);
+    border: 1px solid var(--border-subtle);
+}
+
+.top-prendas-rank {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--bg-rose-subtle);
+    color: var(--color-secondary);
+    border: 1px solid var(--border-gold-subtle);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+[data-theme="dark"] .btn-export-csv {
+    background-color: var(--surface-elevated) !important;
+    color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+}
+
+[data-theme="dark"] .btn-export-csv:hover {
+    background-color: var(--color-secondary) !important;
+    color: #FFFFFF !important;
+    border-color: var(--color-secondary) !important;
+}
+
+[data-theme="dark"] .btn-date-preset {
+    background-color: var(--surface-elevated);
+    color: var(--text-taupe);
+    border-color: var(--border-control);
+}
+
+[data-theme="dark"] .btn-date-preset.active {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .top-prendas-card {
+    background-color: var(--bg-white) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+[data-theme="dark"] .top-prendas-item {
+    background-color: var(--bg-warm-subtle) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+@media (max-width: 575.98px) {
+    .btn-date-preset {
+        min-height: var(--tap) !important;
+        padding: 8px 14px !important;
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+    .top-prendas-list {
+        grid-template-columns: 1fr;
+    }
+}
+

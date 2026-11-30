@@ -38,7 +38,7 @@
   - `ResenaController`: envío público (`POST /api/resenas`), lectura pública de destacadas (`GET`/`HEAD /api/resenas/destacadas`) y moderación administrativa (`/api/resenas/admin/**`).
 - **Frontend Estático (`backend/src/main/resources/static/`):**
   - Páginas activas: `index.html`, `productos.html`, `producto.html`, `login.html`, `admin.html` (todas con `<meta name="color-scheme" content="light dark">` y script síncrono anti-FOUC en `<head>`).
-  - Scripts: `ux-helpers.js` (inyección compartida de `#cart-drawer`, `#modalGuiaMedidas`, `#modalCentroConfianza` + toggle de tema `alternarTemaBoutique`), `script.js`, `producto.js`, `admin.js` (tablas con `data-label` + toggle de tema), `login.js`.
+  - Scripts: `ux-helpers.js` (inyección compartida de `#cart-drawer`, `#modalGuiaMedidas`, `#modalCentroConfianza` + toggle de tema `alternarTemaBoutique`), `script.js`, `producto.js`, `admin.js` (tablas con `data-label`, toggle de tema, filtros por fecha en `America/Argentina/San_Juan`, exportación contable CSV client-side y ranking Top 5 prendas), `login.js`.
   - Estilos: `index.css`, `producto.css`, `ux-polish.css` (siempre cargado último; contiene bloques herméticos `:root, [data-theme="light"]` / `[data-theme="dark"]`, tarjetas móviles `< 576px` del backoffice y ergonomía táctil `44x44px`).
 
 ## 4. Historial de Specs Implementadas
@@ -74,6 +74,11 @@
   - Backoffice Mobile-First (H-05): agregados IDs `#tabla-productos`, `#tabla-pedidos` y `#tabla-resenas` en `admin.html`, atributos `data-label` + clase `admin-empty-row` en `admin.js`, y transformación responsive en tarjetas verticales apiladas (`< 576px`) en `ux-polish.css` con controles interactivos `>= 44px` y cero scroll horizontal forzado.
   - Ergonomía táctil en tienda pública: chips de talle en `#drawer-filtro-talles-container` y botón limpiar búsqueda `.btn-clear-clean` garantizados en `44x44px` en `< 576px`.
   - Sistema hermético de temas `light` / `dark` (H-04): definidos `:root, [data-theme="light"]` y `[data-theme="dark"]` (`#121011`, `#1C181A`, `#F5EFEA`, `#E88796`, `#D4587A`, `#D8B982`, WCAG AA >= 4.5:1) en `ux-polish.css` sincronizados con SweetAlert2; agregados `<meta name="color-scheme" content="light dark">` y script síncrono anti-FOUC (`ba_theme`) en las 5 vistas HTML (preservando `METATAGS_PRODUCTO_START/END` en `producto.html`), más botón Sol/Luna `.btn-theme-toggle` (`44x44px`) en header público y navbar admin.
+  - Validación completa: `node --check` 5/5 JS sin errores y **46/46 tests en verde** contra `bella_afrodita_test`.
+- **Spec 006 — `006-panel-admin-metricas-export` (2026-11-30, Implementada):**
+  - Filtros de fecha en `America/Argentina/San_Juan`: selectores "Desde"/"Hasta" y atajos rápidos ("Hoy", "Últimos 7 días", "Este mes", "Todo") en `#seccion-pedidos` de `admin.html`/`admin.js` usando `Intl.DateTimeFormat` sin `toISOString()`, recalculando dinámicamente las 4 métricas superiores (excluyendo `CANCELADO` de Facturado Real).
+  - Exportación contable CSV 100% client-side (`exportarPedidosCsv`): descarga `ventas-bella-afrodita-YYYY-MM-DD.csv` con BOM UTF-8 (`\uFEFF`), delimitador `;`, protección contra CSV Formula Injection y las 12 columnas obligatorias sin impacto de RAM en el VPS.
+  - Ranking "Top 5 Prendas Más Vendidas" (`#panel-top-prendas`): agrupa unidades, ingresos y talles más demandados sobre órdenes activas del período filtrado, con soporte mobile-first y temas `light`/`dark`.
   - Validación completa: `node --check` 5/5 JS sin errores y **46/46 tests en verde** contra `bella_afrodita_test`.
 
 ## 5. Reglas de Dominio Invariables
@@ -141,8 +146,8 @@
 - **Hoja de Ruta de Próximas Specs (SDD):**
   1. ~~`specs/004-limpieza-huerfanos-y-modales/`~~ *(Implementada 2026-11-30)*.
   2. ~~`specs/005-ux-mobile-backoffice-y-temas/`~~ *(Implementada 2026-11-30)*.
-  3. `specs/006-panel-admin-metricas-export/`: Exportación CSV de pedidos y reportes de facturación.
+  3. ~~`specs/006-panel-admin-metricas-export/`~~ *(Implementada 2026-11-30)*.
 
 ## 9. Próximos Pasos (Backlog Priorizado)
-1. **Specs implementadas y validadas:** Specs 001, 002, 003, 004 y 005 en verde (46/46 tests).
-2. **Próxima spec recomendada a iniciar:** `specs/006-panel-admin-metricas-export/`.
+1. **Todas las specs del plan de auditoría completadas al 100%:** Specs 001 a 006 implementadas y validadas en verde (46/46 tests).
+2. **Próximas iniciativas opcionales de negocio:** Integración de pasarela de pagos (Mercado Pago Checkout Pro / Webhook) o auto-hospedaje de fuentes críticas.

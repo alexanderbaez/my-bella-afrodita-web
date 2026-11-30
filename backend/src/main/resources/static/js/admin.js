@@ -56,8 +56,11 @@ function normalizarUrlImagen(url) {
     return clean;
 }
 
+const TZ_SAN_JUAN = 'America/Argentina/San_Juan';
+
 let listaProductos = [];
 let listaOrdenes = [];
+let listaOrdenesFiltradas = [];
 let pestanaActiva = 'productos';
 let modalInstancia = null;
 let modalDetallePedidoInstancia = null;
@@ -174,11 +177,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (inputBusqueda) inputBusqueda.addEventListener('input', filtrarYRenderizar);
     if (selectCategoria) selectCategoria.addEventListener('change', filtrarYRenderizar);
 
-    // Buscador y filtro de estados de órdenes en tiempo real
+    // Buscador y filtro de estados/fechas de órdenes en tiempo real
     const inputBusquedaPedidos = document.getElementById('filtro-pedidos-busqueda');
     const selectEstadoPedidos = document.getElementById('filtro-pedidos-estado');
+    const inputFechaDesde = document.getElementById('filtro-pedidos-desde');
+    const inputFechaHasta = document.getElementById('filtro-pedidos-hasta');
     if (inputBusquedaPedidos) inputBusquedaPedidos.addEventListener('input', filtrarYRenderizarPedidos);
     if (selectEstadoPedidos) selectEstadoPedidos.addEventListener('change', filtrarYRenderizarPedidos);
+    if (inputFechaDesde) inputFechaDesde.addEventListener('change', () => { marcarPresetFechaActivo(''); filtrarYRenderizarPedidos(); });
+    if (inputFechaHasta) inputFechaHasta.addEventListener('change', () => { marcarPresetFechaActivo(''); filtrarYRenderizarPedidos(); });
 
     // Buscador y filtro de reseñas en tiempo real
     const inputBusquedaResenas = document.getElementById('filtro-resenas-busqueda');
@@ -1198,9 +1205,11 @@ async function cargarOrdenes() {
 
         if (!Array.isArray(listaOrdenes) || listaOrdenes.length === 0) {
             listaOrdenes = [];
+            listaOrdenesFiltradas = [];
             actualizarMetricasPedidos([]);
+            renderizarTopPrendasVendidas([]);
             tbody.innerHTML = `
-                <tr>
+                <tr class="admin-empty-row">
                     <td colspan="8" class="text-center py-5 text-muted">
                         <i class="fas fa-inbox fa-3x mb-3 text-secondary opacity-50 d-block"></i>
                         <h6 class="fw-bold mb-1 text-dark">Aún no se han recibido órdenes de compra</h6>
@@ -1278,9 +1287,96 @@ function sanitizarTelefonoWhatsApp(tel) {
     return '549' + digits;
 }
 
+// --- HELPERS DE FECHA EN ZONA HORARIA OFICIAL (America/Argentina/San_Juan) ---
+function obtenerFechaIsoSanJuan(fechaObj) {
+    const d = fechaObj instanceof Date ? fechaObj : new Date();
+    const partes = new Intl.DateTimeFormat('en-CA', {
+        timeZone: TZ_SAN_JUAN,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).formatToParts(d);
+    const y = partes.find(p => p.type === 'year')?.value || '1970';
+    const m = partes.find(p => p.type === 'month')?.value || '01';
+    const day = partes.find(p => p.type === 'day')?.value || '01';
+    return `${y}-${m}-${day}`;
+}
+
+function sumarDiasFechaIso(yyyyMmDd, deltaDias) {
+    const [y, m, d] = yyyyMmDd.split('-').map(Number);
+    const fechaUtc = new Date(Date.UTC(y, m - 1, d + deltaDias));
+    const yy = String(fechaUtc.getUTCFullYear());
+    const mm = String(fechaUtc.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(fechaUtc.getUTCDate()).padStart(2, '0');
+    return `${yy}-${mm}-${dd}`;
+}
+
+function extraerFechaOrdenSanJuan(fechaCreacion) {
+    if (!fechaCreacion) return '';
+    const str = String(fechaCreacion).trim();
+    // LocalDateTime serializado por el backend ya está en America/Argentina/San_Juan (sin Z ni offset)
+    const matchLocal = str.match(/^(\d{4}-\d{2}-\d{2})(?:[T\s]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?$/);
+    if (matchLocal) {
+        return matchLocal[1];
+    }
+    const parsed = new Date(str);
+    return isNaN(parsed.getTime()) ? '' : obtenerFechaIsoSanJuan(parsed);
+}
+
+function formatearFechaSanJuan(fechaCreacion) {
+    if (!fechaCreacion) return '-';
+    const str = String(fechaCreacion).trim();
+    const matchLocal = str.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})/);
+    if (matchLocal && !/[Zz]|[+-]\d{2}:?\d{2}$/.test(str)) {
+        return `${matchLocal[3]}/${matchLocal[2]}/${matchLocal[1]} ${matchLocal[4]}:${matchLocal[5]}`;
+    }
+    const parsed = new Date(str);
+    if (isNaN(parsed.getTime())) return str;
+    return new Intl.DateTimeFormat('es-AR', {
+        timeZone: TZ_SAN_JUAN,
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+    }).format(parsed);
+}
+
+function marcarPresetFechaActivo(preset) {
+    document.querySelectorAll('.btn-date-preset').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === preset);
+    });
+}
+
+window.aplicarAtajoFechaPedidos = function (preset) {
+    const inputDesde = document.getElementById('filtro-pedidos-desde');
+    const inputHasta = document.getElementById('filtro-pedidos-hasta');
+    const hoySj = obtenerFechaIsoSanJuan(new Date());
+
+    let desde = '';
+    let hasta = '';
+    if (preset === 'hoy') {
+        desde = hoySj;
+        hasta = hoySj;
+    } else if (preset === '7dias') {
+        desde = sumarDiasFechaIso(hoySj, -6);
+        hasta = hoySj;
+    } else if (preset === 'mes') {
+        desde = `${hoySj.slice(0, 7)}-01`;
+        hasta = hoySj;
+    }
+
+    if (inputDesde) inputDesde.value = desde;
+    if (inputHasta) inputHasta.value = hasta;
+    marcarPresetFechaActivo(preset);
+    filtrarYRenderizarPedidos();
+};
+
 function actualizarMetricasPedidos(ordenes) {
     const total = ordenes.length;
     const pendientes = ordenes.filter(o => o.estado === 'PENDIENTE' || o.estado === 'PENDIENTE_COTIZACION').length;
+    const pendientesGlobales = listaOrdenes.filter(o => o.estado === 'PENDIENTE' || o.estado === 'PENDIENTE_COTIZACION').length;
     const enProceso = ordenes.filter(o => o.estado === 'EN_PREPARACION' || o.estado === 'ENVIADO').length;
     const facturado = ordenes
         .filter(o => o.estado !== 'CANCELADO')
@@ -1296,12 +1392,170 @@ function actualizarMetricasPedidos(ordenes) {
     if (statPendientes) statPendientes.innerText = pendientes;
     if (statProceso) statProceso.innerText = enProceso;
     if (statFacturado) statFacturado.innerText = `$${Math.round(facturado).toLocaleString('es-AR')}`;
-    if (badgeCount) badgeCount.innerText = pendientes;
+    if (badgeCount) badgeCount.innerText = pendientesGlobales;
 }
+
+function renderizarTopPrendasVendidas(ordenes) {
+    const container = document.getElementById('top-prendas-body');
+    if (!container) return;
+
+    const ordenesActivas = (ordenes || []).filter(o => o.estado !== 'CANCELADO');
+    const mapa = new Map();
+
+    ordenesActivas.forEach(o => {
+        (o.items || []).forEach(it => {
+            const nombre = (it.productoNombre || 'Prenda sin nombre').trim();
+            const cantidad = Number(it.cantidad) || 0;
+            if (cantidad <= 0) return;
+            const ingresos = it.subtotal != null
+                ? (Number(it.subtotal) || 0)
+                : ((Number(it.precioUnitario) || 0) * cantidad);
+            const talle = (it.talle || 'Único').trim();
+
+            if (!mapa.has(nombre)) {
+                mapa.set(nombre, { nombre, unidades: 0, ingresos: 0, talles: {} });
+            }
+            const entry = mapa.get(nombre);
+            entry.unidades += cantidad;
+            entry.ingresos += ingresos;
+            entry.talles[talle] = (entry.talles[talle] || 0) + cantidad;
+        });
+    });
+
+    const top5 = Array.from(mapa.values())
+        .sort((a, b) => (b.unidades - a.unidades) || (b.ingresos - a.ingresos))
+        .slice(0, 5);
+
+    if (top5.length === 0) {
+        container.innerHTML = `
+            <div class="text-muted small py-2">
+                <i class="fas fa-chart-bar me-1 opacity-75"></i>
+                No hay prendas vendidas en órdenes activas para el período filtrado.
+            </div>`;
+        return;
+    }
+
+    container.innerHTML = top5.map((item, idx) => {
+        const tallesOrdenados = Object.entries(item.talles)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 4)
+            .map(([t, qty]) => `<span class="badge-talle badge-talle-ok">${escapeHtml(t)}: ${qty}u</span>`)
+            .join('');
+
+        return `
+            <div class="top-prendas-item">
+                <div class="d-flex align-items-center gap-2 min-w-0">
+                    <span class="top-prendas-rank">#${idx + 1}</span>
+                    <div class="min-w-0">
+                        <div class="fw-bold text-dark text-truncate" style="font-size: 0.82rem;" title="${escapeHtml(item.nombre)}">
+                            ${escapeHtml(item.nombre)}
+                        </div>
+                        <div class="d-flex flex-wrap gap-1 mt-1">
+                            ${tallesOrdenados}
+                        </div>
+                    </div>
+                </div>
+                <div class="text-end flex-shrink-0">
+                    <div class="fw-bold text-dark" style="font-size: 0.84rem;">
+                        ${item.unidades} unidad${item.unidades === 1 ? '' : 'es'}
+                    </div>
+                    <div class="small fw-semibold text-success" style="font-size: 0.76rem;">
+                        $${Math.round(item.ingresos).toLocaleString('es-AR')}
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function escaparCeldaCsv(valor) {
+    let str = valor === null || valor === undefined ? '' : String(valor);
+    str = str.replace(/\r?\n/g, ' ').trim();
+    // Prevenir CSV Formula Injection en Excel
+    if (/^[=+\-@]/.test(str)) {
+        str = "'" + str;
+    }
+    if (/[;"]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+}
+
+window.exportarPedidosCsv = function () {
+    const origen = Array.isArray(listaOrdenesFiltradas) ? listaOrdenesFiltradas : [];
+    if (origen.length === 0) {
+        Swal.fire({
+            icon: 'info',
+            title: 'Sin pedidos para exportar',
+            text: 'No hay órdenes que coincidan con los filtros actuales.',
+            confirmButtonColor: '#9E2A4B'
+        });
+        return;
+    }
+
+    const encabezados = [
+        'Código',
+        'Fecha (San Juan)',
+        'Cliente',
+        'WhatsApp',
+        'Departamento',
+        'Tipo Entrega',
+        'Estado',
+        'Cantidad Prendas',
+        'Subtotal',
+        'Costo Envío',
+        'Total',
+        'Detalle Ítems'
+    ];
+
+    const filas = origen.map(o => {
+        const dirParsed = parsearDireccionCompleta(o.clienteDireccion);
+        const items = Array.isArray(o.items) ? o.items : [];
+        const cantidadPrendas = items.reduce((acc, it) => acc + (Number(it.cantidad) || 0), 0);
+        const subtotalPrendas = (o.subtotal != null && o.descuentoMayorista != null)
+            ? (Number(o.subtotal) - Number(o.descuentoMayorista))
+            : (Number(o.subtotal) || (Number(o.total || 0) - Number(o.costoEnvio || 0)));
+        const costoEnvio = Number(o.costoEnvio) || 0;
+        const total = Number(o.total) || 0;
+        const detalleItems = items
+            .map(it => `${it.productoNombre || 'Prenda'} (${it.talle || 'Único'}) x${it.cantidad || 0}`)
+            .join(' | ');
+
+        return [
+            o.codigoSeguimiento || '',
+            formatearFechaSanJuan(o.fechaCreacion),
+            o.clienteNombre || '',
+            o.clienteTelefono || '',
+            dirParsed.departamento || 'San Juan',
+            o.tipoEntrega || 'ENVIO_MOTO_SAN_JUAN',
+            o.estado || '',
+            cantidadPrendas,
+            Math.round(subtotalPrendas),
+            Math.round(costoEnvio),
+            Math.round(total),
+            detalleItems
+        ].map(escaparCeldaCsv).join(';');
+    });
+
+    const csvContenido = '\uFEFF' + [encabezados.map(escaparCeldaCsv).join(';'), ...filas].join('\r\n');
+    const blob = new Blob([csvContenido], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const fechaHoySj = obtenerFechaIsoSanJuan(new Date());
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `ventas-bella-afrodita-${fechaHoySj}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
 
 function filtrarYRenderizarPedidos() {
     const texto = (document.getElementById('filtro-pedidos-busqueda')?.value || '').toLowerCase().trim();
     const estado = document.getElementById('filtro-pedidos-estado')?.value || '';
+    const fechaDesde = document.getElementById('filtro-pedidos-desde')?.value || '';
+    const fechaHasta = document.getElementById('filtro-pedidos-hasta')?.value || '';
 
     const filtrados = listaOrdenes.filter(o => {
         const dirParsed = parsearDireccionCompleta(o.clienteDireccion);
@@ -1312,14 +1566,29 @@ function filtrarYRenderizarPedidos() {
             (dirParsed.departamento && dirParsed.departamento.toLowerCase().includes(texto)) ||
             (dirParsed.direccion && dirParsed.direccion.toLowerCase().includes(texto));
         const coincideEstado = !estado || (o.estado === estado);
-        return coincideTexto && coincideEstado;
+
+        let coincideFecha = true;
+        if (fechaDesde || fechaHasta) {
+            const fechaOrdenSj = extraerFechaOrdenSanJuan(o.fechaCreacion);
+            if (!fechaOrdenSj) {
+                coincideFecha = false;
+            } else {
+                if (fechaDesde && fechaOrdenSj < fechaDesde) coincideFecha = false;
+                if (fechaHasta && fechaOrdenSj > fechaHasta) coincideFecha = false;
+            }
+        }
+
+        return coincideTexto && coincideEstado && coincideFecha;
     });
 
+    listaOrdenesFiltradas = filtrados;
+    actualizarMetricasPedidos(filtrados);
+    renderizarTopPrendasVendidas(filtrados);
     renderizarTablaPedidos(filtrados);
 
     const contador = document.getElementById('contador-pedidos-mostrados');
     if (contador) {
-        contador.innerText = `Mostrando ${filtrados.length} de ${listaOrdenes.length} pedidos`;
+        contador.innerText = `Mostrando ${filtrados.length} de ${listaOrdenes.length} pedido${listaOrdenes.length === 1 ? '' : 's'}`;
     }
 }
 

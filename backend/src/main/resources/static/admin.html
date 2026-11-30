@@ -1028,14 +1028,14 @@
             </div>
 
             <!-- Toolbar Pedidos -->
-            <div class="row g-2 mb-3 align-items-center">
-                <div class="col-md-5">
+            <div class="row g-2 mb-2 align-items-center">
+                <div class="col-12 col-md-5">
                     <div class="input-group">
                         <span class="input-group-text bg-white border-end-0 text-muted"><i class="fas fa-search"></i></span>
                         <input type="text" id="filtro-pedidos-busqueda" class="form-control border-start-0" placeholder="Buscar por cliente, teléfono o código #BA...">
                     </div>
                 </div>
-                <div class="col-md-3">
+                <div class="col-12 col-sm-7 col-md-4">
                     <select id="filtro-pedidos-estado" class="form-select">
                         <option value="">Todos los Estados</option>
                         <option value="PENDIENTE_COTIZACION">PENDIENTE COTIZACIÓN</option>
@@ -1047,8 +1047,47 @@
                         <option value="CANCELADO">CANCELADO</option>
                     </select>
                 </div>
-                <div class="col-md-4 text-md-end text-muted small" id="contador-pedidos-mostrados">
+                <div class="col-12 col-sm-5 col-md-3 d-grid d-md-flex justify-content-md-end">
+                    <button type="button" id="btn-exportar-csv" class="btn btn-export-csv" onclick="exportarPedidosCsv()" title="Descargar reporte contable CSV del período filtrado">
+                        <i class="fas fa-file-csv me-1.5"></i> Exportar CSV
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtros de Fecha (Zona Horaria San Juan) y Atajos Rápidos -->
+            <div class="row g-2 mb-3 align-items-end pedidos-date-toolbar">
+                <div class="col-6 col-md-2">
+                    <label for="filtro-pedidos-desde" class="form-label small fw-semibold text-muted text-uppercase mb-1" style="font-size: 0.68rem;">Desde (San Juan)</label>
+                    <input type="date" id="filtro-pedidos-desde" class="form-control form-control-sm">
+                </div>
+                <div class="col-6 col-md-2">
+                    <label for="filtro-pedidos-hasta" class="form-label small fw-semibold text-muted text-uppercase mb-1" style="font-size: 0.68rem;">Hasta (San Juan)</label>
+                    <input type="date" id="filtro-pedidos-hasta" class="form-control form-control-sm">
+                </div>
+                <div class="col-12 col-md-5">
+                    <div class="d-flex flex-wrap gap-1.5" role="group" aria-label="Atajos rápidos de fecha">
+                        <button type="button" class="btn-date-preset" data-preset="hoy" onclick="aplicarAtajoFechaPedidos('hoy')">Hoy</button>
+                        <button type="button" class="btn-date-preset" data-preset="7dias" onclick="aplicarAtajoFechaPedidos('7dias')">Últimos 7 días</button>
+                        <button type="button" class="btn-date-preset" data-preset="mes" onclick="aplicarAtajoFechaPedidos('mes')">Este mes</button>
+                        <button type="button" class="btn-date-preset active" data-preset="todo" onclick="aplicarAtajoFechaPedidos('todo')">Todo</button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-3 text-md-end text-muted small" id="contador-pedidos-mostrados">
                     Cargando pedidos...
+                </div>
+            </div>
+
+            <!-- Ranking Compacto: Top 5 Prendas Más Vendidas del Período -->
+            <div id="panel-top-prendas" class="top-prendas-card mb-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 pb-2 border-bottom">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fas fa-trophy" style="color: var(--gold-champagne);"></i>
+                        <h6 class="mb-0 fw-bold text-dark" style="font-size: 0.88rem;">Top 5 Prendas Más Vendidas</h6>
+                    </div>
+                    <span class="small text-muted" style="font-size: 0.72rem;">Órdenes activas del período (excluye canceladas)</span>
+                </div>
+                <div id="top-prendas-body" class="top-prendas-list">
+                    <div class="text-muted small py-2">Calculando ranking de prendas...</div>
                 </div>
             </div>
 
