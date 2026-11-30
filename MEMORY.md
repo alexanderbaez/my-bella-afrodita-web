@@ -107,6 +107,12 @@
   - Hotspots "Comprá el Look" (`.ba-hotspot-pin` `44x44px` pulsantes) con tarjeta flotante *glassmorphism* (`.ba-hotspot-card`) en `mouseenter` (escritorio) o `click`/`tap` (móvil/PC), mostrando miniatura, nombre real, precio minorista, `3+ prendas: $X c/u` y botón directo a `producto.html?id={id}`, cerrando al hacer clic fuera o presionar `Escape`.
   - Micro-interacción magnética 3D sutil (`max 4deg`) + reflejo de luz radial GPU-accelerated en puntero fino (`(hover: hover) and (pointer: fine)`) respetando `prefers-reduced-motion`.
   - Validación completa: 0 dependencias nuevas, `node --check` 5/5 JS sin errores, 0 `"boutique"` en `static/` y **46/46 tests en verde**.
+- **Spec 011 — `011-ambient-spotlight-portada` (2026-11-30, Implementada):**
+  - Aura luminosa continua `.ba-hero-ambient` en toda la sección `.ba-hero` con variables `--cursor-x`, `--cursor-y`, `--cursor-opacity` interpoladas (*lerp*) vía `requestAnimationFrame` en paleta editorial doble champagne/borgoña (`light` y `dark`).
+  - Constelación minimalista de micro-destellos en `<canvas id="ba-hero-constellation">` (`pointer-events: none`, `z-index: 0`, contenido en `z-index: 1`) con deriva lenta en reposo y micro-atracción elástica + halo de brillo al acercar el cursor.
+  - Reflejo radial reactivo al puntero en píldoras `#ba-hero-tabs .ba-hero-tab` y botón secundario `.ba-link-secondary`.
+  - Eficiencia y accesibilidad: tracking activo solo en `(hover: hover) and (pointer: fine)`, pausa automática del loop al salir del viewport vía `IntersectionObserver` y frame estático si `prefers-reduced-motion: reduce` está activo.
+  - Validación completa: 0 dependencias nuevas, `node --check` 5/5 JS sin errores, 0 `"boutique"` en `static/` y **46/46 tests en verde**.
 
 ## 5. Reglas de Dominio Invariables
 - **Precio Mayorista Automático:** Se activa al llevar `>= 3` unidades en el carrito; si un producto tiene `precioMayorista > 0`, se aplica ese importe; de lo contrario conserva `precioMinorista`.
@@ -176,5 +182,5 @@
   3. ~~`specs/006-panel-admin-metricas-export/`~~ *(Implementada 2026-11-30)*.
 
 ## 9. Próximos Pasos (Backlog Priorizado)
-1. **Specs 001 a 010 implementadas y validadas en verde (46/46 tests):** seguridad, concurrencia de stock, aislamiento de tests, limpieza de huérfanos/modales, UX mobile backoffice & temas, métricas/CSV, rediseño editorial, identidad mobile-first, reconstrucción estructural de portada y lookbook interactivo de **Lencería Mi Bella Afrodita**.
+1. **Specs 001 a 011 implementadas y validadas en verde (46/46 tests):** seguridad, concurrencia de stock, aislamiento de tests, limpieza de huérfanos/modales, UX mobile backoffice & temas, métricas/CSV, rediseño editorial, identidad mobile-first, reconstrucción estructural de portada, lookbook interactivo y aura luminosa ambiental de **Lencería Mi Bella Afrodita**.
 2. **Próximas iniciativas opcionales de negocio:** Integración de pasarela de pagos (Mercado Pago Checkout Pro / Webhook) o auto-hospedaje de fuentes críticas.

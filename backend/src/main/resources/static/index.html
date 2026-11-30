@@ -97,8 +97,10 @@
 
     <main class="ba-main-home">
         <!-- 1. HERO EDITORIAL SPLIT (2 COLUMNAS DESKTOP / APILADO COMPACTO MÓVIL) -->
-        <section class="ba-hero" aria-label="Presentación de la nueva colección">
-            <div class="container">
+        <section class="ba-hero" id="ba-hero-section" aria-label="Presentación de la nueva colección">
+            <div class="ba-hero-ambient" id="ba-hero-ambient" aria-hidden="true"></div>
+            <canvas id="ba-hero-constellation" class="ba-hero-constellation" aria-hidden="true"></canvas>
+            <div class="container ba-hero-foreground">
                 <div class="ba-hero-grid">
                     <!-- Columna Izquierda: Editorial Copy & CTAs -->
                     <div class="ba-hero-copy">
@@ -120,13 +122,13 @@
                         <div class="ba-hero-tabs-wrap">
                             <span class="ba-hero-tabs-label">Explorá los looks destacados</span>
                             <div class="ba-hero-tabs" id="ba-hero-tabs" role="tablist" aria-label="Escenas del lookbook">
-                                <button type="button" class="ba-hero-tab-pill active" role="tab" aria-selected="true" data-scene="0" onclick="cambiarEscenaHero(0)">
+                                <button type="button" class="ba-hero-tab ba-hero-tab-pill active" role="tab" aria-selected="true" data-scene="0" onclick="cambiarEscenaHero(0)">
                                     Encaje &amp; Seducción
                                 </button>
-                                <button type="button" class="ba-hero-tab-pill" role="tab" aria-selected="false" data-scene="1" onclick="cambiarEscenaHero(1)">
+                                <button type="button" class="ba-hero-tab ba-hero-tab-pill" role="tab" aria-selected="false" data-scene="1" onclick="cambiarEscenaHero(1)">
                                     Confort Segunda Piel
                                 </button>
-                                <button type="button" class="ba-hero-tab-pill" role="tab" aria-selected="false" data-scene="2" onclick="cambiarEscenaHero(2)">
+                                <button type="button" class="ba-hero-tab ba-hero-tab-pill" role="tab" aria-selected="false" data-scene="2" onclick="cambiarEscenaHero(2)">
                                     Esenciales &amp; Detalles
                                 </button>
                             </div>

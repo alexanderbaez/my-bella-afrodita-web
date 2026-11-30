@@ -2952,3 +2952,108 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
     }
 }
 
+/* ---------- 17. AURA AMBIENTAL & CONSTELACIÓN DE PORTADA (SPEC 011) ---------- */
+.ba-hero-ambient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    --cursor-x: 50%;
+    --cursor-y: 45%;
+    --cursor-opacity: 0;
+}
+
+.ba-hero-ambient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: var(--cursor-opacity, 0);
+    will-change: opacity;
+    background:
+        radial-gradient(
+            420px circle at var(--cursor-x) var(--cursor-y),
+            rgba(197, 160, 101, 0.16),
+            transparent 65%
+        ),
+        radial-gradient(
+            680px circle at var(--cursor-x) var(--cursor-y),
+            rgba(136, 19, 55, 0.06),
+            transparent 72%
+        );
+}
+
+[data-theme="dark"] .ba-hero-ambient::before {
+    background:
+        radial-gradient(
+            420px circle at var(--cursor-x) var(--cursor-y),
+            rgba(212, 175, 115, 0.14),
+            transparent 65%
+        ),
+        radial-gradient(
+            680px circle at var(--cursor-x) var(--cursor-y),
+            rgba(136, 19, 55, 0.16),
+            transparent 72%
+        );
+}
+
+.ba-hero-constellation {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.ba-hero-foreground {
+    position: relative;
+    z-index: 1;
+}
+
+/* Reflejo de luz reactivo al puntero en píldoras y botón secundario del Hero */
+#ba-hero-tabs .ba-hero-tab,
+.ba-hero .ba-link-secondary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#ba-hero-tabs .ba-hero-tab::before,
+.ba-hero .ba-link-secondary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.25s var(--ease-out);
+    background: radial-gradient(
+        110px circle at var(--btn-glow-x, 50%) var(--btn-glow-y, 50%),
+        rgba(197, 160, 101, 0.26),
+        transparent 72%
+    );
+}
+
+[data-theme="dark"] #ba-hero-tabs .ba-hero-tab::before,
+[data-theme="dark"] .ba-hero .ba-link-secondary::before {
+    background: radial-gradient(
+        110px circle at var(--btn-glow-x, 50%) var(--btn-glow-y, 50%),
+        rgba(223, 192, 138, 0.24),
+        transparent 72%
+    );
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #ba-hero-tabs .ba-hero-tab:hover::before,
+    .ba-hero .ba-link-secondary:hover::before {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ba-hero-ambient::before {
+        opacity: 0 !important;
+    }
+}
+

@@ -170,6 +170,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 1.05 LOOKBOOK INTERACTIVO EN HERO DE PORTADA (SPEC 010)
     inicializarLookbookHero();
 
+    // 1.06 AURA AMBIENTAL & CONSTELACIÓN DE PORTADA (SPEC 011)
+    inicializarAmbienteHero();
+
     // 1.1 CARGA DE RESEÑAS DESTACADAS DE CLIENTAS
     cargarResenasDestacadas();
 
@@ -2531,3 +2534,232 @@ async function inicializarLookbookHero() {
         console.debug('[LOOKBOOK] Usando escenas locales de fallback:', err);
     }
 }
+
+// ==========================================================================
+// AURA LUMINOSA AMBIENTAL & CONSTELACIÓN DE PORTADA (SPEC 011)
+// ==========================================================================
+function inicializarAmbienteHero() {
+    const hero = document.getElementById('ba-hero-section') || document.querySelector('.ba-hero');
+    const ambient = document.getElementById('ba-hero-ambient');
+    const canvas = document.getElementById('ba-hero-constellation');
+    if (!hero || !ambient || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const soportaPunteroFino = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let particles = [];
+    let rafId = null;
+    let heroVisible = true;
+
+    // Estado interpolado (lerp) del spotlight y cursor
+    const pointer = {
+        active: false,
+        targetX: 0,
+        targetY: 0,
+        x: 0,
+        y: 0,
+        opacity: 0,
+        targetOpacity: 0
+    };
+
+    function crearParticulas() {
+        const count = width < 768 ? 26 : 44;
+        particles = Array.from({ length: count }, () => {
+            const x = Math.random() * width;
+            const y = Math.random() * height;
+            return {
+                baseX: x,
+                baseY: y,
+                x,
+                y,
+                vx: (Math.random() - 0.5) * 0.22,
+                vy: (Math.random() - 0.5) * 0.18,
+                r: 1.0 + Math.random() * 1.45,
+                phase: Math.random() * Math.PI * 2,
+                speed: 0.008 + Math.random() * 0.012,
+                tone: Math.random() > 0.32 ? 'gold' : 'rose'
+            };
+        });
+    }
+
+    function redimensionarCanvas() {
+        const rect = hero.getBoundingClientRect();
+        width = Math.max(1, Math.floor(rect.width));
+        height = Math.max(1, Math.floor(rect.height));
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (pointer.x === 0 && pointer.y === 0) {
+            pointer.x = pointer.targetX = width * 0.5;
+            pointer.y = pointer.targetY = height * 0.45;
+        }
+        crearParticulas();
+    }
+
+    function dibujarFrame() {
+        ctx.clearRect(0, 0, width, height);
+
+        const esOscuro = document.documentElement.getAttribute('data-theme') === 'dark';
+        const radioInfluencia = 155;
+
+        // Interpolar spotlight suave (lerp)
+        if (soportaPunteroFino && !reduceMotion) {
+            pointer.x += (pointer.targetX - pointer.x) * 0.11;
+            pointer.y += (pointer.targetY - pointer.y) * 0.11;
+            pointer.opacity += (pointer.targetOpacity - pointer.opacity) * 0.09;
+
+            ambient.style.setProperty('--cursor-x', `${pointer.x.toFixed(1)}px`);
+            ambient.style.setProperty('--cursor-y', `${pointer.y.toFixed(1)}px`);
+            ambient.style.setProperty('--cursor-opacity', pointer.opacity.toFixed(3));
+        }
+
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+
+            if (!reduceMotion) {
+                p.phase += p.speed;
+                p.baseX += p.vx;
+                p.baseY += p.vy;
+
+                if (p.baseX < -10) p.baseX = width + 10;
+                if (p.baseX > width + 10) p.baseX = -10;
+                if (p.baseY < -10) p.baseY = height + 10;
+                if (p.baseY > height + 10) p.baseY = -10;
+            }
+
+            let targetPx = p.baseX;
+            let targetPy = p.baseY;
+            let boost = 0;
+
+            if (soportaPunteroFino && !reduceMotion && pointer.opacity > 0.02) {
+                const dx = pointer.x - p.baseX;
+                const dy = pointer.y - p.baseY;
+                const dist = Math.hypot(dx, dy);
+                if (dist < radioInfluencia && dist > 0.001) {
+                    const factor = (1 - dist / radioInfluencia);
+                    // Micro-atracción elástica suave hacia el cursor
+                    targetPx = p.baseX + dx * factor * 0.16;
+                    targetPy = p.baseY + dy * factor * 0.16;
+                    boost = factor;
+                }
+            }
+
+            p.x += (targetPx - p.x) * 0.12;
+            p.y += (targetPy - p.y) * 0.12;
+
+            const pulse = 0.5 + 0.5 * Math.sin(p.phase);
+            const baseAlpha = esOscuro ? (0.14 + pulse * 0.14) : (0.16 + pulse * 0.14);
+            const alpha = Math.min(0.85, baseAlpha + boost * 0.42);
+            const radius = p.r + boost * 1.15;
+
+            let colorRgb;
+            if (p.tone === 'gold') {
+                colorRgb = esOscuro ? '223, 192, 138' : '197, 160, 101';
+            } else {
+                colorRgb = esOscuro ? '232, 139, 154' : '136, 19, 55';
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${colorRgb}, ${alpha.toFixed(3)})`;
+            ctx.fill();
+
+            // Halo sutil en partículas muy cercanas al cursor
+            if (boost > 0.35) {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, radius * 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${colorRgb}, ${(boost * 0.14).toFixed(3)})`;
+                ctx.fill();
+            }
+        }
+    }
+
+    function loop() {
+        if (!heroVisible || reduceMotion) {
+            rafId = null;
+            return;
+        }
+        dibujarFrame();
+        rafId = window.requestAnimationFrame(loop);
+    }
+
+    function iniciarLoop() {
+        if (!rafId && heroVisible && !reduceMotion) {
+            rafId = window.requestAnimationFrame(loop);
+        }
+    }
+
+    function detenerLoop() {
+        if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+    }
+
+    redimensionarCanvas();
+
+    if (reduceMotion) {
+        // Renderiza un único frame estático sutil sin animación continua
+        dibujarFrame();
+    } else {
+        iniciarLoop();
+    }
+
+    // Pausar loop automáticamente cuando .ba-hero sale del viewport
+    if (typeof IntersectionObserver !== 'undefined') {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                heroVisible = entry.isIntersecting;
+                if (heroVisible) {
+                    iniciarLoop();
+                } else {
+                    detenerLoop();
+                }
+            });
+        }, { threshold: 0.02 });
+        observer.observe(hero);
+    }
+
+    // Tracking de puntero fino sobre toda la portada y reflejo en píldoras/botón secundario
+    if (soportaPunteroFino && !reduceMotion) {
+        hero.addEventListener('mousemove', (e) => {
+            const rect = hero.getBoundingClientRect();
+            pointer.targetX = e.clientX - rect.left;
+            pointer.targetY = e.clientY - rect.top;
+            pointer.targetOpacity = 1;
+            pointer.active = true;
+        });
+
+        hero.addEventListener('mouseleave', () => {
+            pointer.targetOpacity = 0;
+            pointer.active = false;
+        });
+
+        const botonesReactivos = hero.querySelectorAll('#ba-hero-tabs .ba-hero-tab, .ba-link-secondary');
+        botonesReactivos.forEach(el => {
+            el.addEventListener('mousemove', (e) => {
+                const r = el.getBoundingClientRect();
+                el.style.setProperty('--btn-glow-x', `${(e.clientX - r.left).toFixed(1)}px`);
+                el.style.setProperty('--btn-glow-y', `${(e.clientY - r.top).toFixed(1)}px`);
+            });
+        });
+    }
+
+    window.addEventListener('resize', () => {
+        clearTimeout(window._resizeTimerHeroAmbient);
+        window._resizeTimerHeroAmbient = setTimeout(() => {
+            redimensionarCanvas();
+            if (reduceMotion) dibujarFrame();
+        }, 160);
+    });
+}
+
