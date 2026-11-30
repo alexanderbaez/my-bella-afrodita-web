@@ -93,6 +93,15 @@
   - Tarjetas 2 columnas en móvil (`< 576px`), etiqueta sutil `Destacado`, precio `"Llevando 3+: $X c/u"` y CTA táctil *"Elegir talle"* (`>= 40px`) sin circulito flotante sobre la foto.
   - Reseñas con estrellas oro champagne (`var(--gold-champagne)`), sello verificado sutil, carrusel táctil `scroll-snap` en móvil, footer compacto y botón flotante WhatsApp de `48px`.
   - Validación completa: `node --check` 5/5 JS sin errores, 0 ocurrencias de `"boutique"` en `static/`, marcadores Open Graph intactos y **46/46 tests en verde**.
+- **Spec 009 — `009-rediseno-estructural-portada` (2026-11-30, Implementada):**
+  - Reconstrucción estructural completa de `index.html` con clases desacopladas `ba-*` en `ux-polish.css` (inspiración Lounge / Intimissimi / Caro Cuore):
+    * Nuevo logotipo tipográfico editorial (`MI BELLA AFRODITA` en *Cormorant Garamond* + `LENCERÍA · SAN JUAN` en *Plus Jakarta Sans*) unificado en header y footer de `index.html`, `productos.html` y `producto.html`, reemplazando el isotipo circular lavado.
+    * Nuevo Hero Split 2 columnas (`ba-hero`) reemplazando el antiguo banner oscuro centrado: copy editorial a la izquierda con CTA borgoña *"Ver Colección"* + enlace *"Precios Mayoristas x3"*, y foto vertical `4:5` con tarjeta flotante sutil a la derecha.
+    * Cinta de confianza contenida (`ba-trust-strip`, `overflow: hidden`, `z-index: 1`) sin solapamientos al scrollear.
+    * Lookbook de 5 categorías homogéneas (`Conjuntos`, `Bombachas`, `Masculino`, `Medias`, `Ver Todo`) en 5 columnas desktop / carrusel `scroll-snap` móvil.
+    * Tarjetas de producto limpias sin bordes ni sombras pesadas, zoom suave en hover, `3+ prendas: $X c/u`, CTA *"Elegir talle"* y 2 columnas con `gap: 12px` en `< 576px`.
+    * Nueva sección `#beneficio-mayorista` explicando en 3 pasos el descuento automático desde 3 prendas surtidas, y footer compacto limpio.
+  - Validación completa: `node --check` 5/5 JS sin errores, 0 ocurrencias de `"boutique"` en `static/`, marcadores Open Graph intactos y **46/46 tests en verde**.
 
 ## 5. Reglas de Dominio Invariables
 - **Precio Mayorista Automático:** Se activa al llevar `>= 3` unidades en el carrito; si un producto tiene `precioMayorista > 0`, se aplica ese importe; de lo contrario conserva `precioMinorista`.
@@ -162,5 +171,5 @@
   3. ~~`specs/006-panel-admin-metricas-export/`~~ *(Implementada 2026-11-30)*.
 
 ## 9. Próximos Pasos (Backlog Priorizado)
-1. **Specs 001 a 008 implementadas y validadas en verde (46/46 tests):** seguridad, concurrencia de stock, aislamiento de tests, limpieza de huérfanos/modales, UX mobile backoffice & temas, métricas/CSV, rediseño editorial e identidad mobile-first de **Lencería Mi Bella Afrodita**.
+1. **Specs 001 a 009 implementadas y validadas en verde (46/46 tests):** seguridad, concurrencia de stock, aislamiento de tests, limpieza de huérfanos/modales, UX mobile backoffice & temas, métricas/CSV, rediseño editorial, identidad mobile-first y reconstrucción estructural de portada de **Lencería Mi Bella Afrodita**.
 2. **Próximas iniciativas opcionales de negocio:** Integración de pasarela de pagos (Mercado Pago Checkout Pro / Webhook) o auto-hospedaje de fuentes críticas.

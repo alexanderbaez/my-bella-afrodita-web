@@ -12,24 +12,23 @@
     <link rel="shortcut icon" href="./images/LOGO.png">
     <link rel="apple-touch-icon" href="./images/LOGO.png">
 
-    <meta name="description" content="Mi Bella Afrodita: Lencería en San Juan. Confección cuidada, calce anatómico y encajes seleccionados. Venta minorista y mayorista.">
+    <meta name="description" content="Lencería Mi Bella Afrodita en San Juan. Suavidad, calce real y diseño pensado para vos. Venta minorista y mayorista desde 3 prendas surtidas.">
     <meta name="keywords" content="lencería, Mi Bella Afrodita, San Juan, conjuntos, bombachas, boxers, medias">
-    <meta name="author" content="Alexander Baez">
+    <meta name="author" content="Lencería Mi Bella Afrodita">
 
     <!-- OpenGraph Metadata -->
-    <meta property="og:site_name" content="Mi Bella Afrodita">
+    <meta property="og:site_name" content="Lencería Mi Bella Afrodita">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Mi Bella Afrodita | Lencería en San Juan">
-    <meta property="og:description" content="Lencería en San Juan. Confección cuidada, calce anatómico y encajes seleccionados. Venta minorista y mayorista.">
+    <meta property="og:title" content="Lencería Mi Bella Afrodita | San Juan">
+    <meta property="og:description" content="Suavidad, calce real y diseño pensado para vos. Venta minorista y mayorista desde 3 prendas surtidas en San Juan.">
     <meta property="og:image" content="./images/LOGO.png">
-    <meta property="og:url" content="https://alexanderbaez.github.io/my-bella-afrodita-web/">
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- Framework & Fonts -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="css/index.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -38,53 +37,53 @@
 </head>
 
 <body>
-    <!-- Header Fijo: Admin Bar, Promo Bar & Navbar -->
+    <!-- Header Fijo: Admin Bar, Barra de Anuncios & Navbar Editorial -->
     <header class="fixed-top header-lenceria-wrapper">
         <!-- Contenedor dinámico de Admin Quick Bar (inyectado por script.js si es ROLE_ADMIN) -->
         <div id="admin-quickbar-mount"></div>
 
-        <!-- Announcement Bar de una sola línea sutil (#4A0E17, 30px, 11px) -->
+        <!-- Announcement Bar sutil -->
         <div class="promo-announcement-bar">
             <div class="container text-center">
                 <span class="promo-text active" id="promo-msg-0">
-                    Acceso Mayorista: <strong>3 o más prendas</strong> activan precio especial automáticamente
+                    Descuento Mayorista Automático: <strong>3 o más prendas surtidas</strong> activan precio especial
                 </span>
                 <span class="promo-text" id="promo-msg-1">
-                    Envíos en el día por moto cadetería en <strong>San Juan</strong> &bull; Tienda 100% Online
+                    Envíos discretos en el día por moto en <strong>San Juan</strong> &bull; Tienda 100% Online
                 </span>
                 <span class="promo-text" id="promo-msg-2">
-                    Atención privada y asesoramiento de calce vía <strong>WhatsApp</strong>
+                    Asesoramiento de talles y calce personalizado vía <strong>WhatsApp</strong>
                 </span>
             </div>
         </div>
 
-        <!-- Navbar Principal -->
-        <nav class="navbar navbar-expand-lg" id="mainNav">
+        <!-- Navbar Principal con Logotipo Tipográfico Editorial -->
+        <nav class="navbar navbar-expand-lg ba-navbar" id="mainNav">
             <div class="container">
-                <a class="navbar-brand-custom" href="./index.html">
-                    <img src="./images/LOGO.png" alt="Mi Bella Afrodita" class="navbar-logo" decoding="async">
-                    <span class="navbar-brand-text d-none d-md-inline">Mi Bella Afrodita</span>
+                <a class="ba-brand-wordmark text-decoration-none" href="./index.html" aria-label="Lencería Mi Bella Afrodita Inicio">
+                    <span class="ba-brand-name">MI BELLA AFRODITA</span>
+                    <span class="ba-brand-tagline">LENCERÍA &bull; SAN JUAN</span>
                 </a>
 
-                <!-- Buscador discreto, bolsa de compras con badge minimalista y menú hamburguesa -->
-                <div class="header-actions-wrap order-lg-last">
+                <!-- Controles rápidos: Tema, Buscador, Bolsa y Menú -->
+                <div class="header-actions-wrap order-lg-last d-flex align-items-center gap-1">
                     <button type="button" class="btn-theme-toggle" id="btn-theme-toggle" onclick="alternarTemaTienda()" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema claro u oscuro" aria-pressed="false">
                         <i class="fas fa-moon" aria-hidden="true"></i>
                     </button>
-                    <a class="nav-icon-link" href="./productos.html" title="Buscar prendas" aria-label="Buscar">
-                        <i class="fas fa-search"></i>
+                    <a class="nav-icon-link" href="./productos.html" title="Buscar prendas" aria-label="Buscar prendas">
+                        <i class="fas fa-search" aria-hidden="true"></i>
                     </a>
                     <a class="nav-icon-link position-relative" href="#" id="cartIcon" onclick="abrirCarritoDrawer(); return false;" title="Bolsa de Compras" aria-label="Bolsa de Compras">
-                        <i class="fas fa-shopping-bag"></i>
+                        <i class="fas fa-shopping-bag" aria-hidden="true"></i>
                         <span id="cart-count">0</span>
                     </a>
-                    <button class="navbar-toggler p-1 border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Navegación">
-                        <i class="fas fa-bars text-dark"></i>
+                    <button class="navbar-toggler p-1 border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                        <i class="fas fa-bars" aria-hidden="true"></i>
                     </button>
                 </div>
 
                 <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto align-items-center">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
                         <li class="nav-item"><a class="nav-link active" href="./index.html">INICIO</a></li>
                         <li class="nav-item"><a class="nav-link" href="./productos.html?categoria=CONJUNTOS">CONJUNTOS</a></li>
                         <li class="nav-item"><a class="nav-link" href="./productos.html?categoria=BOMBACHAS">BOMBACHAS</a></li>
@@ -96,74 +95,35 @@
         </nav>
     </header>
 
-    <main>
-        <!-- 1. HERO SECTION DE ALTA CONVERSIÓN COMERCIAL -->
-        <section class="hero-editorial-section">
-            <div class="hero-editorial-banner">
-                <img src="./images/session-Conjuntos.jpg" alt="Mi Bella Afrodita Lencería San Juan" class="hero-editorial-img" fetchpriority="high" decoding="async">
-                <div class="hero-editorial-overlay"></div>
-                <div class="container hero-editorial-content text-center">
-                    <span class="hero-editorial-eyebrow">
-                        <i class="fas fa-sparkles" aria-hidden="true"></i> TIENDA ONLINE EN SAN JUAN &bull; ENVÍOS EN EL DÍA
-                    </span>
-                    <h1 class="hero-editorial-title">Lencería diseñada para tu comodidad y seguridad</h1>
-                    <p class="hero-editorial-subtitle">
-                        Aprovechá precio especial llevando 3 o más prendas de cualquier categoría. Envíos discretos en moto a toda la provincia.
-                    </p>
-                    <div class="hero-cta-group d-flex flex-wrap justify-content-center align-items-center gap-3">
-                        <a href="./productos.html?categoria=CONJUNTOS" class="hero-btn-primary">
-                            VER COLECCIÓN <i class="fas fa-arrow-right ms-2"></i>
-                        </a>
-                        <a href="https://wa.me/5492646121771?text=%C2%A1Hola%20Mi%20Bella%20Afrodita!%20Quisiera%20asesoramiento%20sobre%20modelos%20y%20talles%20disponibles." target="_blank" class="hero-btn-whatsapp">
-                            <i class="fab fa-whatsapp me-2" aria-hidden="true"></i> CONSULTAR POR WHATSAPP
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. CINTA DE BENEFICIOS (TRUST BAR) COMPACTA -->
-        <section class="values-strip-section">
+    <main class="ba-main-home">
+        <!-- 1. HERO EDITORIAL SPLIT (2 COLUMNAS DESKTOP / APILADO COMPACTO MÓVIL) -->
+        <section class="ba-hero" aria-label="Presentación de la nueva colección">
             <div class="container">
-                <div class="trust-bar-track">
-                    <!-- Señal 1: Envíos en moto -->
-                    <div class="value-strip-item">
-                        <div class="value-strip-card">
-                            <span class="value-strip-icon" aria-hidden="true"><i class="fas fa-motorcycle"></i></span>
-                            <div class="value-strip-content">
-                                <h3 class="value-strip-title">
-                                    <span class="d-none d-md-inline">Envíos en el día en San Juan</span>
-                                    <span class="d-md-none">Envíos en el día</span>
-                                </h3>
-                                <p class="value-strip-desc">Moto cadetería coordinada a domicilio</p>
-                            </div>
+                <div class="ba-hero-grid">
+                    <!-- Columna Izquierda: Editorial Copy & CTAs -->
+                    <div class="ba-hero-copy">
+                        <span class="ba-hero-eyebrow">NUEVA COLECCIÓN &bull; SAN JUAN</span>
+                        <h1 class="ba-hero-title">Suavidad, calce real y diseño pensado para vos</h1>
+                        <p class="ba-hero-subtitle">
+                            Lencería pensada para acompañarte todos los días con confort y elegancia. Comprá por unidad o activá <strong>precio mayorista automático</strong> llevando 3 o más prendas surtidas.
+                        </p>
+                        <div class="ba-hero-actions">
+                            <a href="./productos.html" class="ba-btn-primary">
+                                Ver Colección <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
+                            </a>
+                            <a href="#beneficio-mayorista" class="ba-link-secondary">
+                                Precios Mayoristas x3 <i class="fas fa-chevron-down ms-1" aria-hidden="true"></i>
+                            </a>
                         </div>
                     </div>
 
-                    <!-- Señal 2: Empaque Discreto -->
-                    <div class="value-strip-item">
-                        <div class="value-strip-card">
-                            <span class="value-strip-icon" aria-hidden="true"><i class="fas fa-box-open"></i></span>
-                            <div class="value-strip-content">
-                                <h3 class="value-strip-title">
-                                    <span class="d-none d-md-inline">Empaque 100% confidencial</span>
-                                    <span class="d-md-none">Empaque discreto</span>
-                                </h3>
-                                <p class="value-strip-desc">Máxima discreción sin marcas exteriores</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Señal 3: Garantía de calidad & asesoría personalizada -->
-                    <div class="value-strip-item">
-                        <div class="value-strip-card">
-                            <span class="value-strip-icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
-                            <div class="value-strip-content">
-                                <h3 class="value-strip-title">
-                                    <span class="d-none d-md-inline">Garantía de calidad & asesoría personalizada</span>
-                                    <span class="d-md-none">Garantía & asesoría</span>
-                                </h3>
-                                <p class="value-strip-desc">Te asesoramos por WhatsApp antes de tu compra para que elijas tu talle exacto sin dudas.</p>
+                    <!-- Columna Derecha: Fotografía Editorial 4:5 + Tarjeta Flotante Sutil -->
+                    <div class="ba-hero-media">
+                        <div class="ba-hero-frame">
+                            <img src="./images/session-Conjuntos.jpg" alt="Colección de Lencería Mi Bella Afrodita en San Juan" class="ba-hero-img" fetchpriority="high" decoding="async">
+                            <div class="ba-hero-float-card">
+                                <i class="fas fa-motorcycle" aria-hidden="true"></i>
+                                <span>Envíos discretos en el día &bull; San Juan</span>
                             </div>
                         </div>
                     </div>
@@ -171,188 +131,222 @@
             </div>
         </section>
 
-        <!-- 3. BARRA DE CATEGORÍAS RÁPIDAS (VISUAL GRID / STORIES) -->
-        <section class="quick-categories-section py-4 py-md-5">
+        <!-- 2. CINTA DE CONFIANZA CONTENIDA (CERO SUPERPOSICIÓN / CERO DESBORDE) -->
+        <section class="ba-trust-strip" aria-label="Beneficios de compra">
             <div class="container">
-                <div class="section-editorial-header text-center mb-4">
-                    <span class="section-eyebrow">Explorá por Categoría</span>
-                    <h2 class="section-heading-editorial" style="font-size: clamp(1.8rem, 3.5vw, 2.5rem);">Colecciones Esenciales</h2>
-                    <p class="section-subtext">Acceso directo a nuestras líneas de lencería en San Juan.</p>
-                </div>
-
-                <div class="row g-2 g-md-3 g-lg-4 categories-scroll-track">
-                    <!-- Categoría 1: CONJUNTOS -->
-                    <div class="col-6 col-md-3">
-                        <a href="./productos.html?categoria=CONJUNTOS" class="category-story-card" title="Ver Conjuntos">
-                            <div class="category-story-img-wrap">
-                                <img src="./images/session-Conjuntos.jpg" alt="Conjuntos de Lencería" class="category-story-img" loading="lazy" decoding="async">
-                                <div class="category-story-overlay"></div>
-                            </div>
-                            <div class="category-story-content">
-                                <span class="category-story-badge">Colección</span>
-                                <h3 class="category-story-title">CONJUNTOS</h3>
-                                <span class="category-story-cta">Ver modelos <i class="fas fa-arrow-right ms-1"></i></span>
-                            </div>
-                        </a>
+                <div class="ba-trust-grid">
+                    <div class="ba-trust-item">
+                        <span class="ba-trust-icon" aria-hidden="true"><i class="fas fa-motorcycle"></i></span>
+                        <div>
+                            <h2 class="ba-trust-title">Envíos en el día en San Juan</h2>
+                            <p class="ba-trust-desc">Moto cadetería coordinada a domicilio.</p>
+                        </div>
                     </div>
-
-                    <!-- Categoría 2: BOMBACHAS & LESS -->
-                    <div class="col-6 col-md-3">
-                        <a href="./productos.html?categoria=BOMBACHAS" class="category-story-card" title="Ver Bombachas & Less">
-                            <div class="category-story-img-wrap">
-                                <img src="./images/session-bombis.jpg" alt="Bombachas y Colaless" class="category-story-img" loading="lazy" decoding="async">
-                                <div class="category-story-overlay"></div>
-                            </div>
-                            <div class="category-story-content">
-                                <span class="category-story-badge">Esenciales</span>
-                                <h3 class="category-story-title">BOMBACHAS & LESS</h3>
-                                <span class="category-story-cta">Ver modelos <i class="fas fa-arrow-right ms-1"></i></span>
-                            </div>
-                        </a>
+                    <div class="ba-trust-item">
+                        <span class="ba-trust-icon" aria-hidden="true"><i class="fas fa-box-open"></i></span>
+                        <div>
+                            <h2 class="ba-trust-title">Empaque 100% discreto</h2>
+                            <p class="ba-trust-desc">Envíos cerrados sin marcas exteriores.</p>
+                        </div>
                     </div>
-
-                    <!-- Categoría 3: LÍNEA MASCULINA -->
-                    <div class="col-6 col-md-3">
-                        <a href="./productos.html?categoria=MASCULINO" class="category-story-card" title="Ver Línea Masculina">
-                            <div class="category-story-img-wrap">
-                                <img src="./images/masculino.png" alt="Línea Masculina" class="category-story-img" loading="lazy" decoding="async">
-                                <div class="category-story-overlay"></div>
-                            </div>
-                            <div class="category-story-content">
-                                <span class="category-story-badge">Confort</span>
-                                <h3 class="category-story-title">LÍNEA MASCULINA</h3>
-                                <span class="category-story-cta">Ver modelos <i class="fas fa-arrow-right ms-1"></i></span>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Categoría 4: MEDIAS -->
-                    <div class="col-6 col-md-3">
-                        <a href="./productos.html?categoria=MEDIAS" class="category-story-card" title="Ver Medias">
-                            <div class="category-story-img-wrap">
-                                <img src="./images/Medias-Alo-dama.jpg" alt="Medias" class="category-story-img" loading="lazy" decoding="async">
-                                <div class="category-story-overlay"></div>
-                            </div>
-                            <div class="category-story-content">
-                                <span class="category-story-badge">Diseño</span>
-                                <h3 class="category-story-title">MEDIAS</h3>
-                                <span class="category-story-cta">Ver modelos <i class="fas fa-arrow-right ms-1"></i></span>
-                            </div>
-                        </a>
+                    <div class="ba-trust-item">
+                        <span class="ba-trust-icon" aria-hidden="true"><i class="fas fa-tags"></i></span>
+                        <div>
+                            <h2 class="ba-trust-title">Mayorista desde 3 prendas</h2>
+                            <p class="ba-trust-desc">Combiná modelos y talles con descuento automático.</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. SECCIÓN "LOS FAVORITOS DE LA SEMANA" -->
-        <section class="py-4 py-md-5 favorites-week-section" id="destacados">
-            <div class="container py-2 py-md-3">
-                <div class="section-editorial-header text-center mb-4">
-                    <span class="section-eyebrow">Selección de la Semana • San Juan</span>
-                    <h2 class="section-heading-editorial">Los Favoritos de la Semana</h2>
-                    <p class="section-subtext">Prendas con alta demanda por su diseño, confort anatómico y calce perfecto.</p>
+        <!-- 3. CATEGORÍAS LOOKBOOK COMPACTO Y HOMOGÉNEO -->
+        <section class="ba-categories" aria-label="Explorar por categoría">
+            <div class="container">
+                <div class="ba-section-head">
+                    <div>
+                        <span class="ba-eyebrow">EXPLORÁ POR LÍNEA</span>
+                        <h2 class="ba-section-title">Colecciones Esenciales</h2>
+                    </div>
+                    <a href="./productos.html" class="ba-section-link d-none d-md-inline-flex">
+                        Ver todo el catálogo <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
+                    </a>
                 </div>
 
-                <div class="row g-2 g-md-3 g-lg-4 align-items-stretch" id="featured-products-home" style="min-height: 250px; display: flex !important; visibility: visible !important;">
-                    <!-- Renderizado dinámicamente desde /api/productos/destacados por script.js (4 prendas) -->
+                <div class="ba-cat-grid">
+                    <a href="./productos.html?categoria=CONJUNTOS" class="ba-cat-card">
+                        <div class="ba-cat-media">
+                            <img src="./images/session-Conjuntos.jpg" alt="Conjuntos de Lencería" loading="lazy" decoding="async">
+                            <div class="ba-cat-scrim"></div>
+                        </div>
+                        <div class="ba-cat-caption">
+                            <span class="ba-cat-name">Conjuntos</span>
+                            <span class="ba-cat-sub">Encaje &amp; calce real</span>
+                        </div>
+                    </a>
+
+                    <a href="./productos.html?categoria=BOMBACHAS" class="ba-cat-card">
+                        <div class="ba-cat-media">
+                            <img src="./images/session-bombis.jpg" alt="Bombachas y Colaless" loading="lazy" decoding="async">
+                            <div class="ba-cat-scrim"></div>
+                        </div>
+                        <div class="ba-cat-caption">
+                            <span class="ba-cat-name">Bombachas</span>
+                            <span class="ba-cat-sub">Less, vedetinas &amp; culottes</span>
+                        </div>
+                    </a>
+
+                    <a href="./productos.html?categoria=MASCULINO" class="ba-cat-card">
+                        <div class="ba-cat-media">
+                            <img src="./images/masculino.png" alt="Línea Masculina" loading="lazy" decoding="async">
+                            <div class="ba-cat-scrim"></div>
+                        </div>
+                        <div class="ba-cat-caption">
+                            <span class="ba-cat-name">Masculino</span>
+                            <span class="ba-cat-sub">Boxers &amp; confort diario</span>
+                        </div>
+                    </a>
+
+                    <a href="./productos.html?categoria=MEDIAS" class="ba-cat-card">
+                        <div class="ba-cat-media">
+                            <img src="./images/Medias-Alo-dama.jpg" alt="Medias" loading="lazy" decoding="async">
+                            <div class="ba-cat-scrim"></div>
+                        </div>
+                        <div class="ba-cat-caption">
+                            <span class="ba-cat-name">Medias</span>
+                            <span class="ba-cat-sub">Diseño &amp; suavidad</span>
+                        </div>
+                    </a>
+
+                    <a href="./productos.html" class="ba-cat-card ba-cat-card-all">
+                        <div class="ba-cat-media ba-cat-media-all">
+                            <div class="ba-cat-all-inner">
+                                <span class="ba-cat-all-icon" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                                <span class="ba-cat-all-title">Ver Todo</span>
+                                <span class="ba-cat-all-sub">Catálogo completo</span>
+                            </div>
+                        </div>
+                        <div class="ba-cat-caption">
+                            <span class="ba-cat-name">Ver Todo</span>
+                            <span class="ba-cat-sub">Todas las prendas</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. VITRINA "FAVORITOS DE LA SEMANA" -->
+        <section class="ba-featured" id="destacados" aria-label="Favoritos de la semana">
+            <div class="container">
+                <div class="ba-section-head">
+                    <div>
+                        <span class="ba-eyebrow">SELECCIÓN DESTACADA</span>
+                        <h2 class="ba-section-title">Favoritos de la Semana</h2>
+                    </div>
+                    <a href="./productos.html" class="ba-section-link">
+                        Ver todo <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="row g-3 align-items-stretch" id="featured-products-home" style="min-height: 240px;">
                     <div class="col-12 text-center py-5">
                         <div class="spinner-border" role="status" style="width: 2rem; height: 2rem; color: var(--color-secondary);">
                             <span class="visually-hidden">Cargando favoritos de la semana...</span>
                         </div>
                     </div>
                 </div>
-
-                <!-- Botón Ver Todos los Productos -->
-                <div class="text-center mt-5">
-                    <a href="./productos.html" class="btn-view-all-favorites">
-                        VER TODOS LOS PRODUCTOS <i class="fas fa-arrow-right ms-2"></i>
-                    </a>
-                </div>
             </div>
         </section>
 
-
-        <!-- 4. SECCIÓN DE PRUEBA SOCIAL Y RESEÑAS DE CLIENTAS (TESTIMONIOS) -->
-        <section class="testimonials-section">
+        <!-- 5. PROPUESTA MAYORISTA AUTOMÁTICA EN 3 PASOS -->
+        <section class="ba-wholesale-band" id="beneficio-mayorista" aria-label="Cómo funciona el precio mayorista">
             <div class="container">
-                <div class="section-editorial-header text-center mb-4">
-                    <span class="section-eyebrow">Experiencias Reales &bull; San Juan</span>
-                    <h2 class="section-heading-editorial">Clientas que Eligen Mi Bella Afrodita</h2>
-                    <p class="section-subtext">La confianza y satisfacción de quienes ya visten nuestras prendas cada día.</p>
-                    <div class="mt-3">
-                        <button type="button" class="btn-atelier-review" onclick="abrirModalResena()" id="btnAbrirModalResena">
-                            <i class="fas fa-heart me-2" aria-hidden="true"></i>Dejar mi Experiencia
-                        </button>
+                <div class="ba-wholesale-box">
+                    <div class="ba-wholesale-head">
+                        <span class="ba-eyebrow">BENEFICIO AUTOMÁTICO EN TU BOLSA</span>
+                        <h2 class="ba-section-title">Llevá 3 o más prendas surtidas y pagá precio mayorista</h2>
+                        <p class="ba-wholesale-lead">No necesitás mínimo de compra por modelo ni por talle. Combiná libremente conjuntos, bombachas, línea masculina y medias.</p>
                     </div>
-                </div>
 
-                <!-- Carrusel Atemperado de Reseñas de Clientas -->
-                <div class="reviews-carousel-wrapper position-relative" id="reviewsCarouselOuter">
-                    <!-- Flecha Anterior -->
-                    <button type="button" class="carousel-arrow carousel-arrow-prev" id="btnPrevResena" onclick="moverCarruselResenas(-1)" aria-label="Reseña anterior">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-
-                    <!-- Viewport con overflow hidden -->
-                    <div class="reviews-carousel-viewport" id="reviewsCarouselViewport">
-                        <div class="reviews-carousel-track" id="contenedor-resenas">
-                            <!-- Tarjetas inyectadas dinámicamente como .review-slide-item -->
+                    <div class="ba-steps-grid">
+                        <div class="ba-step-card">
+                            <span class="ba-step-num">01</span>
+                            <h3 class="ba-step-title">Elegí 3+ prendas surtidas</h3>
+                            <p class="ba-step-desc">Combiná cualquier modelo, categoría y talle disponible en la tienda.</p>
+                        </div>
+                        <div class="ba-step-card">
+                            <span class="ba-step-num">02</span>
+                            <h3 class="ba-step-title">Descuento automático</h3>
+                            <p class="ba-step-desc">Al sumar la tercera prenda, tu bolsa aplica la tarifa mayorista al instante.</p>
+                        </div>
+                        <div class="ba-step-card">
+                            <span class="ba-step-num">03</span>
+                            <h3 class="ba-step-title">Coordiná envío discreto</h3>
+                            <p class="ba-step-desc">Confirmás tu pedido en 1 clic por WhatsApp con entrega en moto en San Juan.</p>
                         </div>
                     </div>
 
-                    <!-- Flecha Siguiente -->
-                    <button type="button" class="carousel-arrow carousel-arrow-next" id="btnNextResena" onclick="moverCarruselResenas(1)" aria-label="Siguiente reseña">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
+                    <div class="text-center mt-4">
+                        <a href="./productos.html" class="ba-btn-primary">
+                            Armar mi pedido mayorista <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
+                        </a>
+                    </div>
                 </div>
-
-                <!-- Indicadores Dots -->
-                <div class="reviews-carousel-dots mt-3" id="reviewsCarouselDots"></div>
             </div>
         </section>
 
-        <!-- 5. MANIFIESTO DE MARCA ("THE CRAFT") -->
-        <section class="manifesto-section">
+        <!-- 6. RESEÑAS DE CLIENTAS EN SAN JUAN -->
+        <section class="testimonials-section ba-reviews-section" aria-label="Reseñas de clientas">
             <div class="container">
-                <div class="manifesto-container">
-                    <span class="section-eyebrow">Nuestra Esencia</span>
-                    <h2 class="section-heading-editorial">El Arte del Calce Perfecto</h2>
-                    
-                    <div class="heading-gold-divider">
-                        <i class="fas fa-gem"></i>
+                <div class="ba-section-head">
+                    <div>
+                        <span class="ba-eyebrow">EXPERIENCIAS REALES &bull; SAN JUAN</span>
+                        <h2 class="ba-section-title">Clientas que eligen Mi Bella Afrodita</h2>
+                    </div>
+                    <button type="button" class="ba-btn-outline" onclick="abrirModalResena()" id="btnAbrirModalResena">
+                        <i class="fas fa-pen-nib me-2" aria-hidden="true"></i>Dejar mi experiencia
+                    </button>
+                </div>
+
+                <div class="reviews-carousel-wrapper position-relative" id="reviewsCarouselOuter">
+                    <button type="button" class="carousel-arrow carousel-arrow-prev" id="btnPrevResena" onclick="moverCarruselResenas(-1)" aria-label="Reseña anterior">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="reviews-carousel-viewport" id="reviewsCarouselViewport">
+                        <div class="reviews-carousel-track" id="contenedor-resenas">
+                            <!-- Tarjetas inyectadas dinámicamente por script.js -->
+                        </div>
                     </div>
 
-                    <p class="manifesto-quote">
-                        "La verdadera sofisticación comienza en la intimidad de tu piel: donde el confort invisible se transforma en poder y belleza pura."
-                    </p>
-
-                    <p class="manifesto-body">
-                        Desde nuestra tienda online en <strong>San Juan</strong>, seleccionamos cada prenda pensando en vos. Elegimos encajes suaves, puntillas elastizadas de tacto sedoso y calces anatómicos diseñados para abrazar la diversidad corporal con naturalidad y confort, acompañando tu día a día con confianza.
-                    </p>
-
-                    <a href="./productos.html?categoria=CONJUNTOS" class="btn-haute-couture">
-                        VER COLECCIÓN CONJUNTOS
-                    </a>
+                    <button type="button" class="carousel-arrow carousel-arrow-next" id="btnNextResena" onclick="moverCarruselResenas(1)" aria-label="Siguiente reseña">
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
                 </div>
+
+                <div class="reviews-carousel-dots mt-3" id="reviewsCarouselDots"></div>
             </div>
         </section>
     </main>
 
-    <!-- Drawer de Bolsa de Compras inyectado dinámicamente por js/ux-helpers.js -->
+    <!-- Drawer de Bolsa de Compras y Modales compartidos inyectados dinámicamente por js/ux-helpers.js -->
 
     <!-- Botón Flotante de WhatsApp -->
-    <a href="https://wa.me/5492646121771?text=Hola!%20Quisiera%20hacer%20una%20consulta%20sobre%20lencer%C3%ADa%20en%20Mi%20Bella%20Afrodita%20%E2%9C%A8" target="_blank" class="whatsapp-flotante" title="Asesoramiento por WhatsApp">
-        <i class="fab fa-whatsapp"></i>
+    <a href="https://wa.me/5492646121771?text=Hola!%20Quisiera%20hacer%20una%20consulta%20sobre%20lencer%C3%ADa%20en%20Mi%20Bella%20Afrodita" target="_blank" class="whatsapp-flotante" title="Asesoramiento por WhatsApp" aria-label="Consultar por WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
     </a>
 
-    <!-- Footer -->
-    <footer class="footer-lenceria">
+    <!-- Footer Limpio y Compacto -->
+    <footer class="footer-lenceria ba-footer">
         <div class="container">
             <div class="row g-4 align-items-start">
                 <div class="col-12 col-md-4 text-center text-md-start">
-                    <img src="./images/LOGO.png" alt="Lencería Mi Bella Afrodita" class="footer-logo mb-3" loading="lazy" decoding="async">
-                    <p class="small text-muted pe-md-4 mb-0" style="line-height: 1.7;">
-                        Lencería Mi Bella Afrodita en San Juan, Argentina. Calce anatómico, texturas suaves y atención personalizada.
+                    <a class="ba-brand-wordmark ba-brand-wordmark-footer text-decoration-none mb-2" href="./index.html">
+                        <span class="ba-brand-name">MI BELLA AFRODITA</span>
+                        <span class="ba-brand-tagline">LENCERÍA &bull; SAN JUAN</span>
+                    </a>
+                    <p class="small text-muted pe-md-4 mb-0 mt-2" style="line-height: 1.65;">
+                        Lencería Mi Bella Afrodita en San Juan, Argentina. Calce anatómico, texturas suaves y atención personalizada 100% online.
                     </p>
                 </div>
                 <div class="col-12 col-sm-6 col-md-4 text-center">
@@ -362,29 +356,26 @@
                         <li><a href="#" onclick="abrirCentroConfianza('cuidados'); return false;">Cuidados de la Lencería</a></li>
                         <li><a href="#" onclick="abrirCentroConfianza('faq'); return false;">Preguntas Frecuentes (FAQ)</a></li>
                         <li><a href="#" onclick="abrirGuiaMedidas(); return false;">Guía de Medidas (cm)</a></li>
-                        <li><a href="./productos.html?categoria=CONJUNTOS">Colección Conjuntos</a></li>
                     </ul>
                 </div>
                 <div class="col-12 col-sm-6 col-md-4 text-center text-md-end">
                     <h5>Conectar</h5>
                     <div class="d-flex justify-content-center justify-content-md-end gap-2 mb-3">
-                        <a href="https://www.instagram.com/mybellaafrodita/" target="_blank" class="footer-social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="footer-social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="footer-social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
-                        <a href="https://wa.me/5492646121771" target="_blank" class="footer-social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.instagram.com/mybellaafrodita/" target="_blank" class="footer-social-icon" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="#" class="footer-social-icon" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="#" class="footer-social-icon" title="TikTok" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+                        <a href="https://wa.me/5492646121771" target="_blank" class="footer-social-icon" title="WhatsApp" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
                     </div>
                     <p class="small text-muted mb-0">San Juan &bull; Despachos discretos a todo el país</p>
                 </div>
             </div>
-            <hr class="my-4" style="border-color: rgba(197, 168, 128, 0.22);">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-center small text-muted gap-1" style="letter-spacing: 1px; font-size: 0.72rem;">
+            <hr class="my-4" style="border-color: var(--border-subtle);">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-center small text-muted gap-1" style="letter-spacing: 0.8px; font-size: 0.72rem;">
                 <p class="mb-0">&copy; 2026 Lencería Mi Bella Afrodita. Todos los derechos reservados.</p>
                 <p class="mb-0 text-uppercase">San Juan, Argentina</p>
             </div>
         </div>
     </footer>
-
-    <!-- Modales compartidos (Guía de Medidas y Centro de Confianza) inyectados dinámicamente por js/ux-helpers.js -->
 
     <!-- MODAL DEJAR RESEÑA CLIENTA -->
     <div class="modal fade" id="modalNuevaResena" tabindex="-1" aria-labelledby="modalNuevaResenaLabel" aria-hidden="true">
@@ -392,14 +383,13 @@
             <div class="modal-content modal-lenceria-card">
                 <div class="modal-header border-0 pb-0 position-relative">
                     <div class="w-100 text-center pt-2">
-                        <span class="section-eyebrow text-uppercase" style="letter-spacing: 2px; font-size: 0.72rem; color: var(--rose-primary);">Tu Experiencia</span>
-                        <h4 class="modal-title font-playfair fw-bold text-dark mt-1" id="modalNuevaResenaLabel">Compartí tu Experiencia 💕</h4>
+                        <span class="ba-eyebrow">TU EXPERIENCIA</span>
+                        <h4 class="modal-title font-playfair fw-bold text-dark mt-1" id="modalNuevaResenaLabel">Compartí tu Experiencia</h4>
                     </div>
                     <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body p-4">
                     <form id="formNuevaResena" onsubmit="enviarNuevaResena(event)">
-                        <!-- Selector de Estrellas Interactivo -->
                         <div class="mb-4 text-center">
                             <label class="form-label d-block text-muted small fw-semibold text-uppercase mb-2">Tu Calificación</label>
                             <div class="star-rating-selector d-inline-flex gap-2" id="starRatingSelector">
@@ -412,13 +402,11 @@
                             <input type="hidden" id="resenaEstrellasInput" value="5" required>
                         </div>
 
-                        <!-- Nombre -->
                         <div class="mb-3">
                             <label for="resenaNombre" class="form-label small fw-semibold text-dark">Tu Nombre / Apodo <span class="text-danger">*</span></label>
                             <input type="text" class="form-control lenceria-input" id="resenaNombre" placeholder="Ej: Camila M. o Julieta" maxlength="60" required>
                         </div>
 
-                        <!-- Departamento / Zona de San Juan -->
                         <div class="mb-3">
                             <label for="resenaDepto" class="form-label small fw-semibold text-dark">Departamento / Zona <span class="text-danger">*</span></label>
                             <select class="form-select lenceria-input" id="resenaDepto" required>
@@ -446,7 +434,6 @@
                             </select>
                         </div>
 
-                        <!-- Comentario -->
                         <div class="mb-3">
                             <label for="resenaComentario" class="form-label small fw-semibold text-dark">¿Qué te parecieron nuestras prendas o atención? <span class="text-danger">*</span></label>
                             <textarea class="form-control lenceria-input" id="resenaComentario" rows="3" placeholder="Contanos sobre la calidad, el calce, el empaque o la atención por WhatsApp..." maxlength="500" required></textarea>
@@ -454,8 +441,8 @@
                         </div>
 
                         <div class="d-grid mt-4">
-                            <button type="submit" class="btn-atelier-submit btn-enviar-resena" id="btnEnviarResena">
-                                Publicar mi Reseña 💕
+                            <button type="submit" class="ba-btn-primary w-100 justify-content-center" id="btnEnviarResena">
+                                Publicar mi Reseña
                             </button>
                         </div>
                     </form>

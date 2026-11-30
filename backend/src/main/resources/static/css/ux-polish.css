@@ -1868,3 +1868,670 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22) !important;
 }
 
+/* ---------- 15. REDISEÑO ESTRUCTURAL PORTADA (SPEC 009 — LOUNGE / INTIMISSIMI / CARO CUORE) ---------- */
+
+/* 15.1 Logotipo Tipográfico Editorial Nítido (Header & Footer) */
+.ba-brand-wordmark {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1.05;
+    gap: 3px;
+    padding: 4px 0;
+}
+
+.ba-brand-name {
+    font-family: var(--font-serif);
+    font-size: clamp(1.12rem, 2.5vw, 1.48rem);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--text-charcoal);
+    white-space: nowrap;
+}
+
+.ba-brand-tagline {
+    font-family: var(--font-sans);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+}
+
+.ba-brand-wordmark-footer {
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .ba-brand-wordmark-footer {
+        align-items: flex-start;
+    }
+}
+
+.ba-navbar {
+    background-color: var(--bg-white) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    padding: 10px 0 !important;
+}
+
+[data-theme="dark"] .ba-navbar {
+    background-color: rgba(17, 14, 16, 0.96) !important;
+    border-bottom-color: var(--border-subtle) !important;
+}
+
+/* 15.2 Compensación limpia del Header fijo */
+.ba-main-home {
+    padding-top: 96px;
+}
+
+@media (min-width: 992px) {
+    .ba-main-home {
+        padding-top: 106px;
+    }
+}
+
+/* 15.3 Hero Editorial Split (2 columnas desktop / apilado compacto móvil) */
+.ba-hero {
+    background-color: var(--bg-ivory);
+    padding: 20px 0 36px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ba-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+}
+
+@media (min-width: 992px) {
+    .ba-hero {
+        padding: 40px 0 56px;
+    }
+
+    .ba-hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 48px;
+    }
+}
+
+.ba-hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.ba-hero-eyebrow,
+.ba-eyebrow {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+}
+
+.ba-hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.05rem, 5.2vw, 3.55rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--text-charcoal);
+    margin: 0;
+}
+
+.ba-hero-subtitle {
+    font-family: var(--font-sans);
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    line-height: 1.65;
+    color: var(--text-taupe);
+    max-width: 490px;
+    margin: 0;
+}
+
+.ba-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    margin-top: 6px;
+    width: 100%;
+}
+
+.ba-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 26px;
+    border-radius: 6px;
+    background-color: var(--color-secondary);
+    border: 1px solid var(--color-secondary);
+    color: #FFFFFF !important;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: var(--transition-editorial);
+}
+
+.ba-btn-primary:hover {
+    background-color: var(--color-secondary-hover);
+    border-color: var(--color-secondary-hover);
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+}
+
+.ba-link-secondary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-charcoal);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold-champagne);
+    padding-bottom: 2px;
+    transition: var(--transition-editorial);
+}
+
+.ba-link-secondary:hover {
+    color: var(--color-secondary);
+    border-bottom-color: var(--color-secondary);
+}
+
+.ba-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    background-color: transparent;
+    border: 1px solid var(--border-control);
+    color: var(--text-charcoal);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: var(--transition-editorial);
+}
+
+.ba-btn-outline:hover {
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+    background-color: var(--bg-rose-subtle);
+}
+
+.ba-hero-media {
+    width: 100%;
+}
+
+.ba-hero-frame {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    aspect-ratio: 4 / 5;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: var(--bg-warm-subtle);
+    border: 1px solid var(--border-subtle);
+}
+
+.ba-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.ba-hero-float-card {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(250, 247, 244, 0.92);
+    color: #1F1A1C;
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.ba-hero-float-card i {
+    color: #6E182F;
+}
+
+[data-theme="dark"] .ba-hero-float-card {
+    background: rgba(17, 14, 16, 0.88);
+    color: #F6EFEA;
+    border-color: rgba(223, 192, 138, 0.35);
+}
+
+[data-theme="dark"] .ba-hero-float-card i {
+    color: var(--gold-champagne);
+}
+
+@media (max-width: 767.98px) {
+    .ba-hero {
+        padding: 12px 0 24px;
+    }
+
+    .ba-hero-frame {
+        aspect-ratio: 4 / 4.2;
+        max-height: 410px;
+    }
+
+    .ba-hero-actions .ba-btn-primary {
+        flex: 1 1 auto;
+    }
+}
+
+/* 15.4 Cinta de Confianza Contenida (Cero Superposición / Cero Desborde) */
+.ba-trust-strip {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    background-color: var(--bg-warm-subtle);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 20px 0;
+}
+
+.ba-trust-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+@media (min-width: 768px) {
+    .ba-trust-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+.ba-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-subtle);
+    min-width: 0;
+}
+
+.ba-trust-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--bg-rose-subtle);
+    color: var(--color-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+[data-theme="dark"] .ba-trust-icon {
+    color: var(--gold-champagne);
+}
+
+.ba-trust-title {
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-charcoal);
+    margin: 0 0 2px;
+    line-height: 1.25;
+}
+
+.ba-trust-desc {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.35;
+}
+
+/* 15.5 Encabezados de Sección y Lookbook de 5 Categorías */
+.ba-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.ba-section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+    font-weight: 500;
+    color: var(--text-charcoal);
+    margin: 4px 0 0;
+    line-height: 1.15;
+}
+
+.ba-section-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+    text-decoration: none;
+    min-height: 40px;
+}
+
+.ba-section-link:hover {
+    color: var(--color-secondary-hover);
+}
+
+[data-theme="dark"] .ba-section-link {
+    color: var(--gold-champagne);
+}
+
+.ba-categories {
+    padding: 44px 0;
+    background-color: var(--bg-ivory);
+}
+
+.ba-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ba-cat-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    group: true;
+}
+
+.ba-cat-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--bg-warm-subtle);
+    border: 1px solid var(--border-subtle);
+}
+
+.ba-cat-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.45s var(--ease-out);
+}
+
+.ba-cat-card:hover .ba-cat-media img {
+    transform: scale(1.04);
+}
+
+.ba-cat-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(31, 26, 28, 0.02) 45%, rgba(31, 26, 28, 0.28) 100%);
+    pointer-events: none;
+}
+
+.ba-cat-media-all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(155deg, var(--bg-rose-subtle), var(--bg-warm-subtle));
+    border: 1px solid var(--border-gold-subtle);
+}
+
+.ba-cat-all-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 16px;
+}
+
+.ba-cat-all-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-secondary);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ba-cat-all-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-charcoal);
+}
+
+.ba-cat-all-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ba-cat-caption {
+    padding: 10px 2px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ba-cat-name {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--text-charcoal);
+    line-height: 1.2;
+}
+
+.ba-cat-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 991.98px) {
+    .ba-categories {
+        padding: 32px 0;
+    }
+
+    .ba-cat-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 12px;
+        padding-bottom: 8px;
+        scrollbar-width: none;
+    }
+
+    .ba-cat-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .ba-cat-card {
+        flex: 0 0 58%;
+        max-width: 58%;
+        scroll-snap-align: start;
+    }
+}
+
+/* 15.6 Vitrina "Favoritos de la Semana" y Tarjetas Modernas Sin Sombras Pesadas */
+.ba-featured {
+    padding: 44px 0;
+    background-color: var(--bg-white);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.product-card-lenceria {
+    border: none !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    border-radius: 0 !important;
+}
+
+.product-card-lenceria:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.product-card-lenceria .product-media-container {
+    border-radius: 10px !important;
+    border: 1px solid var(--border-subtle);
+    transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.product-card-lenceria:hover .product-media-container {
+    border-color: var(--border-gold-subtle);
+}
+
+.product-card-lenceria .product-media-container .img-primary {
+    transition: transform 0.45s var(--ease-out) !important;
+}
+
+.product-card-lenceria:hover .product-media-container .img-primary {
+    transform: scale(1.03);
+}
+
+.product-card-lenceria .product-info-wrap {
+    padding: 10px 2px 4px !important;
+}
+
+@media (max-width: 575.98px) {
+    .ba-featured {
+        padding: 32px 0;
+    }
+
+    #featured-products-home,
+    #contenedor-productos {
+        gap: 12px !important;
+    }
+
+    .product-card-lenceria .product-info-wrap {
+        padding: 8px 0 4px !important;
+    }
+}
+
+/* 15.7 Sección Propuesta Mayorista (#beneficio-mayorista) */
+.ba-wholesale-band {
+    padding: 48px 0;
+    background-color: var(--bg-ivory);
+}
+
+.ba-wholesale-box {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-gold-subtle);
+    border-radius: 14px;
+    padding: 32px 24px;
+}
+
+.ba-wholesale-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 28px;
+}
+
+.ba-wholesale-lead {
+    font-size: 0.9rem;
+    color: var(--text-taupe);
+    margin: 10px 0 0;
+    line-height: 1.6;
+}
+
+.ba-steps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+@media (min-width: 768px) {
+    .ba-wholesale-box {
+        padding: 44px 40px;
+    }
+
+    .ba-steps-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+.ba-step-card {
+    padding: 18px;
+    border-radius: 10px;
+    background-color: var(--bg-warm-subtle);
+    border: 1px solid var(--border-subtle);
+}
+
+.ba-step-num {
+    display: inline-block;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    margin-bottom: 6px;
+}
+
+[data-theme="dark"] .ba-step-num {
+    color: var(--gold-champagne);
+}
+
+.ba-step-title {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-charcoal);
+    margin: 0 0 6px;
+}
+
+.ba-step-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.ba-reviews-section {
+    padding: 44px 0 !important;
+}
+
+/* 15.8 Footer Editorial Limpio */
+.ba-footer {
+    background-color: var(--bg-warm-subtle) !important;
+    border-top: 1px solid var(--border-subtle) !important;
+    padding: 40px 0 24px !important;
+}
+

@@ -665,7 +665,7 @@ function dibujarProductos(lista) {
 
         // Bloque de Precios (Minorista protagonista + Mayorista limpio debajo)
         const wholesaleHtml = p.precioMayorista 
-            ? `<span class="price-wholesale-line" title="Precio especial llevando 3 o más prendas">Llevando 3+: $${Number(p.precioMayorista).toLocaleString('es-AR')} c/u</span>`
+            ? `<span class="price-wholesale-line" title="Precio especial llevando 3 o más prendas">3+ prendas: $${Number(p.precioMayorista).toLocaleString('es-AR')} c/u</span>`
             : '';
 
         // Botón flotante para edición directa en Admin (solo visible si es ROLE_ADMIN)
@@ -891,7 +891,7 @@ async function cargarDestacadosInicio() {
                 const fotoSecundaria = fotos.length > 1 ? fotos[1] : null;
 
                 const wholesaleHtml = p.precioMayorista 
-                    ? `<span class="price-wholesale-line" title="Precio especial llevando 3 o más prendas">Llevando 3+: $${Number(p.precioMayorista).toLocaleString('es-AR')} c/u</span>`
+                    ? `<span class="price-wholesale-line" title="Precio especial llevando 3 o más prendas">3+ prendas: $${Number(p.precioMayorista).toLocaleString('es-AR')} c/u</span>`
                     : '';
 
                 // Extraer talles disponibles
