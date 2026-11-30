@@ -7,6 +7,7 @@ import com.bellafrodita.TiendaBellaAfrodita.usuario.model.Usuario;
 import com.bellafrodita.TiendaBellaAfrodita.usuario.repository.UsuarioRepository;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,6 +17,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.io.InputStream;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import com.bellafrodita.TiendaBellaAfrodita.resena.model.Resena;
 import com.bellafrodita.TiendaBellaAfrodita.resena.repository.ResenaRepository;
@@ -23,6 +25,17 @@ import java.util.List;
 
 @Configuration
 public class DataInitializer {
+
+    private static final ZoneId SAN_JUAN_ZONE = ZoneId.of("America/Argentina/San_Juan");
+
+    @Value("${app.admin.email:}")
+    private String masterAdminEmail;
+
+    @Value("${app.admin.password:}")
+    private String masterAdminPassword;
+
+    @Value("${app.admin.name:Andrea López}")
+    private String masterAdminName;
 
     @Bean
     public CommandLineRunner initDatabase(ProductoRepository productoRepository,
@@ -39,28 +52,33 @@ public class DataInitializer {
                 System.out.println(">>> [DataInitializer] Nota esquema tipo_entrega: " + e.getMessage());
             }
 
-            // 1. SEEDER DE USUARIO ADMINISTRADOR MAESTRO EN MYSQL
+            // 1. SEEDER DE USUARIO ADMINISTRADOR MAESTRO EN MYSQL (credenciales desde entorno / perfil dev)
             String previousAdminEmail = "admin@bellafrodita.com";
             usuarioRepository.findByEmail(previousAdminEmail).ifPresent(oldAdmin -> {
                 usuarioRepository.delete(oldAdmin);
                 System.out.println(">>> [DataInitializer] Administrador previo (" + previousAdminEmail + ") removido de MySQL.");
             });
 
-            String masterAdminEmail = "lopezandre26@gmail.com";
-            Usuario adminMaster = usuarioRepository.findByEmail(masterAdminEmail).orElseGet(() ->
-                    Usuario.builder()
-                            .email(masterAdminEmail)
-                            .fechaCreacion(LocalDateTime.now())
-                            .build()
-            );
+            if (masterAdminEmail != null && !masterAdminEmail.isBlank()
+                    && masterAdminPassword != null && !masterAdminPassword.isBlank()) {
+                String emailNormalizado = masterAdminEmail.trim();
+                Usuario adminMaster = usuarioRepository.findByEmail(emailNormalizado).orElseGet(() ->
+                        Usuario.builder()
+                                .email(emailNormalizado)
+                                .fechaCreacion(LocalDateTime.now(SAN_JUAN_ZONE))
+                                .build()
+                );
 
-            adminMaster.setEmail(masterAdminEmail);
-            adminMaster.setPassword(passwordEncoder.encode("123456789"));
-            adminMaster.setNombre("Andrea López");
-            adminMaster.setRol("ROLE_ADMIN");
-            adminMaster.setActivo(true);
-            usuarioRepository.save(adminMaster);
-            System.out.println(">>> [DataInitializer] ¡ÉXITO! Usuario administrador maestro sincronizado en MySQL: " + masterAdminEmail);
+                adminMaster.setEmail(emailNormalizado);
+                adminMaster.setPassword(passwordEncoder.encode(masterAdminPassword));
+                adminMaster.setNombre(masterAdminName != null && !masterAdminName.isBlank() ? masterAdminName.trim() : "Administrador");
+                adminMaster.setRol("ROLE_ADMIN");
+                adminMaster.setActivo(true);
+                usuarioRepository.save(adminMaster);
+                System.out.println(">>> [DataInitializer] ¡ÉXITO! Usuario administrador maestro sincronizado en MySQL: " + emailNormalizado);
+            } else {
+                System.out.println(">>> [DataInitializer] Omitiendo sincronización de admin maestro: app.admin.email/password no configurados.");
+            }
 
             // 2. SEEDER INICIAL DE PRODUCTOS (SI BD ESTÁ COMPLETAMENTE VACÍA)
             if (productoRepository.count() == 0) {

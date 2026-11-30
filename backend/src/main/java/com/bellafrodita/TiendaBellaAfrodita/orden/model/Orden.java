@@ -5,6 +5,7 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -77,7 +78,7 @@ public class Orden {
     @PrePersist
     public void prePersist() {
         if (this.fechaCreacion == null) {
-            this.fechaCreacion = LocalDateTime.now();
+            this.fechaCreacion = LocalDateTime.now(ZoneId.of("America/Argentina/San_Juan"));
         }
         if (this.estado == null) {
             this.estado = EstadoOrden.PENDIENTE;

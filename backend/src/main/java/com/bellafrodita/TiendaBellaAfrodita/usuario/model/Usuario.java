@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @Entity
 @Table(name = "usuarios")
@@ -40,7 +41,7 @@ public class Usuario {
     @PrePersist
     public void prePersist() {
         if (this.fechaCreacion == null) {
-            this.fechaCreacion = LocalDateTime.now();
+            this.fechaCreacion = LocalDateTime.now(ZoneId.of("America/Argentina/San_Juan"));
         }
     }
 }
