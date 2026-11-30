@@ -37,9 +37,9 @@
   - Entidad `Resena` (`resenas`) con moderación previa (`aprobada=false`, `destacadaHome=false`) y sanitización XSS mediante `HtmlUtils.htmlEscape`.
   - `ResenaController`: envío público (`POST /api/resenas`), lectura pública de destacadas (`GET`/`HEAD /api/resenas/destacadas`) y moderación administrativa (`/api/resenas/admin/**`).
 - **Frontend Estático (`backend/src/main/resources/static/`):**
-  - Páginas: `index.html`, `productos.html`, `producto.html`, `catalogo.html`, `login.html`, `admin.html`.
-  - Scripts: `script.js`, `producto.js`, `admin.js`, `login.js`, `ux-helpers.js`.
-  - Estilos: `index.css`, `producto.css`, `styles.css`, `catalogo-conjuntos.css`, `ux-polish.css` (siempre cargado último).
+  - Páginas activas: `index.html`, `productos.html`, `producto.html`, `login.html`, `admin.html`.
+  - Scripts: `ux-helpers.js` (incluye inyección compartida de `#cart-drawer`, `#modalGuiaMedidas` y `#modalCentroConfianza`), `script.js`, `producto.js`, `admin.js`, `login.js`.
+  - Estilos: `index.css`, `producto.css`, `ux-polish.css` (siempre cargado último).
 
 ## 4. Historial de Specs Implementadas
 - **Baseline Pre-SDD (2026-11-29):** Arquitectura de agentes inicializada sobre el repositorio productivo con 23 tests en verde (`AdminAuthMasterIntegrationTest`, `InventarioYOrdenIntegrationTest`, `OrdenSecurityIntegrationTest`, `ProductoViewControllerTest`, `PublicRoutesSecurityTest`, `TiendaBellaAfroditaApplicationTests`).
@@ -65,6 +65,11 @@
   - Cobertura completa de Medios (`FileUploadIntegrationTest`): rechazo 401 ante anónimos, rechazo 400 por archivo vacío o extensiones no permitidas (`.exe`, `.php`, `.html`), y subida exitosa individual y múltiple de imágenes válidas (`.jpg`, `.png`, `.webp`) con limpieza automática tras la prueba.
   - Corrección de regla arquitectónica de esquemas: removidos `ALTER TABLE` redundantes de `DataInitializer.java` y establecida la política innegociable de migraciones previas para producción (`ddl-auto=validate`).
   - Suite final ampliada a **46/46 tests en verde**.
+- **Spec 004 — `004-limpieza-huerfanos-y-modales` (2026-11-30, Implementada):**
+  - Eliminación de activos huérfanos verificados (H-01 y H-02): removidos `catalogo.html` (372 líneas), `css/catalogo-conjuntos.css` (67 líneas) y `css/styles.css` (1 línea).
+  - Componentización de modales y drawer (H-03): extraídos `#cart-drawer-overlay` / `#cart-drawer`, `#modalGuiaMedidas` y `#modalCentroConfianza` a `inyectarComponentesCompartidos()` en `js/ux-helpers.js` con ejecución idempotente antes de `script.js` y `producto.js`. Eliminados los bloques duplicados en `index.html`, `productos.html` y `producto.html` preservando marcadores Open Graph (`METATAGS_PRODUCTO_START/END`) y textos legales sanitarios.
+  - Desacoplamiento de credenciales visuales en cliente (H-06): removido el literal `lopezandre26@gmail.com` de `login.html` (`admin@ejemplo.com`), `login.js`, `admin.html` (`Administrador`, poblado dinámicamente por `/api/auth/me`) y `script.js` (fallback `Administrador`).
+  - Validación completa: `node --check` 5/5 archivos JS sin errores y **46/46 tests en verde** contra `bella_afrodita_test`.
 
 ## 5. Reglas de Dominio Invariables
 - **Precio Mayorista Automático:** Se activa al llevar `>= 3` unidades en el carrito; si un producto tiene `precioMayorista > 0`, se aplica ese importe; de lo contrario conserva `precioMinorista`.
@@ -114,8 +119,24 @@
   - Si se agrega un segundo constructor en un `@Component` (como `RateLimitFilter` con `Clock` para tests), anotar explícitamente `@Autowired` en el constructor de Spring.
 - **Tests en Windows / Maven:** Ejecutar con `mvn -f backend/pom.xml test` teniendo el servicio MySQL local activo en `127.0.0.1:3306` (se crea y usa automáticamente `bella_afrodita_test`).
 
-## 8. Próximos Pasos (Backlog Priorizado)
-1. **Backlog técnico inicial completado al 100%:** Specs 001, 002 y 003 implementadas y validadas con 46 tests en verde.
-2. **Próximas iniciativas de negocio sugeridas:**
-   - Métricas y reportes de ventas por período en el panel de administración.
-   - Integración opcional de pasarela de pagos (Mercado Pago Checkout Pro / Webhook).
+## 8. Auditoría Integral del Sistema y Mapa Funcional (2026-11-30)
+- **Documento Maestro:** [`docs/AUDITORIA_COMPLETA.md`](file:///c:/PROGRAMACION/PROYECTOS/TiendaBellaAfrodita/TiendaBellaAfrodita/docs/AUDITORIA_COMPLETA.md)
+- **Inventario Funcional y de Pantallas:**
+  - `index.html`: Portada editorial, barra rotativa, grilla rápida de categorías, destacados, testimonios y modales de compra/confianza.
+  - `productos.html`: Catálogo de producción principal, filtros reactivos por categoría y talle, buscador instantáneo, ordenamiento y drawer lateral.
+  - `producto.html`: Ficha permalink de prenda con inyección Open Graph de servidor (`ProductoViewController`), selector de talles obligatorio, stock dinámico en tiempo real y micro-tarjeta mayorista.
+  - `login.html`: Acceso privado exclusivo para administradores (`ROLE_ADMIN`).
+  - `admin.html`: Backoffice SPA con 3 pestañas (Catálogo y Productos, Gestión de Pedidos y Cotizaciones, y Moderación de Reseñas).
+- **Activos Huérfanos y Deuda Técnica Detectada:**
+  - ~~`catalogo.html`, `catalogo-conjuntos.css`, `styles.css`~~ — **Resuelto en Spec 004.**
+  - ~~Duplicación de modales (`#modalGuiaMedidas`, `#modalCentroConfianza`, `#cart-drawer`)~~ — **Resuelto en Spec 004** (inyectados desde `js/ux-helpers.js`).
+  - ~~Email admin hardcodeado en vistas/scripts~~ — **Resuelto en Spec 004.**
+  - Pendiente: falta de hermetismo `data-theme="dark"` (sitio en tema claro) y tablas de backoffice en móviles `< 400px`.
+- **Hoja de Ruta de Próximas Specs (SDD):**
+  1. ~~`specs/004-limpieza-huerfanos-y-modales/`~~ *(Implementada 2026-11-30)*.
+  2. `specs/005-ux-mobile-backoffice-y-temas/`: Tarjetas móviles en tablas admin y hermetismo de tema claro/oscuro.
+  3. `specs/006-panel-admin-metricas-export/`: Exportación CSV de pedidos y reportes de facturación.
+
+## 9. Próximos Pasos (Backlog Priorizado)
+1. **Specs implementadas y validadas:** Specs 001, 002, 003 y 004 en verde (46/46 tests).
+2. **Próxima spec recomendada a iniciar:** `specs/005-ux-mobile-backoffice-y-temas/`.

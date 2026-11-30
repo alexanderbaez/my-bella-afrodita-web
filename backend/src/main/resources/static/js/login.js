@@ -32,8 +32,6 @@ function inicializarVistaLogin() {
             emailInput.value = emailGuardado;
             if (passwordInput) passwordInput.focus();
         }
-    } else if (emailInput) {
-        emailInput.value = 'lopezandre26@gmail.com';
     }
 
     // Toggle ver/ocultar contraseña
