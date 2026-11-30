@@ -13,7 +13,7 @@
 
 ## 2. Comandos Operativos
 - **Build:** `mvn -f backend/pom.xml clean package -DskipTests`
-- **Tests:** `mvn -f backend/pom.xml test` (suite actual: **34/34 tests en verde** en 8 clases de test contra MySQL 8 local)
+- **Tests:** `mvn -f backend/pom.xml test` (suite actual: **46/46 tests en verde** en 11 clases de test ejecutadas de forma 100% aislada contra MySQL 8 en `bella_afrodita_test`)
 - **Lint / Chequeo:** `mvn -f backend/pom.xml test-compile` + `node --check` sobre `backend/src/main/resources/static/js/*.js` (5/5 archivos JS sin errores de sintaxis)
 - **Deploy:** `java -jar backend/target/TiendaBellaAfrodita-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod`
 
@@ -58,6 +58,13 @@
   - Reactivación controlada: reactivar una orden cancelada hacia un estado activo revalida y descuenta stock; si no hay disponibilidad, rechaza la reactivación con `StockInsuficienteException`.
   - Trazabilidad y auditoría: `Orden.preUpdate()` y `OrdenResponse.fechaActualizacion` sincronizados en `ZoneId.of("America/Argentina/San_Juan")`.
   - Suite ampliada a **34/34 tests en verde** con `InventarioConcurrenciaIntegrationTest`.
+- **Spec 003 — `003-aislamiento-tests-y-cobertura` (2026-11-30, Implementada):**
+  - Aislamiento total de entorno de tests: configurado `backend/src/test/resources/application.properties` conectando a `bella_afrodita_test?createDatabaseIfNotExist=true` con `ddl-auto=update` y carpetas temporales bajo `target/test-uploads`, garantizando que ninguna prueba altere `bella_afrodita_db`.
+  - Cobertura completa de Reseñas (`ResenaIntegrationTest`): envío público sanitizado XSS (`HtmlUtils.htmlEscape`), listado público exclusivo de reseñas aprobadas y destacadas, y moderación RBAC completa con `ROLE_ADMIN` (listado, toggle aprobada/destacada y eliminación).
+  - Cobertura completa de Productos (`ProductoIntegrationTest`): lectura pública GET/HEAD de catálogo y productos destacados, rechazo 401 a anónimos en mutaciones, y ciclo CRUD completo + toggles con `ROLE_ADMIN`. Marcados `stockTotal` y `talles` con `access = JsonProperty.Access.READ_ONLY` para compatibilidad limpia con deserialización de payloads.
+  - Cobertura completa de Medios (`FileUploadIntegrationTest`): rechazo 401 ante anónimos, rechazo 400 por archivo vacío o extensiones no permitidas (`.exe`, `.php`, `.html`), y subida exitosa individual y múltiple de imágenes válidas (`.jpg`, `.png`, `.webp`) con limpieza automática tras la prueba.
+  - Corrección de regla arquitectónica de esquemas: removidos `ALTER TABLE` redundantes de `DataInitializer.java` y establecida la política innegociable de migraciones previas para producción (`ddl-auto=validate`).
+  - Suite final ampliada a **46/46 tests en verde**.
 
 ## 5. Reglas de Dominio Invariables
 - **Precio Mayorista Automático:** Se activa al llevar `>= 3` unidades en el carrito; si un producto tiene `precioMayorista > 0`, se aplica ese importe; de lo contrario conserva `precioMinorista`.
@@ -82,6 +89,15 @@
 
 ## 7. Aprendizajes y Errores a Evitar
 - **Orden en `SecurityConfig`:** `/admin.html` y `/js/admin.js` deben declararse **antes** de `/js/**`, `RateLimitFilter` debe ir después de `CorsFilter` (con `FilterRegistrationBean.setEnabled(false)` para evitar doble registro), y los endpoints públicos deben permitir explícitamente `HttpMethod.HEAD`.
+- **Regla Crítica de Esquema JPA en Producción (`ddl-auto=validate`):**
+  - Hibernate valida el esquema en el arranque al construir `EntityManagerFactory`, ANTES de que se ejecute cualquier bean como `DataInitializer`.
+  - Cero comandos `ALTER TABLE` en el código de la aplicación. Toda nueva columna o cambio de esquema requiere su script SQL explícito en las notas de despliegue para ejecutar en MySQL previo al reinicio del servicio `prod`.
+  - **Scripts requeridos para producción al desplegar versión actual:**
+    ```sql
+    ALTER TABLE ordenes MODIFY COLUMN tipo_entrega VARCHAR(50) NOT NULL;
+    UPDATE ordenes SET tipo_entrega = 'ENVIO_MOTO_SAN_JUAN' WHERE tipo_entrega = 'ENVIO_SAN_JUAN';
+    ALTER TABLE ordenes ADD COLUMN fecha_actualizacion DATETIME NULL;
+    ```
 - **Variables de entorno obligatorias en producción (`/etc/systemd/system/bella-afrodita.service`):**
   - `SPRING_PROFILES_ACTIVE=prod`
   - `DB_URL` (ej. `jdbc:mysql://localhost:3306/bella_afrodita_db?useSSL=false&serverTimezone=America/Argentina/San_Juan`)
@@ -90,10 +106,16 @@
   - `CORS_ALLOWED_ORIGINS=https://bellaafrodita.baezpos.com`
   - `APP_BASE_URL=https://bellaafrodita.baezpos.com`
   - Opcionales de assets/rate limit: `UPLOAD_DIR`, `STATIC_IMAGES_DIR`, `THUMBNAILS_DIR`, `RATE_LIMIT_LOGIN_PER_MINUTE`, `RATE_LIMIT_CHECKOUT_PER_MINUTE`, `RATE_LIMIT_RESENAS_PER_MINUTE`.
+- **Deuda técnica resuelta:**
+  - Aislamiento de base de datos de tests completado en Spec 003 (`bella_afrodita_test`).
+  - Secretos externalizados y fail-fast en producción completado en Spec 001.
+  - Concurrencia de inventario y cancelaciones completado en Spec 002.
 - **Deuda técnica pendiente:**
-  - No existe `src/test/resources/application.properties` ni base de test aislada: los tests `@SpringBootTest` corren actualmente contra la BD local `bella_afrodita_db`.
   - Si se agrega un segundo constructor en un `@Component` (como `RateLimitFilter` con `Clock` para tests), anotar explícitamente `@Autowired` en el constructor de Spring.
-- **Tests en Windows / Maven:** Ejecutar con `mvn -f backend/pom.xml test` teniendo el servicio MySQL local activo en `127.0.0.1:3306`.
+- **Tests en Windows / Maven:** Ejecutar con `mvn -f backend/pom.xml test` teniendo el servicio MySQL local activo en `127.0.0.1:3306` (se crea y usa automáticamente `bella_afrodita_test`).
 
 ## 8. Próximos Pasos (Backlog Priorizado)
-1. **Aislamiento de Suite de Tests y Cobertura de APIs (`003-aislamiento-tests-y-cobertura`):** Separar configuración/BD de tests (perfil `test`) para no tocar la BD de desarrollo y sumar tests de integración para `ResenaController`, `ProductoController` y `FileUploadController`.
+1. **Backlog técnico inicial completado al 100%:** Specs 001, 002 y 003 implementadas y validadas con 46 tests en verde.
+2. **Próximas iniciativas de negocio sugeridas:**
+   - Métricas y reportes de ventas por período en el panel de administración.
+   - Integración opcional de pasarela de pagos (Mercado Pago Checkout Pro / Webhook).

@@ -44,19 +44,6 @@ public class DataInitializer {
                                           JdbcTemplate jdbcTemplate,
                                           ResenaRepository resenaRepository) {
         return args -> {
-            // 0. ACTUALIZAR ESQUEMA EN MYSQL (Soporte ENVIO_MOTO_SAN_JUAN y fecha_actualizacion)
-            try {
-                jdbcTemplate.execute("ALTER TABLE ordenes MODIFY COLUMN tipo_entrega VARCHAR(50) NOT NULL");
-                jdbcTemplate.execute("UPDATE ordenes SET tipo_entrega = 'ENVIO_MOTO_SAN_JUAN' WHERE tipo_entrega = 'ENVIO_SAN_JUAN'");
-            } catch (Exception e) {
-                System.out.println(">>> [DataInitializer] Nota esquema tipo_entrega: " + e.getMessage());
-            }
-            try {
-                jdbcTemplate.execute("ALTER TABLE ordenes ADD COLUMN fecha_actualizacion DATETIME NULL");
-            } catch (Exception e) {
-                // Columna ya existe o fue creada previamente
-            }
-
             // 1. SEEDER DE USUARIO ADMINISTRADOR MAESTRO EN MYSQL (credenciales desde entorno / perfil dev)
             String previousAdminEmail = "admin@bellafrodita.com";
             usuarioRepository.findByEmail(previousAdminEmail).ifPresent(oldAdmin -> {

@@ -41,6 +41,7 @@
 - **Modo Plan Obligatorio:** Antes de implementar funcionalidades grandes, refactorizaciones multi-archivo o cambios en flujos de checkout/stock/seguridad, presentar un plan técnico y esperar aprobación.
 - **Permitido siempre:** Leer archivos, ejecutar tests, crear tests unitarios/integración y corregir bugs acotados.
 - **Preguntar antes:** Agregar dependencias nuevas en `backend/pom.xml`, modificar esquemas de base de datos o migraciones destructivas, alterar `SecurityConfig`/CORS o cambiar contratos públicos de API/DTOs.
+- **Regla Obligatoria de Migraciones de Esquema en Producción:** En producción rige `spring.jpa.hibernate.ddl-auto=validate`, que valida el esquema durante la construcción de `EntityManagerFactory` ANTES de cualquier `CommandLineRunner`. Por ende, está estrictamente prohibido intentar ejecutar `ALTER TABLE` dentro de `DataInitializer` o código de arranque. Toda nueva columna o cambio de tipo en entidades JPA DEBE incluir su script SQL `ALTER TABLE` explícito en las notas de despliegue para ser ejecutado en el motor MySQL de producción previamente al reinicio del servicio.
 - **Prohibido terminantemente:**
   - Hardcodear nuevos secretos, contraseñas, API keys o tokens en el repositorio (ver deuda técnica registrada en `MEMORY.md` respecto a credenciales dev/seeder).
   - Ejecutar borrados físicos masivos sin autorización explícita.

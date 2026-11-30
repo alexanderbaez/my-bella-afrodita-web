@@ -76,7 +76,7 @@ public class Producto {
         return variantes.stream().mapToInt(v -> v.getStock() != null ? v.getStock() : 0).sum() > 0;
     }
 
-    @JsonProperty("stockTotal")
+    @JsonProperty(value = "stockTotal", access = JsonProperty.Access.READ_ONLY)
     public Integer getStockTotal() {
         if (variantes == null || variantes.isEmpty()) {
             return Boolean.TRUE.equals(this.stock) ? 1 : 0;
@@ -84,16 +84,16 @@ public class Producto {
         return variantes.stream().mapToInt(v -> v.getStock() != null ? v.getStock() : 0).sum();
     }
 
-    @JsonProperty("talles")
+    @JsonProperty(value = "talles", access = JsonProperty.Access.READ_ONLY)
     public List<String> getTalles() {
         if (variantes == null || variantes.isEmpty()) {
             return new ArrayList<>();
         }
-        return variantes.stream()
+        return new ArrayList<>(variantes.stream()
                 .map(ProductoVarianteDto::getTalle)
                 .filter(t -> t != null && !t.isBlank())
                 .distinct()
-                .toList();
+                .toList());
     }
 
     public void addVariante(ProductoVarianteDto variante) {
