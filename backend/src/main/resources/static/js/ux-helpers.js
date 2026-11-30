@@ -506,4 +506,34 @@ if (document.body) {
     document.addEventListener('DOMContentLoaded', window.inyectarComponentesCompartidos);
 }
 
+// --- Control de Tema Hermético (Light / Dark) ---
+function sincronizarBotonTemaPublico() {
+    const temaActual = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const btn = document.getElementById('btn-theme-toggle');
+    if (!btn) return;
+    const icono = btn.querySelector('i');
+    const esOscuro = temaActual === 'dark';
+    btn.setAttribute('aria-pressed', esOscuro ? 'true' : 'false');
+    btn.setAttribute('title', esOscuro ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    if (icono) {
+        icono.className = esOscuro ? 'fas fa-sun' : 'fas fa-moon';
+    }
+}
+
+window.alternarTemaBoutique = function () {
+    const actual = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const siguiente = actual === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', siguiente);
+    try {
+        localStorage.setItem('ba_theme', siguiente);
+    } catch (_) {}
+    sincronizarBotonTemaPublico();
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', sincronizarBotonTemaPublico);
+} else {
+    sincronizarBotonTemaPublico();
+}
+
 

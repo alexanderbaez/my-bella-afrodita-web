@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>(function(){try{var t=localStorage.getItem('ba_theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
     <title>Mi Bella Afrodita | Panel de Administración</title>
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/alexanderbaez/my-bella-afrodita-web/master/images/LOGO.png">
     
@@ -817,7 +819,12 @@
                     <span class="ms-2 admin-badge">BACKOFFICE</span>
                 </a>
 
-                <div class="d-flex align-items-center gap-2.5">
+                <div class="d-flex align-items-center gap-2">
+                    <!-- Botón cambio de tema claro/oscuro -->
+                    <button type="button" class="btn-theme-toggle" id="btn-theme-toggle" onclick="alternarTemaBoutique()" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema claro u oscuro" aria-pressed="false">
+                        <i class="fas fa-moon" aria-hidden="true"></i>
+                    </button>
+
                     <!-- Botón Destacado: Ver Tienda en Vivo -->
                     <a href="/productos.html" class="btn-live-store shadow-sm" title="Abrir Tienda Pública en Vivo">
                         <i class="fas fa-eye me-1.5"></i> Ver Tienda en Vivo
@@ -941,7 +948,7 @@
             <!-- Products Table -->
             <div class="table-container shadow-sm">
                 <div class="table-responsive">
-                    <table class="table mb-0 align-middle">
+                    <table id="tabla-productos" class="table mb-0 align-middle">
                         <thead>
                             <tr>
                                 <th style="width: 70px;">Foto</th>
@@ -1048,7 +1055,7 @@
             <!-- Orders Table -->
             <div class="table-container shadow-sm">
                 <div class="table-responsive">
-                    <table class="table mb-0 align-middle">
+                    <table id="tabla-pedidos" class="table mb-0 align-middle">
                         <thead>
                             <tr>
                                 <th>Código</th>
@@ -1150,7 +1157,7 @@
             <!-- Tabla de Reseñas -->
             <div class="table-container shadow-sm">
                 <div class="table-responsive">
-                    <table class="table mb-0 align-middle">
+                    <table id="tabla-resenas" class="table mb-0 align-middle">
                         <thead>
                             <tr>
                                 <th style="width: 120px;">Fecha</th>

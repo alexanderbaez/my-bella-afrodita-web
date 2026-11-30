@@ -16,6 +16,32 @@ const IMG_FALLBACK = window.IMG_FALLBACK || ('data:image/svg+xml;utf8,' + encode
     '</svg>'
 ));
 
+// --- Control de Tema Claro / Oscuro (Sincronizado con ba_theme) ---
+function sincronizarBotonTemaAdmin() {
+    const temaActual = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const btn = document.getElementById('btn-theme-toggle');
+    if (!btn) return;
+    const icono = btn.querySelector('i');
+    const esOscuro = temaActual === 'dark';
+    btn.setAttribute('aria-pressed', esOscuro ? 'true' : 'false');
+    btn.setAttribute('title', esOscuro ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    if (icono) {
+        icono.className = esOscuro ? 'fas fa-sun' : 'fas fa-moon';
+    }
+}
+
+window.alternarTemaBoutique = function () {
+    const actual = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const siguiente = actual === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', siguiente);
+    try {
+        localStorage.setItem('ba_theme', siguiente);
+    } catch (_) {}
+    sincronizarBotonTemaAdmin();
+};
+
+document.addEventListener('DOMContentLoaded', sincronizarBotonTemaAdmin);
+
 function normalizarUrlImagen(url) {
     if (!url) return IMG_FALLBACK;
     let clean = String(url).trim();
@@ -296,7 +322,7 @@ function renderizarTabla(productos) {
 
     if (productos.length === 0) {
         tbody.innerHTML = `
-            <tr>
+            <tr class="admin-empty-row">
                 <td colspan="9" class="text-center py-5 text-muted">
                     No se encontraron productos con los filtros aplicados.
                 </td>
@@ -347,12 +373,12 @@ function renderizarTabla(productos) {
 
         return `
             <tr data-id="${p.id}">
-                <td>
+                <td data-label="Foto">
                     <div class="thumb-img-wrapper" title="${p.nombre}">
                         <img src="${fotoPrincipal}" alt="${p.nombre}" class="thumb-img" onerror="this.src=IMG_FALLBACK">
                     </div>
                 </td>
-                <td>
+                <td data-label="Prenda">
                     <div class="fw-bold text-dark text-uppercase" style="font-size: 0.85rem;">
                         ${p.nombre} ${etiquetaHtml}
                     </div>
@@ -360,23 +386,23 @@ function renderizarTabla(productos) {
                         ${p.descripcion || 'Sin descripción'}
                     </div>
                 </td>
-                <td>
+                <td data-label="Categoría">
                     <span class="badge bg-light text-dark border text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.5px;">
                         ${p.categoria}
                     </span>
                 </td>
-                <td class="fw-bold text-dark">
+                <td data-label="Precio Min." class="fw-bold text-dark">
                     $${Number(p.precioMinorista).toLocaleString('es-AR')}
                 </td>
-                <td class="fw-bold" style="color: #b33939;">
+                <td data-label="Precio May." class="fw-bold" style="color: #b33939;">
                     ${precioMay}
                 </td>
-                <td>
+                <td data-label="Talles">
                     <div class="d-flex flex-wrap gap-1" style="max-width: 220px;">
                         ${tallesHtml}
                     </div>
                 </td>
-                <td class="text-center">
+                <td data-label="Inicio" class="text-center">
                     <button type="button" 
                             class="btn btn-sm ${p.destacadoInicio ? 'btn-warning text-dark fw-bold' : 'btn-outline-secondary text-muted'}" 
                             style="border-radius: 20px; font-size: 0.72rem; padding: 2px 10px;"
@@ -385,7 +411,7 @@ function renderizarTabla(productos) {
                         <i class="fas fa-star ${p.destacadoInicio ? '' : 'text-secondary'}"></i> ${p.destacadoInicio ? 'Sí' : 'No'}
                     </button>
                 </td>
-                <td class="text-center">
+                <td data-label="Stock" class="text-center">
                     <div class="fw-bold ${stockTotal === 0 ? 'text-danger' : (hayCritico ? 'text-warning' : 'text-success')}" style="font-size: 0.85rem;">
                         ${stockTotal} u.
                     </div>
@@ -397,7 +423,7 @@ function renderizarTabla(productos) {
                                title="Click para alternar disponibilidad">
                     </div>
                 </td>
-                <td class="text-end text-nowrap">
+                <td data-label="Acciones" class="text-end text-nowrap">
                     <button class="btn-action-pill btn-action-edit me-1" onclick="editarProducto('${p.id}')" title="Editar prenda">
                         <i class="fas fa-pencil-alt"></i> Editar
                     </button>
@@ -1306,7 +1332,7 @@ function renderizarTablaPedidos(ordenes) {
             ? 'Aún no se han recibido órdenes de compra.'
             : 'No se encontraron órdenes con los filtros seleccionados.';
         tbody.innerHTML = `
-            <tr>
+            <tr class="admin-empty-row">
                 <td colspan="8" class="text-center py-5 text-muted">
                     <i class="fas fa-inbox fa-3x mb-3 text-secondary opacity-50 d-block"></i>
                     <p class="mb-0 fw-semibold">${mensajeVacio}</p>
@@ -1357,14 +1383,14 @@ function renderizarTablaPedidos(ordenes) {
 
         return `
             <tr>
-                <td>
+                <td data-label="Código">
                     <span class="badge bg-dark font-monospace" style="letter-spacing: 0.5px;">#${codSegEscapado}</span>
                     ${o.estado === 'PENDIENTE_COTIZACION' ? '<span class="badge badge-estado-pendiente_cotizacion d-block mt-1" style="font-size: 0.6rem;">POR COTIZAR</span>' : ''}
                 </td>
-                <td class="small text-muted" style="white-space: nowrap;">
+                <td data-label="Fecha" class="small text-muted" style="white-space: nowrap;">
                     ${fechaStr}
                 </td>
-                <td>
+                <td data-label="Cliente">
                     <div class="fw-bold text-dark text-capitalize" style="font-size: 0.85rem;">
                         ${nombreEscapado}
                     </div>
@@ -1374,7 +1400,7 @@ function renderizarTablaPedidos(ordenes) {
                         </a>
                     </div>
                 </td>
-                <td>
+                <td data-label="Destino">
                     <div class="d-flex align-items-center gap-1 mb-0.5">
                         <span class="badge bg-secondary text-white" style="font-size: 0.68rem; letter-spacing: 0.5px;">${deptoEscapado}</span>
                     </div>
@@ -1395,14 +1421,14 @@ function renderizarTablaPedidos(ordenes) {
                         </a>
                     </div>
                 </td>
-                <td>
+                <td data-label="Prendas">
                     <span class="fw-semibold small">${totalPrendas} prenda${totalPrendas === 1 ? '' : 's'}</span>
                     ${mayoristaBadge}
                     <div class="fw-bold text-dark mt-0.5" style="font-size: 0.92rem;">
                         $${Math.round(subtotalPrendas).toLocaleString('es-AR')}
                     </div>
                 </td>
-                <td>
+                <td data-label="Cadete ($)">
                     <div class="input-group input-group-sm" style="width: 140px;">
                         <span class="input-group-text bg-light fw-bold text-muted" style="font-size: 0.72rem;">$</span>
                         <input type="number" 
@@ -1420,7 +1446,7 @@ function renderizarTablaPedidos(ordenes) {
                         Total: <b class="text-dark">$${Number(o.total).toLocaleString('es-AR')}</b>
                     </small>
                 </td>
-                <td>
+                <td data-label="Estado">
                     <select class="form-select form-select-sm" 
                             style="font-size: 0.75rem; font-weight: 600; width: 155px;"
                             onchange="cambiarEstadoPedido(${o.id}, this.value)">
@@ -1433,7 +1459,7 @@ function renderizarTablaPedidos(ordenes) {
                         <option value="CANCELADO" ${o.estado === 'CANCELADO' ? 'selected' : ''}>CANCELADO</option>
                     </select>
                 </td>
-                <td class="text-end">
+                <td data-label="Acciones" class="text-end">
                     <div class="d-flex flex-column align-items-end gap-1">
                         <button type="button" 
                                 class="btn btn-success btn-sm d-flex align-items-center gap-1.5 shadow-sm py-1.5 px-2.5 rounded-2 fw-bold text-nowrap"
@@ -1828,7 +1854,7 @@ function renderizarTablaResenas(lista) {
 
     if (lista.length === 0) {
         tbody.innerHTML = `
-            <tr>
+            <tr class="admin-empty-row">
                 <td colspan="8" class="text-center py-5 text-muted">
                     <i class="far fa-comment-dots fa-3x mb-2 text-secondary opacity-50"></i>
                     <p class="mb-0 fw-semibold">No se encontraron reseñas con los filtros seleccionados.</p>
@@ -1854,26 +1880,26 @@ function renderizarTablaResenas(lista) {
 
         return `
             <tr>
-                <td class="text-muted small">${fecha}</td>
-                <td>
+                <td data-label="Fecha" class="text-muted small">${fecha}</td>
+                <td data-label="Clienta">
                     <div class="fw-bold text-dark">${r.nombreCliente}</div>
                 </td>
-                <td>
+                <td data-label="Departamento">
                     <span class="badge bg-light text-dark border">
                         <i class="fas fa-map-marker-alt me-1 text-danger"></i>${r.departamento}
                     </span>
                 </td>
-                <td>
+                <td data-label="Estrellas">
                     <div class="d-inline-flex gap-1" title="${r.estrellas} de 5 estrellas">
                         ${estrellasHtml}
                     </div>
                 </td>
-                <td style="max-width: 320px;">
+                <td data-label="Comentario" style="max-width: 320px;">
                     <div class="text-muted small text-truncate-2" title="${r.comentario}" style="line-height: 1.4;">
                         "${r.comentario}"
                     </div>
                 </td>
-                <td class="text-center">
+                <td data-label="Aprobada" class="text-center">
                     <div class="form-check form-switch d-inline-block">
                         <input class="form-check-input switch-custom switch-aprobada switch-input" type="checkbox" role="switch"
                             id="switch-aprobada-${r.id}"
@@ -1882,7 +1908,7 @@ function renderizarTablaResenas(lista) {
                             title="${r.aprobada ? 'Aprobada (clic para desaprobar)' : 'Pendiente (clic para aprobar)'}">
                     </div>
                 </td>
-                <td class="text-center">
+                <td data-label="Portada" class="text-center">
                     <div class="form-check form-switch d-inline-block">
                         <input class="form-check-input switch-custom switch-destacada switch-input" type="checkbox" role="switch"
                             id="switch-destacada-${r.id}"
@@ -1891,7 +1917,7 @@ function renderizarTablaResenas(lista) {
                             title="${r.destacadaHome ? 'En portada (clic para quitar)' : 'Clic para mostrar en Portada'}">
                     </div>
                 </td>
-                <td class="text-end">
+                <td data-label="Eliminar" class="text-end">
                     <button type="button" class="btn btn-action-del" onclick="eliminarResena(${r.id})" title="Eliminar reseña spam">
                         <i class="fas fa-trash-alt"></i>
                     </button>

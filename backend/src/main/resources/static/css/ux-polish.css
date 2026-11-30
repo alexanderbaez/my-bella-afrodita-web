@@ -12,8 +12,35 @@
      7. Checkout (validación inline)
    ========================================================================== */
 
-/* ---------- 1. TOKENS ---------- */
-:root {
+/* ---------- 1. TOKENS HERMÉTICOS DE TEMA (LIGHT / DARK) ---------- */
+:root,
+[data-theme="light"] {
+    color-scheme: light;
+
+    /* Superficies y textos semánticos (Editorial Boutique Claro) */
+    --bg-ivory: #FDFBF9;
+    --bg-white: #FFFFFF;
+    --bg-warm-subtle: #FAF6F3;
+    --bg-rose-subtle: #FDF4F5;
+    --bg-rose-light: #FBEBED;
+    --surface-elevated: #FFFFFF;
+    --text-charcoal: #2C2627;
+    --text-taupe: #6D6062;
+    --text-muted: #76696B;
+    --text-light: #FDFBF9;
+    --color-primary: #D96B7B;
+    --color-primary-hover: #C95A6B;
+    --color-secondary: #9E2A4B;
+    --color-secondary-hover: #B23B5A;
+    --gold-champagne: #C5A059;
+    --gold-dark: #A07D38;
+    --border-subtle: rgba(44, 38, 39, 0.08);
+    --border-gold-subtle: rgba(197, 160, 89, 0.28);
+    --brand-bg: #FAF9F6;
+    --swal-bg: #FFFFFF;
+    --swal-color: #2C2627;
+    --swal-border: rgba(197, 160, 89, 0.35);
+
     /* Escala tipográfica Major Third (1.25) con piso de 12px */
     --fs-xs: 0.75rem;      /* 12px  badges, captions, microcopy */
     --fs-sm: 0.875rem;     /* 14px  UI, labels                  */
@@ -52,6 +79,45 @@
         box-shadow var(--dur-base) var(--ease-out),
         transform var(--dur-base) var(--ease-out),
         opacity var(--dur-base) var(--ease-out);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Superficies carbón profundo y texto marfil (contraste WCAG AA >= 4.5:1) */
+    --bg-ivory: #121011;
+    --bg-white: #1C181A;
+    --bg-warm-subtle: #241F22;
+    --bg-rose-subtle: #2A1B21;
+    --bg-rose-light: #352028;
+    --surface-elevated: #262124;
+    --text-charcoal: #F5EFEA;
+    --text-taupe: #C9BFC2;
+    --text-muted: #A69A9E;
+    --text-light: #121011;
+    --text-secondary: #C9BFC2;
+    --color-primary: #E88796;
+    --color-primary-hover: #F29CA9;
+    --color-secondary: #D4587A;
+    --color-secondary-hover: #E36B8C;
+    --gold-champagne: #D8B982;
+    --gold-dark: #E3C690;
+    --border-subtle: rgba(245, 239, 234, 0.12);
+    --border-control: rgba(245, 239, 234, 0.24);
+    --border-gold-subtle: rgba(216, 185, 130, 0.34);
+    --border-champagne: rgba(216, 185, 130, 0.38);
+    --border-champagne-light: rgba(216, 185, 130, 0.22);
+    --brand-bg: #121011;
+    --brand-primary: #F5EFEA;
+    --text-dark: #F5EFEA;
+    --focus-ring-color: #E88796;
+    --danger: #F07167;
+    --swal-bg: #1C181A;
+    --swal-color: #F5EFEA;
+    --swal-border: rgba(216, 185, 130, 0.35);
+    --elev-1: 0 2px 6px rgba(0, 0, 0, 0.35);
+    --elev-2: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --elev-3: 0 16px 40px rgba(0, 0, 0, 0.55);
 }
 
 /* ---------- 2. BASE & LEGIBILIDAD ---------- */
@@ -379,19 +445,19 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
 }
 
 .quick-categories-section {
-    background-color: #FAF6F3 !important;
+    background-color: var(--bg-warm-subtle) !important;
     border-top: 1px solid rgba(217, 107, 123, 0.12);
     border-bottom: 1px solid rgba(217, 107, 123, 0.12);
 }
 
 .favorites-week-section {
-    background-color: #FFFFFF !important;
+    background-color: var(--bg-white) !important;
     border-top: 1px solid rgba(217, 107, 123, 0.14);
     border-bottom: 1px solid rgba(217, 107, 123, 0.14);
 }
 
 .testimonials-section {
-    background-color: #FAF6F3 !important;
+    background-color: var(--bg-warm-subtle) !important;
     border-top: 1px solid rgba(217, 107, 123, 0.14);
     border-bottom: 1px solid rgba(217, 107, 123, 0.14);
 }
@@ -457,7 +523,7 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
     .boutique-values-section {
         padding: 8px 0 !important;
         min-height: auto !important;
-        background-color: #FAF8F5 !important;
+        background-color: var(--bg-warm-subtle) !important;
     }
     .trust-bar-track {
         display: grid !important;
@@ -516,6 +582,440 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
         font-size: 0.78rem !important;
         bottom: 8px !important;
         right: 8px !important;
+    }
+}
+
+/* ---------- 9. BOTÓN DE TEMA & HERMETISMO [data-theme="dark"] ---------- */
+.btn-theme-toggle {
+    min-width: var(--tap);
+    min-height: var(--tap);
+    width: var(--tap);
+    height: var(--tap);
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-charcoal);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition-editorial);
+}
+
+.btn-theme-toggle:hover {
+    color: var(--color-secondary);
+    background-color: var(--bg-rose-subtle);
+    border-color: var(--border-gold-subtle);
+}
+
+.admin-navbar .btn-theme-toggle {
+    color: #F5EFEA;
+    border-color: rgba(216, 185, 130, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.admin-navbar .btn-theme-toggle:hover {
+    color: #121011;
+    background: var(--gold-champagne);
+    border-color: var(--gold-champagne);
+}
+
+/* Sincronización SweetAlert2 con tema activo */
+.swal2-popup {
+    background: var(--swal-bg) !important;
+    color: var(--swal-color) !important;
+    border: 1px solid var(--swal-border) !important;
+}
+
+.swal2-popup .swal2-title,
+.swal2-popup .swal2-html-container {
+    color: var(--swal-color) !important;
+}
+
+/* Overrides herméticos para modo oscuro (WCAG AA >= 4.5:1) */
+[data-theme="dark"] body {
+    background-color: var(--bg-ivory) !important;
+    color: var(--text-charcoal) !important;
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6,
+[data-theme="dark"] .text-dark,
+[data-theme="dark"] .font-serif,
+[data-theme="dark"] .font-playfair {
+    color: var(--text-charcoal) !important;
+}
+
+[data-theme="dark"] .text-muted,
+[data-theme="dark"] .text-secondary,
+[data-theme="dark"] .form-text,
+[data-theme="dark"] .breadcrumb-item,
+[data-theme="dark"] .breadcrumb-item.active {
+    color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .card,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .table-container,
+[data-theme="dark"] .atelier-card,
+[data-theme="dark"] .login-card,
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .offcanvas,
+[data-theme="dark"] .offcanvas-footer,
+[data-theme="dark"] .cart-drawer,
+[data-theme="dark"] .cart-drawer-header,
+[data-theme="dark"] .cart-drawer-footer,
+[data-theme="dark"] .product-card-boutique,
+[data-theme="dark"] .testimonial-card-boutique,
+[data-theme="dark"] .quick-cat-card,
+[data-theme="dark"] .shipping-option-card {
+    background-color: var(--bg-white) !important;
+    color: var(--text-charcoal) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+[data-theme="dark"] .bg-light,
+[data-theme="dark"] #mainNav,
+[data-theme="dark"] .footer-boutique,
+[data-theme="dark"] .catalog-control-bar,
+[data-theme="dark"] .search-pill-clean,
+[data-theme="dark"] .cart-wholesale-banner,
+[data-theme="dark"] .stock-talle-card,
+[data-theme="dark"] .live-preview-box,
+[data-theme="dark"] .measure-tip-box,
+[data-theme="dark"] .wholesale-micro-card,
+[data-theme="dark"] .accordion-item,
+[data-theme="dark"] .accordion-button,
+[data-theme="dark"] .accordion-body,
+[data-theme="dark"] .modal-atelier .modal-body,
+[data-theme="dark"] #modalProducto .modal-body,
+[data-theme="dark"] .modal-atelier .modal-footer,
+[data-theme="dark"] #modalProducto .modal-footer {
+    background-color: var(--bg-warm-subtle) !important;
+    color: var(--text-charcoal) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+[data-theme="dark"] #mainNav .nav-link,
+[data-theme="dark"] .nav-icon-link,
+[data-theme="dark"] .navbar-brand-text,
+[data-theme="dark"] .navbar-toggler i,
+[data-theme="dark"] .btn-close-drawer,
+[data-theme="dark"] .btn-clean-filter,
+[data-theme="dark"] .btn-clear-clean {
+    color: var(--text-charcoal) !important;
+}
+
+[data-theme="dark"] #mainNav .nav-link.active,
+[data-theme="dark"] #mainNav .nav-link:hover,
+[data-theme="dark"] .nav-icon-link:hover {
+    color: var(--color-primary) !important;
+}
+
+[data-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(180%);
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] .input-group-text,
+[data-theme="dark"] .input-group-atelier,
+[data-theme="dark"] .form-control-clean-search,
+[data-theme="dark"] .form-select-clean-sort,
+[data-theme="dark"] .admin-tab-btn:not(.active) {
+    background-color: var(--surface-elevated) !important;
+    color: var(--text-charcoal) !important;
+    border-color: var(--border-control) !important;
+}
+
+[data-theme="dark"] .form-control::placeholder,
+[data-theme="dark"] .form-control-clean-search::placeholder {
+    color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .admin-tab-btn.active {
+    background-color: var(--color-secondary) !important;
+    border-color: var(--color-secondary) !important;
+    color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .table {
+    --bs-table-bg: var(--bg-white);
+    --bs-table-color: var(--text-charcoal);
+    --bs-table-border-color: var(--border-subtle);
+    --bs-table-hover-bg: var(--bg-warm-subtle);
+    --bs-table-hover-color: var(--text-charcoal);
+    color: var(--text-charcoal) !important;
+}
+
+[data-theme="dark"] .table thead th {
+    background-color: var(--bg-warm-subtle) !important;
+    color: var(--text-taupe) !important;
+    border-bottom-color: var(--border-subtle) !important;
+}
+
+[data-theme="dark"] .table tbody td {
+    background-color: transparent !important;
+    color: var(--text-charcoal) !important;
+    border-bottom-color: var(--border-subtle) !important;
+}
+
+[data-theme="dark"] .badge.bg-light,
+[data-theme="dark"] .badge.bg-white {
+    background-color: var(--surface-elevated) !important;
+    color: var(--text-charcoal) !important;
+    border-color: var(--border-control) !important;
+}
+
+[data-theme="dark"] .btn-outline-dark {
+    color: var(--text-charcoal) !important;
+    border-color: var(--border-control) !important;
+}
+
+[data-theme="dark"] .btn-outline-dark:hover {
+    background-color: var(--text-charcoal) !important;
+    color: #121011 !important;
+}
+
+[data-theme="dark"] .btn-luxury-login {
+    background-color: var(--color-secondary) !important;
+    border-color: var(--color-secondary) !important;
+    color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .btn-luxury-login:hover:not(:disabled) {
+    background-color: var(--color-secondary-hover) !important;
+    border-color: var(--gold-champagne) !important;
+}
+
+[data-theme="dark"] .form-label-atelier,
+[data-theme="dark"] .custom-remember-check .form-check-label {
+    color: var(--text-taupe) !important;
+}
+
+[data-theme="dark"] .nav-tabs-luxury .nav-link {
+    color: var(--text-taupe) !important;
+}
+
+[data-theme="dark"] .nav-tabs-luxury .nav-link.active {
+    color: var(--color-primary) !important;
+    border-bottom-color: var(--color-primary) !important;
+    background-color: transparent !important;
+}
+
+[data-theme="dark"] .dropzone-boutique {
+    background-color: var(--bg-rose-subtle) !important;
+    border-color: var(--gold-champagne) !important;
+}
+
+[data-theme="dark"] .btn-product-float-action {
+    background: var(--bg-white);
+    color: var(--color-primary);
+    border-color: var(--border-gold-subtle);
+}
+
+/* ---------- 10. BACKOFFICE MOBILE-FIRST (< 576px): TABLAS EN TARJETAS ---------- */
+@media (max-width: 575.98px) {
+    /* Ergonomía táctil mínima 44px en controles interactivos del backoffice */
+    .admin-tab-btn,
+    .btn-action-pill,
+    .btn-action-del,
+    .btn-live-store,
+    .btn-admin-exit,
+    #seccion-productos .form-control,
+    #seccion-productos .form-select,
+    #seccion-pedidos .form-control,
+    #seccion-pedidos .form-select,
+    #seccion-resenas .form-control,
+    #seccion-resenas .form-select {
+        min-height: var(--tap) !important;
+    }
+
+    #tabla-productos .form-check-input,
+    #tabla-resenas .form-check-input {
+        min-width: 3rem;
+        min-height: 1.65rem;
+    }
+
+    /* Eliminar scroll horizontal forzado transformando tablas en tarjetas apiladas */
+    #seccion-productos .table-container,
+    #seccion-pedidos .table-container,
+    #seccion-resenas .table-container {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+    }
+
+    #seccion-productos .table-responsive,
+    #seccion-pedidos .table-responsive,
+    #seccion-resenas .table-responsive {
+        overflow-x: visible !important;
+    }
+
+    #tabla-productos thead,
+    #tabla-pedidos thead,
+    #tabla-resenas thead {
+        display: none !important;
+    }
+
+    #tabla-productos,
+    #tabla-productos tbody,
+    #tabla-pedidos,
+    #tabla-pedidos tbody,
+    #tabla-resenas,
+    #tabla-resenas tbody {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    #tabla-productos tbody tr:not(.admin-empty-row),
+    #tabla-pedidos tbody tr:not(.admin-empty-row),
+    #tabla-resenas tbody tr:not(.admin-empty-row) {
+        display: block !important;
+        background-color: var(--bg-white) !important;
+        border: 1px solid var(--border-subtle) !important;
+        border-radius: 12px !important;
+        padding: 12px 14px !important;
+        margin-bottom: 12px !important;
+        box-shadow: var(--elev-1) !important;
+        width: 100% !important;
+    }
+
+    #tabla-productos tbody tr.admin-empty-row,
+    #tabla-pedidos tbody tr.admin-empty-row,
+    #tabla-resenas tbody tr.admin-empty-row {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    #tabla-productos tbody tr.admin-empty-row td,
+    #tabla-pedidos tbody tr.admin-empty-row td,
+    #tabla-resenas tbody tr.admin-empty-row td {
+        display: block !important;
+        width: 100% !important;
+        border: none !important;
+    }
+
+    #tabla-productos tbody tr:not(.admin-empty-row) td,
+    #tabla-pedidos tbody tr:not(.admin-empty-row) td,
+    #tabla-resenas tbody tr:not(.admin-empty-row) td {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 10px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 8px 0 !important;
+        text-align: right !important;
+        border: none !important;
+        border-bottom: 1px solid var(--border-subtle) !important;
+        white-space: normal !important;
+    }
+
+    #tabla-productos tbody tr:not(.admin-empty-row) td:last-child,
+    #tabla-pedidos tbody tr:not(.admin-empty-row) td:last-child,
+    #tabla-resenas tbody tr:not(.admin-empty-row) td:last-child {
+        border-bottom: none !important;
+        padding-top: 12px !important;
+        padding-bottom: 2px !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+    }
+
+    #tabla-productos tbody tr:not(.admin-empty-row) td::before,
+    #tabla-pedidos tbody tr:not(.admin-empty-row) td::before,
+    #tabla-resenas tbody tr:not(.admin-empty-row) td::before {
+        content: attr(data-label);
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        text-align: left;
+        flex-shrink: 0;
+    }
+
+    #tabla-productos tbody tr:not(.admin-empty-row) td:last-child::before,
+    #tabla-pedidos tbody tr:not(.admin-empty-row) td:last-child::before,
+    #tabla-resenas tbody tr:not(.admin-empty-row) td:last-child::before {
+        align-self: flex-start;
+    }
+
+    /* Celdas con bloques amplios (Prenda, Talles, Destino, Comentario) */
+    #tabla-productos td[data-label="Prenda"],
+    #tabla-productos td[data-label="Talles"],
+    #tabla-pedidos td[data-label="Destino"],
+    #tabla-resenas td[data-label="Comentario"] {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        text-align: left !important;
+    }
+
+    #tabla-productos td[data-label="Prenda"] .text-truncate,
+    #tabla-productos td[data-label="Talles"] > div,
+    #tabla-pedidos td[data-label="Destino"] > div,
+    #tabla-resenas td[data-label="Comentario"] > div {
+        max-width: 100% !important;
+        white-space: normal !important;
+    }
+
+    /* Inputs y selects a ancho cómodo y >= 44px en cards móviles de pedidos */
+    #tabla-pedidos td[data-label="Cadete ($)"] .input-group,
+    #tabla-pedidos td[data-label="Estado"] .form-select {
+        width: 100% !important;
+        max-width: 200px !important;
+    }
+
+    #tabla-pedidos td[data-label="Acciones"] > div {
+        width: 100% !important;
+        align-items: stretch !important;
+    }
+
+    #tabla-pedidos td[data-label="Acciones"] button,
+    #tabla-productos td[data-label="Acciones"] .btn-action-pill,
+    #tabla-resenas td[data-label="Eliminar"] .btn-action-del {
+        width: 100% !important;
+        min-height: var(--tap) !important;
+        justify-content: center !important;
+        margin-right: 0 !important;
+    }
+
+    #tabla-productos td[data-label="Inicio"] button {
+        min-height: var(--tap) !important;
+        padding: 8px 16px !important;
+    }
+
+    /* ---------- 11. ERGONOMÍA TÁCTIL EN TIENDA PÚBLICA (< 576px) ---------- */
+    .btn-clear-clean {
+        min-width: var(--tap) !important;
+        min-height: var(--tap) !important;
+        width: var(--tap) !important;
+        height: var(--tap) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 1.25rem !important;
+    }
+
+    #drawer-filtro-talles-container button,
+    #drawer-filtro-talles-container .filter-pill-luxury,
+    #drawer-filtro-talles-container .btn-size-chip,
+    #drawer-filtro-talles-container .btn-talle-select {
+        min-width: var(--tap) !important;
+        min-height: var(--tap) !important;
+        padding: 0 14px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
     }
 }
 

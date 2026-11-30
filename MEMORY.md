@@ -37,9 +37,9 @@
   - Entidad `Resena` (`resenas`) con moderación previa (`aprobada=false`, `destacadaHome=false`) y sanitización XSS mediante `HtmlUtils.htmlEscape`.
   - `ResenaController`: envío público (`POST /api/resenas`), lectura pública de destacadas (`GET`/`HEAD /api/resenas/destacadas`) y moderación administrativa (`/api/resenas/admin/**`).
 - **Frontend Estático (`backend/src/main/resources/static/`):**
-  - Páginas activas: `index.html`, `productos.html`, `producto.html`, `login.html`, `admin.html`.
-  - Scripts: `ux-helpers.js` (incluye inyección compartida de `#cart-drawer`, `#modalGuiaMedidas` y `#modalCentroConfianza`), `script.js`, `producto.js`, `admin.js`, `login.js`.
-  - Estilos: `index.css`, `producto.css`, `ux-polish.css` (siempre cargado último).
+  - Páginas activas: `index.html`, `productos.html`, `producto.html`, `login.html`, `admin.html` (todas con `<meta name="color-scheme" content="light dark">` y script síncrono anti-FOUC en `<head>`).
+  - Scripts: `ux-helpers.js` (inyección compartida de `#cart-drawer`, `#modalGuiaMedidas`, `#modalCentroConfianza` + toggle de tema `alternarTemaBoutique`), `script.js`, `producto.js`, `admin.js` (tablas con `data-label` + toggle de tema), `login.js`.
+  - Estilos: `index.css`, `producto.css`, `ux-polish.css` (siempre cargado último; contiene bloques herméticos `:root, [data-theme="light"]` / `[data-theme="dark"]`, tarjetas móviles `< 576px` del backoffice y ergonomía táctil `44x44px`).
 
 ## 4. Historial de Specs Implementadas
 - **Baseline Pre-SDD (2026-11-29):** Arquitectura de agentes inicializada sobre el repositorio productivo con 23 tests en verde (`AdminAuthMasterIntegrationTest`, `InventarioYOrdenIntegrationTest`, `OrdenSecurityIntegrationTest`, `ProductoViewControllerTest`, `PublicRoutesSecurityTest`, `TiendaBellaAfroditaApplicationTests`).
@@ -70,6 +70,11 @@
   - Componentización de modales y drawer (H-03): extraídos `#cart-drawer-overlay` / `#cart-drawer`, `#modalGuiaMedidas` y `#modalCentroConfianza` a `inyectarComponentesCompartidos()` en `js/ux-helpers.js` con ejecución idempotente antes de `script.js` y `producto.js`. Eliminados los bloques duplicados en `index.html`, `productos.html` y `producto.html` preservando marcadores Open Graph (`METATAGS_PRODUCTO_START/END`) y textos legales sanitarios.
   - Desacoplamiento de credenciales visuales en cliente (H-06): removido el literal `lopezandre26@gmail.com` de `login.html` (`admin@ejemplo.com`), `login.js`, `admin.html` (`Administrador`, poblado dinámicamente por `/api/auth/me`) y `script.js` (fallback `Administrador`).
   - Validación completa: `node --check` 5/5 archivos JS sin errores y **46/46 tests en verde** contra `bella_afrodita_test`.
+- **Spec 005 — `005-ux-mobile-backoffice-y-temas` (2026-11-30, Implementada):**
+  - Backoffice Mobile-First (H-05): agregados IDs `#tabla-productos`, `#tabla-pedidos` y `#tabla-resenas` en `admin.html`, atributos `data-label` + clase `admin-empty-row` en `admin.js`, y transformación responsive en tarjetas verticales apiladas (`< 576px`) en `ux-polish.css` con controles interactivos `>= 44px` y cero scroll horizontal forzado.
+  - Ergonomía táctil en tienda pública: chips de talle en `#drawer-filtro-talles-container` y botón limpiar búsqueda `.btn-clear-clean` garantizados en `44x44px` en `< 576px`.
+  - Sistema hermético de temas `light` / `dark` (H-04): definidos `:root, [data-theme="light"]` y `[data-theme="dark"]` (`#121011`, `#1C181A`, `#F5EFEA`, `#E88796`, `#D4587A`, `#D8B982`, WCAG AA >= 4.5:1) en `ux-polish.css` sincronizados con SweetAlert2; agregados `<meta name="color-scheme" content="light dark">` y script síncrono anti-FOUC (`ba_theme`) en las 5 vistas HTML (preservando `METATAGS_PRODUCTO_START/END` en `producto.html`), más botón Sol/Luna `.btn-theme-toggle` (`44x44px`) en header público y navbar admin.
+  - Validación completa: `node --check` 5/5 JS sin errores y **46/46 tests en verde** contra `bella_afrodita_test`.
 
 ## 5. Reglas de Dominio Invariables
 - **Precio Mayorista Automático:** Se activa al llevar `>= 3` unidades en el carrito; si un producto tiene `precioMayorista > 0`, se aplica ese importe; de lo contrario conserva `precioMinorista`.
@@ -91,6 +96,7 @@
 - **Perfiles `dev` vs `prod` con `ProductionConfigValidator` fail-fast:** Se separó `application-dev.properties` (fallbacks locales para desarrollo/tests) de `application-prod.properties` (cero credenciales embebidas), validando obligatoriamente en arranque de `prod` que existan `DB_URL`, `DB_USER`, `DB_PASSWORD`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` y `CORS_ALLOWED_ORIGINS` sin `*`.
 - **Locking pesimista (`PESSIMISTIC_WRITE`) vs optimista (`@Version`):** Para variantes de productos embebidas en columnas JSON con alta contención en promociones y últimas unidades, el bloqueo pesimista en MySQL InnoDB (`SELECT ... FOR UPDATE`) garantiza consistencia estricta en ráfagas sin sobrecargar el pool HikariCP con bucles de reintentos por `OptimisticLockException`.
 - **Orden determinista de locks por `productoId` ascendente:** Previene interbloqueos cruzados (deadlocks en MySQL) cuando dos clientes compran simultáneamente múltiples productos en orden inverso.
+- **Tematización hermética centralizada en `ux-polish.css` + script síncrono anti-FOUC:** Al cargarse `ux-polish.css` siempre al final en las 5 vistas, gobernar `:root, [data-theme="light"]` y `[data-theme="dark"]` desde una sola capa junto a `localStorage('ba_theme')` evita duplicación CSS, previene destellos blancos (FOUC) y sincroniza automáticamente modales de SweetAlert2 sin librerías extra.
 
 ## 7. Aprendizajes y Errores a Evitar
 - **Orden en `SecurityConfig`:** `/admin.html` y `/js/admin.js` deben declararse **antes** de `/js/**`, `RateLimitFilter` debe ir después de `CorsFilter` (con `FilterRegistrationBean.setEnabled(false)` para evitar doble registro), y los endpoints públicos deben permitir explícitamente `HttpMethod.HEAD`.
@@ -131,12 +137,12 @@
   - ~~`catalogo.html`, `catalogo-conjuntos.css`, `styles.css`~~ — **Resuelto en Spec 004.**
   - ~~Duplicación de modales (`#modalGuiaMedidas`, `#modalCentroConfianza`, `#cart-drawer`)~~ — **Resuelto en Spec 004** (inyectados desde `js/ux-helpers.js`).
   - ~~Email admin hardcodeado en vistas/scripts~~ — **Resuelto en Spec 004.**
-  - Pendiente: falta de hermetismo `data-theme="dark"` (sitio en tema claro) y tablas de backoffice en móviles `< 400px`.
+  - ~~Falta de hermetismo `data-theme="dark"` y tablas de backoffice en móviles `< 400px`~~ — **Resuelto en Spec 005.**
 - **Hoja de Ruta de Próximas Specs (SDD):**
   1. ~~`specs/004-limpieza-huerfanos-y-modales/`~~ *(Implementada 2026-11-30)*.
-  2. `specs/005-ux-mobile-backoffice-y-temas/`: Tarjetas móviles en tablas admin y hermetismo de tema claro/oscuro.
+  2. ~~`specs/005-ux-mobile-backoffice-y-temas/`~~ *(Implementada 2026-11-30)*.
   3. `specs/006-panel-admin-metricas-export/`: Exportación CSV de pedidos y reportes de facturación.
 
 ## 9. Próximos Pasos (Backlog Priorizado)
-1. **Specs implementadas y validadas:** Specs 001, 002, 003 y 004 en verde (46/46 tests).
-2. **Próxima spec recomendada a iniciar:** `specs/005-ux-mobile-backoffice-y-temas/`.
+1. **Specs implementadas y validadas:** Specs 001, 002, 003, 004 y 005 en verde (46/46 tests).
+2. **Próxima spec recomendada a iniciar:** `specs/006-panel-admin-metricas-export/`.
