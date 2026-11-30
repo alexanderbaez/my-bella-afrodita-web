@@ -209,7 +209,7 @@ img {
 /* ==========================================================================
    NAVBAR PRINCIPAL
    ========================================================================== */
-.header-boutique-wrapper {
+.header-lenceria-wrapper {
     background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -739,7 +739,7 @@ img {
     z-index: 4;
 }
 
-.product-card-boutique:hover .btn-product-float-action {
+.product-card-lenceria:hover .btn-product-float-action {
     background: var(--color-secondary, #9E2A4B);
     color: #FFFFFF;
     transform: scale(1.08);
@@ -1019,9 +1019,9 @@ img {
 }
 
 /* ==========================================================================
-   SECCIÓN DE VALOR BOUTIQUE / TRUST BAR (COMPACTA)
+   SECCIÓN DE VALOR / TRUST BAR (COMPACTA)
    ========================================================================== */
-.boutique-values-section {
+.values-strip-section {
     padding: 0;
     min-height: 60px;
     background-color: #FAF8F5;
@@ -1039,7 +1039,7 @@ img {
     min-height: 60px;
 }
 
-.boutique-value-item {
+.value-strip-item {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1047,11 +1047,11 @@ img {
     border-right: 1px solid rgba(217, 107, 123, 0.15);
 }
 
-.boutique-value-item:last-child {
+.value-strip-item:last-child {
     border-right: none;
 }
 
-.boutique-value-card {
+.value-strip-card {
     background: transparent;
     border: none;
     border-radius: 0;
@@ -1068,7 +1068,7 @@ img {
     transition: var(--transition-editorial);
 }
 
-.boutique-value-icon {
+.value-strip-icon {
     font-size: 1.15rem;
     width: auto;
     height: auto;
@@ -1083,7 +1083,7 @@ img {
     line-height: 1;
 }
 
-.boutique-value-content {
+.value-strip-content {
     display: flex;
     flex-direction: row;
     align-items: baseline;
@@ -1091,7 +1091,7 @@ img {
     flex-wrap: nowrap;
 }
 
-.boutique-value-title {
+.value-strip-title {
     font-family: var(--font-sans);
     font-size: 0.82rem;
     font-weight: 700;
@@ -1101,7 +1101,7 @@ img {
     white-space: nowrap;
 }
 
-.boutique-value-desc {
+.value-strip-desc {
     font-family: var(--font-sans);
     font-size: 0.78rem;
     color: var(--text-muted);
@@ -1121,7 +1121,7 @@ img {
     position: relative;
 }
 
-.testimonial-card-boutique {
+.testimonial-card-lenceria {
     background: #FFFFFF;
     border: 1px solid rgba(197, 160, 89, 0.24);
     border-radius: 14px;
@@ -1135,7 +1135,7 @@ img {
     position: relative;
 }
 
-.testimonial-card-boutique:hover {
+.testimonial-card-lenceria:hover {
     transform: translateY(-4px);
     border-color: rgba(217, 107, 123, 0.38);
     box-shadow: 0 14px 34px rgba(158, 42, 75, 0.09);
@@ -1270,7 +1270,7 @@ img {
     transform: scale(1.22);
 }
 
-.modal-boutique-card {
+.modal-lenceria-card {
     border-radius: 18px;
     border: 1px solid rgba(197, 160, 89, 0.25);
     background: #FFFFFF;
@@ -1360,7 +1360,7 @@ img {
     }
 }
 
-.review-slide-item .testimonial-card-boutique {
+.review-slide-item .testimonial-card-lenceria {
     width: 100%;
     min-height: 250px;
     box-sizing: border-box;
@@ -1650,14 +1650,14 @@ img {
 }
 
 /* ==========================================================================
-   CATÁLOGO BOUTIQUE & TOOLBAR (PRODUCTOS.HTML)
+   CATÁLOGO DE LENCERÍA & TOOLBAR (PRODUCTOS.HTML)
    ========================================================================== */
 .catalogo-main-section {
     background-color: var(--bg-ivory);
     min-height: 80vh;
 }
 
-.breadcrumb-boutique a {
+.breadcrumb-lenceria a {
     color: var(--text-taupe);
     font-size: 0.78rem;
     text-decoration: none;
@@ -1666,11 +1666,11 @@ img {
     transition: color 0.2s;
 }
 
-.breadcrumb-boutique a:hover {
+.breadcrumb-lenceria a:hover {
     color: var(--gold-champagne);
 }
 
-.breadcrumb-boutique .active {
+.breadcrumb-lenceria .active {
     color: var(--text-charcoal);
     font-size: 0.78rem;
     font-weight: 600;
@@ -2006,7 +2006,7 @@ img {
 /* ==========================================================================
    LUXURY PRODUCT CARDS (ESTILO ZARA / INTIMISSIMI MINIMALISTA)
    ========================================================================== */
-.product-card-boutique {
+.product-card-lenceria {
     background-color: transparent;
     border: none;
     border-radius: 0;
@@ -2021,7 +2021,7 @@ img {
     color: inherit;
 }
 
-.product-card-boutique:hover {
+.product-card-lenceria:hover {
     transform: translateY(-2px);
     box-shadow: none;
     border-color: transparent;
@@ -2058,11 +2058,11 @@ img {
     z-index: 2;
 }
 
-.product-card-boutique:hover .product-media-container .img-primary {
+.product-card-lenceria:hover .product-media-container .img-primary {
     transform: scale(1.02);
 }
 
-.product-card-boutique:hover .product-media-container .img-secondary {
+.product-card-lenceria:hover .product-media-container .img-secondary {
     opacity: 1;
     transform: scale(1.02);
 }
@@ -2141,7 +2141,7 @@ img {
     transition: color 0.2s ease;
 }
 
-.product-card-boutique:hover .product-title-luxury {
+.product-card-lenceria:hover .product-title-luxury {
     color: #4A0E17;
 }
 
@@ -2177,10 +2177,10 @@ img {
 }
 
 /* Limpieza de elementos masivos en grilla */
-.product-card-boutique .product-desc-clamped,
-.product-card-boutique .product-size-selector-wrap,
-.product-card-boutique .product-sizes-overlay,
-.product-card-boutique .product-card-actions {
+.product-card-lenceria .product-desc-clamped,
+.product-card-lenceria .product-size-selector-wrap,
+.product-card-lenceria .product-sizes-overlay,
+.product-card-lenceria .product-card-actions {
     display: none !important;
 }
     background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-secondary-hover) 100%);
@@ -2201,21 +2201,21 @@ img {
     box-shadow: 0 4px 14px rgba(158, 42, 75, 0.22);
 }
 
-.btn-add-boutique:hover:not(:disabled) {
+.btn-add-lenceria:hover:not(:disabled) {
     background: linear-gradient(135deg, var(--color-secondary-hover) 0%, var(--color-primary) 100%);
     color: #FFFFFF !important;
     box-shadow: 0 6px 18px rgba(158, 42, 75, 0.32);
     transform: translateY(-1px);
 }
 
-.btn-add-boutique:disabled {
+.btn-add-lenceria:disabled {
     background: #E6E4DF;
     color: #9E9B97;
     cursor: not-allowed;
     box-shadow: none;
 }
 
-.btn-share-boutique,
+.btn-share-lenceria,
 .btn-share-card {
     background-color: var(--bg-rose-subtle);
     color: var(--color-secondary);
@@ -2230,7 +2230,7 @@ img {
     cursor: pointer;
 }
 
-.btn-share-boutique:hover,
+.btn-share-lenceria:hover,
 .btn-share-card:hover {
     background-color: var(--color-secondary);
     color: #FFFFFF;
@@ -2238,7 +2238,7 @@ img {
     transform: translateY(-1px);
 }
 
-.btn-share-boutique:hover {
+.btn-share-lenceria:hover {
     background-color: var(--bg-white);
     color: #25D366;
     border-color: #25D366;
@@ -2533,16 +2533,16 @@ img {
 }
 
 /* ==========================================================================
-   FOOTER BOUTIQUE (MODERNA & LUMINOSA)
+   FOOTER LENCERÍA MI BELLA AFRODITA (MODERNA & LUMINOSA)
    ========================================================================== */
-.footer-boutique {
+.footer-lenceria {
     background-color: var(--bg-warm-subtle);
     color: var(--text-charcoal);
     border-top: 1px solid rgba(217, 107, 123, 0.18);
     padding: 80px 0 40px;
 }
 
-.footer-boutique h5 {
+.footer-lenceria h5 {
     color: var(--color-secondary);
     font-family: var(--font-serif);
     font-size: 1.15rem;
@@ -2551,14 +2551,14 @@ img {
     margin-bottom: 24px;
 }
 
-.footer-boutique a {
+.footer-lenceria a {
     color: var(--text-taupe);
     font-size: 0.82rem;
     line-height: 2.2;
     transition: color 0.2s;
 }
 
-.footer-boutique a:hover {
+.footer-lenceria a:hover {
     color: var(--color-secondary);
 }
 
@@ -2614,22 +2614,22 @@ img {
    ========================================================================== */
 
 /* Breadcrumbs de Alta Gama */
-.breadcrumb-boutique {
+.breadcrumb-lenceria {
     font-size: 0.76rem;
     text-transform: uppercase;
     letter-spacing: 1.2px;
 }
 
-.breadcrumb-boutique .breadcrumb-item a {
+.breadcrumb-lenceria .breadcrumb-item a {
     color: var(--text-taupe);
     text-decoration: none;
 }
 
-.breadcrumb-boutique .breadcrumb-item a:hover {
+.breadcrumb-lenceria .breadcrumb-item a:hover {
     color: var(--gold-champagne);
 }
 
-.breadcrumb-boutique .breadcrumb-item.active {
+.breadcrumb-lenceria .breadcrumb-item.active {
     color: var(--text-charcoal);
     font-weight: 600;
 }
@@ -3447,7 +3447,7 @@ img, video, canvas, svg {
 /* 2. Tienda Pública en Celulares (< 768px) */
 @media (max-width: 767.98px) {
     /* Navbar móvil ergonómica */
-    .header-boutique-wrapper {
+    .header-lenceria-wrapper {
         border-bottom-width: 1px;
     }
     #mainNav {
@@ -3542,7 +3542,7 @@ img, video, canvas, svg {
     }
 
     /* Cinta de Beneficios / Trust Bar Móvil: 3 columnas compactas en 1 fila */
-    .boutique-values-section {
+    .values-strip-section {
         padding: 8px 0 !important;
         min-height: auto !important;
         background-color: #FAF8F5 !important;
@@ -3558,14 +3558,14 @@ img, video, canvas, svg {
         min-height: auto !important;
         overflow: visible !important;
     }
-    .boutique-value-item {
+    .value-strip-item {
         border-right: none !important;
         height: auto !important;
         width: 100% !important;
         display: flex !important;
         justify-content: center !important;
     }
-    .boutique-value-card {
+    .value-strip-card {
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
@@ -3580,7 +3580,7 @@ img, video, canvas, svg {
         box-shadow: none !important;
         border-radius: 0 !important;
     }
-    .boutique-value-icon {
+    .value-strip-icon {
         font-size: 1.05rem !important;
         margin-bottom: 2px !important;
         width: auto !important;
@@ -3588,14 +3588,14 @@ img, video, canvas, svg {
         background: none !important;
         border: none !important;
     }
-    .boutique-value-content {
+    .value-strip-content {
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
         gap: 0 !important;
         width: 100% !important;
     }
-    .boutique-value-title {
+    .value-strip-title {
         font-size: 11px !important;
         font-weight: 600 !important;
         line-height: 1.2 !important;
@@ -3604,7 +3604,7 @@ img, video, canvas, svg {
         white-space: normal !important;
         margin: 0 !important;
     }
-    .boutique-value-desc {
+    .value-strip-desc {
         display: none !important;
     }
 
@@ -3632,7 +3632,7 @@ img, video, canvas, svg {
         max-width: 100% !important;
         scroll-snap-align: center !important;
     }
-    .testimonial-card-boutique {
+    .testimonial-card-lenceria {
         padding: 16px !important;
         min-height: auto !important;
         border-radius: 12px !important;
@@ -3684,7 +3684,7 @@ img, video, canvas, svg {
         padding-right: 6px;
         margin-bottom: 12px;
     }
-    .product-card-boutique {
+    .product-card-lenceria {
         border-radius: 10px;
         overflow: hidden;
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;

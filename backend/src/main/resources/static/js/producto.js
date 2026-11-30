@@ -210,7 +210,7 @@ function renderizarPaginaProducto(p) {
                             ${tarjetaMayoristaHtml}
                         </div>
 
-                        <!-- Selector de Talle en Tiempo Real (Chips Boutique) -->
+                        <!-- Selector de Talle en Tiempo Real (Chips de Talle) -->
                         ${selectorTallesHtml}
 
                         <!-- Fila de Compra Principal: Stepper + Botón Añadir a la Bolsa Integrados -->
@@ -573,7 +573,7 @@ async function cargarProductosRelacionados() {
 
             return `
                 <div class="col-6 col-md-3 d-flex align-items-stretch product-item-card">
-                    <div class="product-card-boutique w-100" onclick="window.location.href='./producto.html?id=${p.id}'" title="Ver ${p.nombre}">
+                    <div class="product-card-lenceria w-100" onclick="window.location.href='./producto.html?id=${p.id}'" title="Ver ${p.nombre}">
                         <div class="product-media-container position-relative is-loading">
                             ${p.etiqueta ? `<span class="badge-luxury-tag">${p.etiqueta}</span>` : ''}
                             <img src="${foto1}" alt="${p.nombre}" class="img-primary" width="600" height="800" loading="lazy" decoding="async" onload="imgLoaded(this)" onerror="imgError(this)">

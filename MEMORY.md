@@ -3,7 +3,7 @@
 > Este archivo es la fuente de verdad resumida del estado del proyecto. Los agentes deben leerlo al iniciar tareas complejas y actualizarlo al cerrar cada spec o cambio arquitectónico relevante.
 
 ## 1. Identidad y Stack del Proyecto
-- **Producto:** `Mi Bella Afrodita` (`TiendaBellaAfrodita`)
+- **Producto:** `Lencería Mi Bella Afrodita` (`TiendaBellaAfrodita`) — marca exclusiva **"Lencería Mi Bella Afrodita"** / **"Mi Bella Afrodita"** (prohibido usar la palabra "boutique" en toda la tienda y documentación).
 - **Propósito:** Tienda 100% online de lencería en San Juan, Argentina (venta minorista y mayorista a partir de 3 prendas), con catálogo público, ficha de producto con Social Previews (Open Graph), carrito y checkout integrado con WhatsApp y moto cadetería, reseñas moderadas y panel de administración.
 - **Backend:** `Java 21 / Spring Boot 3.4.3 (Maven, Spring Web, Spring Data JPA / Hibernate 6.6, Spring Security, Bean Validation, Lombok)`
 - **Frontend:** `HTML5, CSS3, Vanilla JavaScript (ES6+), Bootstrap 5.3, Font Awesome 6.5, SweetAlert2` (servido desde `backend/src/main/resources/static/`)
@@ -38,7 +38,7 @@
   - `ResenaController`: envío público (`POST /api/resenas`), lectura pública de destacadas (`GET`/`HEAD /api/resenas/destacadas`) y moderación administrativa (`/api/resenas/admin/**`).
 - **Frontend Estático (`backend/src/main/resources/static/`):**
   - Páginas activas: `index.html`, `productos.html`, `producto.html`, `login.html`, `admin.html` (todas con `<meta name="color-scheme" content="light dark">` y script síncrono anti-FOUC en `<head>`).
-  - Scripts: `ux-helpers.js` (inyección compartida de `#cart-drawer`, `#modalGuiaMedidas`, `#modalCentroConfianza` + toggle de tema `alternarTemaBoutique`), `script.js`, `producto.js`, `admin.js` (tablas con `data-label`, toggle de tema, filtros por fecha en `America/Argentina/San_Juan`, exportación contable CSV client-side y ranking Top 5 prendas), `login.js`.
+  - Scripts: `ux-helpers.js` (inyección compartida de `#cart-drawer`, `#modalGuiaMedidas`, `#modalCentroConfianza` + toggle de tema `alternarTemaTienda`), `script.js`, `producto.js`, `admin.js` (tablas con `data-label`, toggle de tema, filtros por fecha en `America/Argentina/San_Juan`, exportación contable CSV client-side y ranking Top 5 prendas), `login.js`.
   - Estilos: `index.css`, `producto.css`, `ux-polish.css` (siempre cargado último; contiene bloques herméticos `:root, [data-theme="light"]` / `[data-theme="dark"]`, tarjetas móviles `< 576px` del backoffice y ergonomía táctil `44x44px`).
 
 ## 4. Historial de Specs Implementadas
@@ -81,11 +81,18 @@
   - Ranking "Top 5 Prendas Más Vendidas" (`#panel-top-prendas`): agrupa unidades, ingresos y talles más demandados sobre órdenes activas del período filtrado, con soporte mobile-first y temas `light`/`dark`.
   - Validación completa: `node --check` 5/5 JS sin errores y **46/46 tests en verde** contra `bella_afrodita_test`.
 - **Spec 007 — `007-rediseno-editorial-lenceria` (2026-11-30, Implementada):**
-  - Skill de diseño creada: `.agents/skills/frontend-boutique-ux/SKILL.md` codificando identidad editorial de lencería, proporción 3:4, WCAG AA, mobile-first (`360px`–`414px`) y hermetismo `light`/`dark`.
+  - Skill de diseño creada en `.agents/skills/frontend-lenceria-ux` (`SKILL.md` en la carpeta de skill de diseño frontend) codificando identidad editorial de lencería, proporción 3:4, WCAG AA, mobile-first (`360px`–`414px`) y hermetismo `light`/`dark`.
   - Paleta editorial refinada en `ux-polish.css`: marfil cálido `#FAF7F4` + borgoña profundo `#6E182F` + champagne `#C5A059` (`light`) y terciopelo oscuro `#110E10` + rosa empolvado `#E88B9A` + champagne `#DFC08A` + marfil suave `#F6EFEA` (`dark`), con contraste >= 4.5:1.
-  - Tarjetas de producto (`script.js` + `ux-polish.css`): proporción `3 / 4` (`object-fit: cover; object-position: center top;`), barra translúcida de talles sobre la foto, precio minorista protagonista y píldora mayorista `x3` clara debajo.
+  - Tarjetas de producto (`script.js` + `ux-polish.css`): proporción `3 / 4` (`object-fit: cover; object-position: center top;`), barra translúcida de talles sobre la foto, precio minorista protagonista y precio mayorista claro debajo.
   - Portada (`index.html`), ficha (`producto.js`), `login.html` y `admin.html`: reemplazo de emojis por iconos FA 6.5 sobrios, sello discreto de Garantía Sanitaria/Higiene en ficha de producto enlazado a `abrirCentroConfianza('higiene')`, toggle de tema en `login.html` y armonización de acentos del backoffice.
   - Validación completa: `node --check` 5/5 JS sin errores, marcadores Open Graph intactos y **46/46 tests en verde** contra `bella_afrodita_test`.
+- **Spec 008 — `008-rediseno-visual-mobile-first` (2026-11-30, Implementada):**
+  - Regla de marca aplicada al 100%: erradicada la palabra `"boutique"` en todos los HTML, CSS, JS, títulos, metadatos, `AGENTS.md`, `MEMORY.md` y skill de diseño; identidad unificada como **"Lencería Mi Bella Afrodita"**.
+  - Logo y portada: nitidez mejorada del logo en header/footer (`light` y `dark`), eliminado el logo gigante fantasma (`.manifesto-emblem`) entre reseñas y "Nuestra Esencia".
+  - Hero, Trust Bar y Colecciones mobile-first: botón WhatsApp glass translúcido (sin verde `#198754`), Hero `< 768px` ajustado a `62vh–70vh`, Trust Bar sin cortes (3 columnas desktop / tarjetas compactas móvil) y carrusel horizontal táctil `scroll-snap` (~1.6 tarjetas) en "Colecciones Esenciales".
+  - Tarjetas 2 columnas en móvil (`< 576px`), etiqueta sutil `Destacado`, precio `"Llevando 3+: $X c/u"` y CTA táctil *"Elegir talle"* (`>= 40px`) sin circulito flotante sobre la foto.
+  - Reseñas con estrellas oro champagne (`var(--gold-champagne)`), sello verificado sutil, carrusel táctil `scroll-snap` en móvil, footer compacto y botón flotante WhatsApp de `48px`.
+  - Validación completa: `node --check` 5/5 JS sin errores, 0 ocurrencias de `"boutique"` en `static/`, marcadores Open Graph intactos y **46/46 tests en verde**.
 
 ## 5. Reglas de Dominio Invariables
 - **Precio Mayorista Automático:** Se activa al llevar `>= 3` unidades en el carrito; si un producto tiene `precioMayorista > 0`, se aplica ese importe; de lo contrario conserva `precioMinorista`.
@@ -94,7 +101,7 @@
   - Los ítems de compra y actualización se ordenan siempre por `productoId` ascendente para eliminar riesgo de deadlocks entre transacciones concurrentes.
   - Al cancelar una orden activa (`CANCELADO`), el stock de cada variante se restituye atómicamente. Si la orden ya estaba cancelada, no se duplica la restitución.
   - Al reactivar una orden cancelada, se valida disponibilidad física en tiempo real antes de descontar nuevamente el stock.
-- **Logística 100% Online (San Juan):** Envío en moto en San Juan (`COSTO_SAN_JUAN = $2.500`), envío nacional (`COSTO_NACIONAL = $6.500`) o cotización manual desde admin (`cotizarEnvio`). Sin local físico / boutique presencial.
+- **Logística 100% Online (San Juan):** Envío en moto en San Juan (`COSTO_SAN_JUAN = $2.500`), envío nacional (`COSTO_NACIONAL = $6.500`) o cotización manual desde admin (`cotizarEnvio`). Sin local físico presencial.
 - **Política Sanitaria:** Prendas íntimas sin cambio (homologada en copy y modales).
 - **Moderación de Reseñas:** Toda reseña pública ingresa con `aprobada=false` y `destacadaHome=false`; al desaprobarse se quita automáticamente de portada.
 
@@ -155,5 +162,5 @@
   3. ~~`specs/006-panel-admin-metricas-export/`~~ *(Implementada 2026-11-30)*.
 
 ## 9. Próximos Pasos (Backlog Priorizado)
-1. **Specs 001 a 007 implementadas y validadas en verde (46/46 tests):** seguridad, concurrencia de stock, aislamiento de tests, limpieza de huérfanos/modales, UX mobile backoffice & temas, métricas/CSV y rediseño editorial boutique.
+1. **Specs 001 a 008 implementadas y validadas en verde (46/46 tests):** seguridad, concurrencia de stock, aislamiento de tests, limpieza de huérfanos/modales, UX mobile backoffice & temas, métricas/CSV, rediseño editorial e identidad mobile-first de **Lencería Mi Bella Afrodita**.
 2. **Próximas iniciativas opcionales de negocio:** Integración de pasarela de pagos (Mercado Pago Checkout Pro / Webhook) o auto-hospedaje de fuentes críticas.

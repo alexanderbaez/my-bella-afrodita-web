@@ -30,7 +30,7 @@ function sincronizarBotonTemaAdmin() {
     }
 }
 
-window.alternarTemaBoutique = function () {
+window.alternarTemaTienda = function () {
     const actual = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     const siguiente = actual === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', siguiente);

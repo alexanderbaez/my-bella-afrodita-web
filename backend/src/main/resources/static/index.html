@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <script>(function(){try{var t=localStorage.getItem('ba_theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
-    <title>Mi Bella Afrodita | Lencería en San Juan</title>
+    <title>Lencería Mi Bella Afrodita | San Juan</title>
 
     <link rel="icon" type="image/png" href="./images/LOGO.png">
     <link rel="shortcut icon" href="./images/LOGO.png">
@@ -39,7 +39,7 @@
 
 <body>
     <!-- Header Fijo: Admin Bar, Promo Bar & Navbar -->
-    <header class="fixed-top header-boutique-wrapper">
+    <header class="fixed-top header-lenceria-wrapper">
         <!-- Contenedor dinámico de Admin Quick Bar (inyectado por script.js si es ROLE_ADMIN) -->
         <div id="admin-quickbar-mount"></div>
 
@@ -68,7 +68,7 @@
 
                 <!-- Buscador discreto, bolsa de compras con badge minimalista y menú hamburguesa -->
                 <div class="header-actions-wrap order-lg-last">
-                    <button type="button" class="btn-theme-toggle" id="btn-theme-toggle" onclick="alternarTemaBoutique()" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema claro u oscuro" aria-pressed="false">
+                    <button type="button" class="btn-theme-toggle" id="btn-theme-toggle" onclick="alternarTemaTienda()" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema claro u oscuro" aria-pressed="false">
                         <i class="fas fa-moon" aria-hidden="true"></i>
                     </button>
                     <a class="nav-icon-link" href="./productos.html" title="Buscar prendas" aria-label="Buscar">
@@ -112,7 +112,7 @@
                     </p>
                     <div class="hero-cta-group d-flex flex-wrap justify-content-center align-items-center gap-3">
                         <a href="./productos.html?categoria=CONJUNTOS" class="hero-btn-primary">
-                            VER CONJUNTOS DESTACADOS <i class="fas fa-arrow-right ms-2"></i>
+                            VER COLECCIÓN <i class="fas fa-arrow-right ms-2"></i>
                         </a>
                         <a href="https://wa.me/5492646121771?text=%C2%A1Hola%20Mi%20Bella%20Afrodita!%20Quisiera%20asesoramiento%20sobre%20modelos%20y%20talles%20disponibles." target="_blank" class="hero-btn-whatsapp">
                             <i class="fab fa-whatsapp me-2" aria-hidden="true"></i> CONSULTAR POR WHATSAPP
@@ -123,47 +123,47 @@
         </section>
 
         <!-- 2. CINTA DE BENEFICIOS (TRUST BAR) COMPACTA -->
-        <section class="boutique-values-section">
+        <section class="values-strip-section">
             <div class="container">
                 <div class="trust-bar-track">
                     <!-- Señal 1: Envíos en moto -->
-                    <div class="boutique-value-item">
-                        <div class="boutique-value-card">
-                            <span class="boutique-value-icon" aria-hidden="true"><i class="fas fa-motorcycle"></i></span>
-                            <div class="boutique-value-content">
-                                <h3 class="boutique-value-title">
+                    <div class="value-strip-item">
+                        <div class="value-strip-card">
+                            <span class="value-strip-icon" aria-hidden="true"><i class="fas fa-motorcycle"></i></span>
+                            <div class="value-strip-content">
+                                <h3 class="value-strip-title">
                                     <span class="d-none d-md-inline">Envíos en el día en San Juan</span>
                                     <span class="d-md-none">Envíos en el día</span>
                                 </h3>
-                                <p class="boutique-value-desc">Moto cadetería coordinada a domicilio</p>
+                                <p class="value-strip-desc">Moto cadetería coordinada a domicilio</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- Señal 2: Empaque Discreto -->
-                    <div class="boutique-value-item">
-                        <div class="boutique-value-card">
-                            <span class="boutique-value-icon" aria-hidden="true"><i class="fas fa-box-open"></i></span>
-                            <div class="boutique-value-content">
-                                <h3 class="boutique-value-title">
+                    <div class="value-strip-item">
+                        <div class="value-strip-card">
+                            <span class="value-strip-icon" aria-hidden="true"><i class="fas fa-box-open"></i></span>
+                            <div class="value-strip-content">
+                                <h3 class="value-strip-title">
                                     <span class="d-none d-md-inline">Empaque 100% confidencial</span>
                                     <span class="d-md-none">Empaque discreto</span>
                                 </h3>
-                                <p class="boutique-value-desc">Máxima discreción sin marcas exteriores</p>
+                                <p class="value-strip-desc">Máxima discreción sin marcas exteriores</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- Señal 3: Garantía de calidad & asesoría personalizada -->
-                    <div class="boutique-value-item">
-                        <div class="boutique-value-card">
-                            <span class="boutique-value-icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
-                            <div class="boutique-value-content">
-                                <h3 class="boutique-value-title">
+                    <div class="value-strip-item">
+                        <div class="value-strip-card">
+                            <span class="value-strip-icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
+                            <div class="value-strip-content">
+                                <h3 class="value-strip-title">
                                     <span class="d-none d-md-inline">Garantía de calidad & asesoría personalizada</span>
                                     <span class="d-md-none">Garantía & asesoría</span>
                                 </h3>
-                                <p class="boutique-value-desc">Te asesoramos por WhatsApp antes de tu compra para que elijas tu talle exacto sin dudas.</p>
+                                <p class="value-strip-desc">Te asesoramos por WhatsApp antes de tu compra para que elijas tu talle exacto sin dudas.</p>
                             </div>
                         </div>
                     </div>
@@ -180,7 +180,7 @@
                     <p class="section-subtext">Acceso directo a nuestras líneas de lencería en San Juan.</p>
                 </div>
 
-                <div class="row g-2 g-md-3 g-lg-4">
+                <div class="row g-2 g-md-3 g-lg-4 categories-scroll-track">
                     <!-- Categoría 1: CONJUNTOS -->
                     <div class="col-6 col-md-3">
                         <a href="./productos.html?categoria=CONJUNTOS" class="category-story-card" title="Ver Conjuntos">
@@ -315,7 +315,6 @@
         <section class="manifesto-section">
             <div class="container">
                 <div class="manifesto-container">
-                    <img src="./images/LOGO.png" alt="Mi Bella Afrodita" class="manifesto-emblem" loading="lazy" decoding="async">
                     <span class="section-eyebrow">Nuestra Esencia</span>
                     <h2 class="section-heading-editorial">El Arte del Calce Perfecto</h2>
                     
@@ -347,18 +346,18 @@
     </a>
 
     <!-- Footer -->
-    <footer class="footer-boutique">
+    <footer class="footer-lenceria">
         <div class="container">
-            <div class="row g-5">
-                <div class="col-md-4 text-center text-md-start">
-                    <img src="./images/LOGO.png" alt="Mi Bella Afrodita" style="height: 52px;" class="mb-3" loading="lazy" decoding="async">
-                    <p class="small text-muted pe-md-4" style="line-height: 1.8;">
-                        Tienda de lencería en San Juan, Argentina. Calce anatómico, texturas suaves y atención personalizada.
+            <div class="row g-4 align-items-start">
+                <div class="col-12 col-md-4 text-center text-md-start">
+                    <img src="./images/LOGO.png" alt="Lencería Mi Bella Afrodita" class="footer-logo mb-3" loading="lazy" decoding="async">
+                    <p class="small text-muted pe-md-4 mb-0" style="line-height: 1.7;">
+                        Lencería Mi Bella Afrodita en San Juan, Argentina. Calce anatómico, texturas suaves y atención personalizada.
                     </p>
                 </div>
-                <div class="col-6 col-md-4 text-center">
+                <div class="col-12 col-sm-6 col-md-4 text-center">
                     <h5>Centro de Confianza</h5>
-                    <ul class="list-unstyled">
+                    <ul class="list-unstyled mb-0">
                         <li><a href="#" onclick="abrirCentroConfianza('higiene'); return false;">Política Sanitaria (Sin Cambio)</a></li>
                         <li><a href="#" onclick="abrirCentroConfianza('cuidados'); return false;">Cuidados de la Lencería</a></li>
                         <li><a href="#" onclick="abrirCentroConfianza('faq'); return false;">Preguntas Frecuentes (FAQ)</a></li>
@@ -366,9 +365,9 @@
                         <li><a href="./productos.html?categoria=CONJUNTOS">Colección Conjuntos</a></li>
                     </ul>
                 </div>
-                <div class="col-6 col-md-4 text-center text-md-end">
+                <div class="col-12 col-sm-6 col-md-4 text-center text-md-end">
                     <h5>Conectar</h5>
-                    <div class="d-flex justify-content-center justify-content-md-end gap-2 mb-4">
+                    <div class="d-flex justify-content-center justify-content-md-end gap-2 mb-3">
                         <a href="https://www.instagram.com/mybellaafrodita/" target="_blank" class="footer-social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
                         <a href="#" class="footer-social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
                         <a href="#" class="footer-social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
@@ -377,10 +376,10 @@
                     <p class="small text-muted mb-0">San Juan &bull; Despachos discretos a todo el país</p>
                 </div>
             </div>
-            <hr class="my-5" style="border-color: rgba(197, 168, 128, 0.2);">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted" style="letter-spacing: 1.5px; font-size: 0.72rem;">
-                <p class="mb-2 mb-md-0">&copy; 2026 Mi Bella Afrodita - Todos los derechos reservados.</p>
-                <p class="mb-0 text-uppercase">Mi Bella Afrodita - Todos los derechos reservados</p>
+            <hr class="my-4" style="border-color: rgba(197, 168, 128, 0.22);">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-center small text-muted gap-1" style="letter-spacing: 1px; font-size: 0.72rem;">
+                <p class="mb-0">&copy; 2026 Lencería Mi Bella Afrodita. Todos los derechos reservados.</p>
+                <p class="mb-0 text-uppercase">San Juan, Argentina</p>
             </div>
         </div>
     </footer>
@@ -390,7 +389,7 @@
     <!-- MODAL DEJAR RESEÑA CLIENTA -->
     <div class="modal fade" id="modalNuevaResena" tabindex="-1" aria-labelledby="modalNuevaResenaLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content modal-boutique-card">
+            <div class="modal-content modal-lenceria-card">
                 <div class="modal-header border-0 pb-0 position-relative">
                     <div class="w-100 text-center pt-2">
                         <span class="section-eyebrow text-uppercase" style="letter-spacing: 2px; font-size: 0.72rem; color: var(--rose-primary);">Tu Experiencia</span>
@@ -416,13 +415,13 @@
                         <!-- Nombre -->
                         <div class="mb-3">
                             <label for="resenaNombre" class="form-label small fw-semibold text-dark">Tu Nombre / Apodo <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control boutique-input" id="resenaNombre" placeholder="Ej: Camila M. o Julieta" maxlength="60" required>
+                            <input type="text" class="form-control lenceria-input" id="resenaNombre" placeholder="Ej: Camila M. o Julieta" maxlength="60" required>
                         </div>
 
                         <!-- Departamento / Zona de San Juan -->
                         <div class="mb-3">
                             <label for="resenaDepto" class="form-label small fw-semibold text-dark">Departamento / Zona <span class="text-danger">*</span></label>
-                            <select class="form-select boutique-input" id="resenaDepto" required>
+                            <select class="form-select lenceria-input" id="resenaDepto" required>
                                 <option value="" disabled selected>Selecciona tu departamento...</option>
                                 <option value="Capital">Capital, San Juan</option>
                                 <option value="Rivadavia">Rivadavia, San Juan</option>
@@ -450,7 +449,7 @@
                         <!-- Comentario -->
                         <div class="mb-3">
                             <label for="resenaComentario" class="form-label small fw-semibold text-dark">¿Qué te parecieron nuestras prendas o atención? <span class="text-danger">*</span></label>
-                            <textarea class="form-control boutique-input" id="resenaComentario" rows="3" placeholder="Contanos sobre la calidad, el calce, el empaque o la atención por WhatsApp..." maxlength="500" required></textarea>
+                            <textarea class="form-control lenceria-input" id="resenaComentario" rows="3" placeholder="Contanos sobre la calidad, el calce, el empaque o la atención por WhatsApp..." maxlength="500" required></textarea>
                             <div class="text-end text-muted small mt-1"><span id="charCountResena">0</span>/500</div>
                         </div>
 

@@ -663,9 +663,9 @@ function dibujarProductos(lista) {
                 </div>`;
         }
 
-        // Bloque de Precios (Minorista protagonista + Mayorista claro debajo)
+        // Bloque de Precios (Minorista protagonista + Mayorista limpio debajo)
         const wholesaleHtml = p.precioMayorista 
-            ? `<span class="price-wholesale-subtle" title="Precio especial llevando 3 o más prendas"><i class="fas fa-crown" aria-hidden="true"></i> Mayorista x3: $${Number(p.precioMayorista).toLocaleString('es-AR')}</span>`
+            ? `<span class="price-wholesale-line" title="Precio especial llevando 3 o más prendas">Llevando 3+: $${Number(p.precioMayorista).toLocaleString('es-AR')} c/u</span>`
             : '';
 
         // Botón flotante para edición directa en Admin (solo visible si es ROLE_ADMIN)
@@ -676,7 +676,7 @@ function dibujarProductos(lista) {
             : '';
 
         divCol.innerHTML = `
-            <div class="product-card-boutique w-100" onclick="navegarAProducto('${p.id}')" title="Ver ${p.nombre}">
+            <div class="product-card-lenceria w-100 d-flex flex-column" onclick="navegarAProducto('${p.id}')" title="Ver ${p.nombre}">
                 <!-- Contenedor Imagen 3:4 con Dual Hover Crossfade y Talles -->
                 <div class="product-media-container position-relative is-loading">
                     ${adminBtnHtml}
@@ -688,14 +688,17 @@ function dibujarProductos(lista) {
                     ${tallesHtml}
                 </div>
 
-                <!-- Detalles: Categoría, Título 1 línea con ellipsis, Precios -->
-                <div class="product-info-wrap">
+                <!-- Detalles: Categoría, Título, Precios y CTA Elegir talle -->
+                <div class="product-info-wrap d-flex flex-column flex-grow-1">
                     <div class="product-category-label">${p.categoria || 'Colección'}</div>
                     <h3 class="product-title-luxury" title="${p.nombre}">${p.nombre}</h3>
-                    <div class="product-pricing-box">
+                    <div class="product-pricing-box mt-auto">
                         <span class="price-retail-highlight">$${Number(p.precioMinorista).toLocaleString('es-AR')}</span>
                         ${wholesaleHtml}
                     </div>
+                    <button type="button" class="btn-card-choose-size" onclick="event.stopPropagation(); navegarAProducto('${p.id}')">
+                        Elegir talle
+                    </button>
                 </div>
             </div>`;
 
@@ -888,7 +891,7 @@ async function cargarDestacadosInicio() {
                 const fotoSecundaria = fotos.length > 1 ? fotos[1] : null;
 
                 const wholesaleHtml = p.precioMayorista 
-                    ? `<span class="wholesale-pill-badge" title="Llevando 3 o más prendas">x3 $${Number(p.precioMayorista).toLocaleString('es-AR')} c/u</span>`
+                    ? `<span class="price-wholesale-line" title="Precio especial llevando 3 o más prendas">Llevando 3+: $${Number(p.precioMayorista).toLocaleString('es-AR')} c/u</span>`
                     : '';
 
                 // Extraer talles disponibles
@@ -899,18 +902,13 @@ async function cargarDestacadosInicio() {
                 const divCol = document.createElement('div');
                 divCol.className = 'col-6 col-md-3 d-flex align-items-stretch product-item-card';
                 divCol.innerHTML = `
-                    <a href="./producto.html?id=${p.id}" class="product-card-boutique w-100 d-flex flex-column text-decoration-none" title="Ver ${p.nombre}">
+                    <a href="./producto.html?id=${p.id}" class="product-card-lenceria w-100 d-flex flex-column text-decoration-none" title="Ver ${p.nombre}">
                         <div class="product-media-container position-relative is-loading">
-                            <span class="badge-luxury-tag">Favorito</span>
+                            <span class="badge-featured-subtle">Destacado</span>
                             <img src="${fotoPrincipal}" alt="${p.nombre}" class="img-primary" width="600" height="800" loading="lazy" decoding="async" onload="imgLoaded(this)" onerror="imgError(this)">
                             ${fotoSecundaria ? `<img src="${fotoSecundaria}" alt="${p.nombre} dorsal" class="img-secondary" width="600" height="800" loading="lazy" decoding="async" onerror="imgError(this)">` : ''}
-                            
-                            <!-- Micro-botón circular flotante estilo boutique -->
-                            <span class="btn-product-float-action" aria-label="Ver detalle">
-                                <i class="fas fa-eye"></i>
-                            </span>
                         </div>
-                        <div class="product-info-wrap d-flex flex-column flex-grow-1 p-2.5 p-md-3">
+                        <div class="product-info-wrap d-flex flex-column flex-grow-1">
                             <div class="product-category-label">${p.categoria || 'Colección'}</div>
                             <h3 class="product-title-luxury mb-1" title="${p.nombre}">${p.nombre}</h3>
                             <div class="product-talles-available">
@@ -920,6 +918,7 @@ async function cargarDestacadosInicio() {
                                 <span class="price-retail-highlight">$${Number(p.precioMinorista).toLocaleString('es-AR')}</span>
                                 ${wholesaleHtml}
                             </div>
+                            <span class="btn-card-choose-size">Elegir talle</span>
                         </div>
                     </a>`;
                 contenedor.appendChild(divCol);
@@ -1925,7 +1924,7 @@ function renderizarResenasCards(lista) {
 
         return `
             <div class="review-slide-item">
-                <div class="testimonial-card-boutique">
+                <div class="testimonial-card-lenceria">
                     <div>
                         <div class="testimonial-stars">
                             ${estrellasHtml}

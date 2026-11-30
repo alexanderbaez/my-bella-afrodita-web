@@ -27,7 +27,7 @@
 - **Fechas y Zona Horaria:** Toda lógica temporal de negocio debe usar explícitamente `America/Argentina/San_Juan` y nunca depender del UTC implícito del navegador o del servidor sin conversión explícita.
 
 ## 4. Guardarraíles de UI/UX y Estética de Marca
-- **Paleta y Tema Actual:** El sitio usa estética editorial boutique en tema claro (`#FAF9F6`, `#4A0E17`, `#C5A880`, `#121212`, tipografías *Cormorant Garamond* y *Plus Jakarta Sans*). `css/ux-polish.css` se carga siempre como último CSS en las vistas públicas.
+- **Paleta y Tema Actual:** El sitio usa estética editorial de lencería en tema claro (`#FAF7F4`, `#6E182F`, `#C5A059`, `#1F1A1C`, tipografías *Cormorant Garamond* y *Plus Jakarta Sans*) y modo oscuro hermético (`#110E10`, `#1B1619`, `#E88B9A`, `#DFC08A`, `#F6EFEA`). `css/ux-polish.css` se carga siempre como último CSS en las vistas públicas.
 - **Si se incorpora modo oscuro en el futuro (Hermetismo `data-theme`):**
   - Mantener dos bloques independientes y herméticos: `:root, [data-theme="light"]` y `[data-theme="dark"]`, sincronizando `<meta name="color-scheme">` y un script anti-FOUC en `<head>`.
 - **Ergonomía Táctil y Responsividad Mobile-First:**

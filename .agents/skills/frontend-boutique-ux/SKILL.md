@@ -1,9 +1,9 @@
 ---
-name: frontend-boutique-ux
-description: Reglas de diseño editorial de alta costura para e-commerce de lencería, proporción 3:4 de fotografía, accesibilidad WCAG AA, mobile-first (360px-414px) y hermetismo light/dark en Mi Bella Afrodita.
+name: frontend-lenceria-ux
+description: Reglas de diseño editorial para Lencería Mi Bella Afrodita, proporción 3:4 de fotografía, accesibilidad WCAG AA, mobile-first (360px-414px) y hermetismo light/dark.
 ---
 
-# Guía de Diseño Editorial & UX Boutique (`Mi Bella Afrodita`)
+# Guía de Diseño Editorial & UX (`Lencería Mi Bella Afrodita`)
 
 Úsala siempre que diseñes, rediseñes o refines vistas HTML, hojas CSS o renderizados DOM en `backend/src/main/resources/static/`.
 

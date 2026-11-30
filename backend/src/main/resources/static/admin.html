@@ -252,7 +252,7 @@
             box-shadow: 0 2px 8px rgba(158, 42, 75, 0.3);
         }
 
-        .btn-boutique-add {
+        .btn-lenceria-add {
             background-color: var(--color-secondary);
             color: #fff;
             border: none;
@@ -262,7 +262,7 @@
             padding: 8px 18px;
             transition: all 0.3s;
         }
-        .btn-boutique-add:hover {
+        .btn-lenceria-add:hover {
             background-color: #7b4f91;
             color: #fff;
             transform: translateY(-1px);
@@ -821,7 +821,7 @@
 
                 <div class="d-flex align-items-center gap-2">
                     <!-- Botón cambio de tema claro/oscuro -->
-                    <button type="button" class="btn-theme-toggle" id="btn-theme-toggle" onclick="alternarTemaBoutique()" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema claro u oscuro" aria-pressed="false">
+                    <button type="button" class="btn-theme-toggle" id="btn-theme-toggle" onclick="alternarTemaTienda()" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema claro u oscuro" aria-pressed="false">
                         <i class="fas fa-moon" aria-hidden="true"></i>
                     </button>
 
@@ -1352,7 +1352,7 @@
                                         </div>
 
                                         <!-- Zona Dropzone para archivo local -->
-                                        <div class="dropzone-boutique py-2 px-3 text-center mb-2" id="dropzone-fotos" onclick="document.getElementById('file-upload-input').click()" style="cursor: pointer; border: 1.5px dashed #C5A059; border-radius: 8px; background: #fffaf5;">
+                                        <div class="dropzone-lenceria py-2 px-3 text-center mb-2" id="dropzone-fotos" onclick="document.getElementById('file-upload-input').click()" style="cursor: pointer; border: 1.5px dashed #C5A059; border-radius: 8px; background: #fffaf5;">
                                             <input type="file" id="file-upload-input" accept="image/png, image/jpeg, image/jpg, image/webp" multiple class="d-none" onchange="manejarSeleccionArchivos(event)">
                                             <div class="small fw-semibold" style="color: #9E2A4B;">
                                                 <i class="fas fa-cloud-upload-alt me-1"></i> O subir archivo desde el dispositivo

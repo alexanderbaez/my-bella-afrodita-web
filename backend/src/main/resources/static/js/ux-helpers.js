@@ -80,7 +80,7 @@ window.WA_OFICIAL_URL = WA_OFICIAL_URL;
 function forzarEnlaceWhatsAppOficial() {
     const botones = document.querySelectorAll('.whatsapp-flotante, a[href*="5492646121771"]');
     botones.forEach(btn => {
-        if (btn.classList.contains('whatsapp-flotante') || (btn.href && btn.href.toLowerCase().includes('boutique'))) {
+        if (btn.classList.contains('whatsapp-flotante')) {
             btn.href = WA_OFICIAL_URL;
             btn.setAttribute('href', WA_OFICIAL_URL);
         }
@@ -520,7 +520,7 @@ function sincronizarBotonTemaPublico() {
     }
 }
 
-window.alternarTemaBoutique = function () {
+window.alternarTemaTienda = function () {
     const actual = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     const siguiente = actual === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', siguiente);
