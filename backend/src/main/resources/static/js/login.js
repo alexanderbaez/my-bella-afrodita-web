@@ -9,9 +9,33 @@ const AUTH_STATUS_URL = '/api/auth/status';
 const AUTH_LOGIN_URL = '/api/auth/login';
 
 document.addEventListener('DOMContentLoaded', () => {
+    sincronizarBotonTemaLogin();
     inicializarVistaLogin();
     verificarSesionExistente();
 });
+
+function sincronizarBotonTemaLogin() {
+    const temaActual = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const btn = document.getElementById('btn-theme-toggle');
+    if (!btn) return;
+    const icono = btn.querySelector('i');
+    const esOscuro = temaActual === 'dark';
+    btn.setAttribute('aria-pressed', esOscuro ? 'true' : 'false');
+    btn.setAttribute('title', esOscuro ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    if (icono) {
+        icono.className = esOscuro ? 'fas fa-sun' : 'fas fa-moon';
+    }
+}
+
+window.alternarTemaLogin = function () {
+    const actual = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const siguiente = actual === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', siguiente);
+    try {
+        localStorage.setItem('ba_theme', siguiente);
+    } catch (_) {}
+    sincronizarBotonTemaLogin();
+};
 
 /**
  * Inicializa event listeners, campos recordados y alternador de contraseña

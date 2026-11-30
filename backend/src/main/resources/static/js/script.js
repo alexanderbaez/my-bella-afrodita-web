@@ -663,9 +663,9 @@ function dibujarProductos(lista) {
                 </div>`;
         }
 
-        // Bloque de Precios (Minorista destacado + Mayorista sutil en tono oro viejo)
+        // Bloque de Precios (Minorista protagonista + Mayorista claro debajo)
         const wholesaleHtml = p.precioMayorista 
-            ? `<span class="price-wholesale-subtle">x3 $${Number(p.precioMayorista).toLocaleString('es-AR')}</span>`
+            ? `<span class="price-wholesale-subtle" title="Precio especial llevando 3 o más prendas"><i class="fas fa-crown" aria-hidden="true"></i> Mayorista x3: $${Number(p.precioMayorista).toLocaleString('es-AR')}</span>`
             : '';
 
         // Botón flotante para edición directa en Admin (solo visible si es ROLE_ADMIN)
@@ -677,7 +677,7 @@ function dibujarProductos(lista) {
 
         divCol.innerHTML = `
             <div class="product-card-boutique w-100" onclick="navegarAProducto('${p.id}')" title="Ver ${p.nombre}">
-                <!-- Contenedor Imagen 3:4 con Dual Hover Crossfade -->
+                <!-- Contenedor Imagen 3:4 con Dual Hover Crossfade y Talles -->
                 <div class="product-media-container position-relative is-loading">
                     ${adminBtnHtml}
                     ${badgeHtml}
@@ -685,6 +685,7 @@ function dibujarProductos(lista) {
 
                     <img src="${fotoPrincipal}" alt="${p.nombre}" class="img-primary" width="600" height="800" loading="lazy" decoding="async" onload="imgLoaded(this)" onerror="imgError(this)">
                     ${fotoSecundaria ? `<img src="${fotoSecundaria}" alt="${p.nombre} dorsal" class="img-secondary" width="600" height="800" loading="lazy" decoding="async" onerror="imgError(this)">` : ''}
+                    ${tallesHtml}
                 </div>
 
                 <!-- Detalles: Categoría, Título 1 línea con ellipsis, Precios -->
@@ -927,8 +928,8 @@ async function cargarDestacadosInicio() {
             // Si no hay productos disponibles
             contenedor.innerHTML = `
                 <div class="col-12 text-center py-5">
-                    <div class="p-4 rounded-3 border mx-auto" style="max-width: 500px; background: #FAF9F6; border-color: rgba(212, 175, 55, 0.3);">
-                        <i class="fas fa-gem text-muted fa-2x mb-3" style="color: #D4AF37 !important;"></i>
+                    <div class="p-4 rounded-3 border mx-auto" style="max-width: 500px; background: var(--bg-warm-subtle); border-color: var(--border-gold-subtle);">
+                        <i class="fas fa-gem text-muted fa-2x mb-3" style="color: var(--gold-champagne) !important;"></i>
                         <h5 class="fw-bold text-dark font-serif mb-2">Colección en Preparación</h5>
                         <p class="text-muted small mb-3">Estamos preparando las nuevas piezas de lencería para esta temporada.</p>
                         <a href="./productos.html?categoria=CONJUNTOS" class="btn btn-dark btn-sm px-4 py-2 text-uppercase fw-semibold" style="letter-spacing: 1px; font-size: 0.75rem;">
@@ -942,7 +943,7 @@ async function cargarDestacadosInicio() {
         console.error('[INICIO] Error fatal al cargar destacados en portada:', err);
         contenedor.innerHTML = `
             <div class="col-12 text-center py-5">
-                <div class="p-4 rounded-3 border mx-auto" style="max-width: 500px; background: #FAF9F6; border-color: rgba(212, 175, 55, 0.3);">
+                <div class="p-4 rounded-3 border mx-auto" style="max-width: 500px; background: var(--bg-warm-subtle); border-color: var(--border-gold-subtle);">
                     <p class="text-muted small mb-3">Descubre nuestras colecciones en nuestra tienda online.</p>
                     <div class="d-flex flex-wrap justify-content-center gap-2">
                         <a href="./productos.html?categoria=CONJUNTOS" class="btn btn-outline-dark btn-sm">Conjuntos</a>

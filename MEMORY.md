@@ -80,6 +80,12 @@
   - Exportación contable CSV 100% client-side (`exportarPedidosCsv`): descarga `ventas-bella-afrodita-YYYY-MM-DD.csv` con BOM UTF-8 (`\uFEFF`), delimitador `;`, protección contra CSV Formula Injection y las 12 columnas obligatorias sin impacto de RAM en el VPS.
   - Ranking "Top 5 Prendas Más Vendidas" (`#panel-top-prendas`): agrupa unidades, ingresos y talles más demandados sobre órdenes activas del período filtrado, con soporte mobile-first y temas `light`/`dark`.
   - Validación completa: `node --check` 5/5 JS sin errores y **46/46 tests en verde** contra `bella_afrodita_test`.
+- **Spec 007 — `007-rediseno-editorial-lenceria` (2026-11-30, Implementada):**
+  - Skill de diseño creada: `.agents/skills/frontend-boutique-ux/SKILL.md` codificando identidad editorial de lencería, proporción 3:4, WCAG AA, mobile-first (`360px`–`414px`) y hermetismo `light`/`dark`.
+  - Paleta editorial refinada en `ux-polish.css`: marfil cálido `#FAF7F4` + borgoña profundo `#6E182F` + champagne `#C5A059` (`light`) y terciopelo oscuro `#110E10` + rosa empolvado `#E88B9A` + champagne `#DFC08A` + marfil suave `#F6EFEA` (`dark`), con contraste >= 4.5:1.
+  - Tarjetas de producto (`script.js` + `ux-polish.css`): proporción `3 / 4` (`object-fit: cover; object-position: center top;`), barra translúcida de talles sobre la foto, precio minorista protagonista y píldora mayorista `x3` clara debajo.
+  - Portada (`index.html`), ficha (`producto.js`), `login.html` y `admin.html`: reemplazo de emojis por iconos FA 6.5 sobrios, sello discreto de Garantía Sanitaria/Higiene en ficha de producto enlazado a `abrirCentroConfianza('higiene')`, toggle de tema en `login.html` y armonización de acentos del backoffice.
+  - Validación completa: `node --check` 5/5 JS sin errores, marcadores Open Graph intactos y **46/46 tests en verde** contra `bella_afrodita_test`.
 
 ## 5. Reglas de Dominio Invariables
 - **Precio Mayorista Automático:** Se activa al llevar `>= 3` unidades en el carrito; si un producto tiene `precioMayorista > 0`, se aplica ese importe; de lo contrario conserva `precioMinorista`.
@@ -149,5 +155,5 @@
   3. ~~`specs/006-panel-admin-metricas-export/`~~ *(Implementada 2026-11-30)*.
 
 ## 9. Próximos Pasos (Backlog Priorizado)
-1. **Todas las specs del plan de auditoría completadas al 100%:** Specs 001 a 006 implementadas y validadas en verde (46/46 tests).
+1. **Specs 001 a 007 implementadas y validadas en verde (46/46 tests):** seguridad, concurrencia de stock, aislamiento de tests, limpieza de huérfanos/modales, UX mobile backoffice & temas, métricas/CSV y rediseño editorial boutique.
 2. **Próximas iniciativas opcionales de negocio:** Integración de pasarela de pagos (Mercado Pago Checkout Pro / Webhook) o auto-hospedaje de fuentes críticas.

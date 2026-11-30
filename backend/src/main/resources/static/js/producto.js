@@ -261,6 +261,15 @@ function renderizarPaginaProducto(p) {
                             </div>
                         </div>
 
+                        <!-- Sello discreto de Garantía Sanitaria / Higiene -->
+                        <div class="pdp-sanitary-seal" role="note" aria-label="Política Sanitaria de Higiene">
+                            <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                            <div>
+                                <strong>Garantía Sanitaria &amp; Higiene:</strong> Por bioseguridad, las prendas íntimas son de uso personal y no admiten cambio ni devolución.
+                                <button type="button" class="pdp-sanitary-seal-link" onclick="abrirCentroConfianza('higiene')">Ver política</button>
+                            </div>
+                        </div>
+
                         <!-- Acordeones Editoriales de Información (Líneas Ultrafinas) -->
                         <div class="accordion product-editorial-accordion" id="accordionDetalles">
                             <div class="accordion-item">
