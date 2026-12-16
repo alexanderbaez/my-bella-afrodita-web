@@ -119,6 +119,12 @@
   - Panel Admin independiente (`admin.html` + `admin.js`): pestaña separada **`Espacio Natura`** (`#seccion-natura`, `#tabla-natura`, `#modalNatura`) con CRUD completo, carga de fotos, categorías cerradas (`Perfumería`, `Cuerpo e Hidratación`, `Rostro / Maquillaje`, `Cabello`), selector de `% OFF` con vista previa del precio final y soporte mobile-first en tarjetas `< 576px`.
   - Tienda pública (`natura.html`, `js/natura.js`, `index.html`, `css/ux-polish.css`): enlace `ESPACIO NATURA` en todos los headers públicos, catálogo editorial con acento botánico/champagne (`light`/`dark`), sección *"Completá tu ritual • Espacio Natura"* en portada y bolsa unificada.
   - Validación completa: `node --check` 6/6 archivos JS sin errores, 0 `"boutique"` en `static/`, marcadores Open Graph intactos y **50/50 tests en verde** con `EspacioNaturaIntegrationTest`.
+- **Spec 013 — `013-natura-ux-identidad` (2026-12-16, Implementada):**
+  - Píldora editorial destacada `.ba-nav-natura-pill` con ícono botánico, tonos oliva/salvia + terracota/champagne y micro-brillo en hover en `index.html`, `productos.html`, `producto.html`, `natura.html` y menú móvil colapsado (`light`/`dark`).
+  - Tarjeta dedicada `#ba-hero-natura-card` integrada en composición dual junto al lookbook `#ba-hero-stage` dentro de `#ba-hero-section` en `index.html` (al lado en desktop `>= 992px`, visible al instante debajo en móvil `360px–767px` sin tapar la modelo).
+  - Rediseño editorial completo de `natura.html` y `natura.js`: Hero botánico inmersivo (`.ba-natura-hero-stage`) con SVG foliar + aura cálida reactiva al cursor (`.ba-natura-ambient`), 4 tarjetas visuales de universos Natura (`Perfumería`, `Cuerpo e Hidratación`, `Rostro / Maquillaje`, `Cabello`) con contadores dinámicos interactivos, estado vacío editorial con CTA principal a WhatsApp y tarjetas de producto Natura con badge `% OFF` terracota y CTA `"Agregar a mi bolsa"`.
+  - Unificación estricta de `<footer class="footer-lenceria ba-footer">` y `.whatsapp-flotante` en las 4 vistas públicas (`index.html`, `productos.html`, `producto.html`, `natura.html`).
+  - Validación completa: `node --check` 6/6 JS sin errores, 0 `"boutique"` en `static/`, marcadores Open Graph intactos y **50/50 tests en verde**.
 
 ## 5. Reglas de Dominio Invariables
 - **Precio Mayorista Automático (Solo Lencería):** Se activa al llevar `>= 3` unidades de `seccion = 'LENCERIA'` en el carrito; los ítems de `Espacio Natura` (`NATURA`) no suman para este umbral ni usan `precioMayorista`, aplicando su precio regular o `descuentoPorcentaje` (`% OFF`).
@@ -191,5 +197,5 @@
   3. ~~`specs/006-panel-admin-metricas-export/`~~ *(Implementada 2026-11-30)*.
 
 ## 9. Próximos Pasos (Backlog Priorizado)
-1. **Specs 001 a 012 implementadas y validadas en verde (50/50 tests):** seguridad, concurrencia de stock, aislamiento de tests, limpieza de huérfanos/modales, UX mobile backoffice & temas, métricas/CSV, rediseño editorial, identidad mobile-first, reconstrucción estructural de portada, lookbook interactivo, aura luminosa ambiental y **Espacio Natura** de **Lencería Mi Bella Afrodita**.
+1. **Specs 001 a 013 implementadas y validadas en verde (50/50 tests):** seguridad, concurrencia de stock, aislamiento de tests, limpieza de huérfanos/modales, UX mobile backoffice & temas, métricas/CSV, rediseño editorial, identidad mobile-first, reconstrucción estructural de portada, lookbook interactivo, aura luminosa ambiental, **Espacio Natura** y su rediseño UX/identidad botánica en **Lencería Mi Bella Afrodita**.
 2. **Próximas iniciativas opcionales de negocio:** Integración de pasarela de pagos (Mercado Pago Checkout Pro / Webhook) o auto-hospedaje de fuentes críticas.

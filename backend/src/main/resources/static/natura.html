@@ -12,7 +12,7 @@
     <link rel="shortcut icon" href="./images/LOGO.png">
     <link rel="apple-touch-icon" href="./images/LOGO.png">
 
-    <meta name="description" content="Espacio Natura dentro de Lencería Mi Bella Afrodita en San Juan. Perfumería, Cuerpo e Hidratación, Rostro / Maquillaje y Cabello con promociones exclusivas y envío en el día.">
+    <meta name="description" content="Espacio Natura dentro de Lencería Mi Bella Afrodita en San Juan. Perfumería, Cuerpo e Hidratación, Rostro / Maquillaje y Cabello con promociones % OFF y envío unificado.">
     <meta name="keywords" content="Espacio Natura, Natura San Juan, Perfumería, Cuerpo e Hidratación, Rostro, Maquillaje, Cabello, Mi Bella Afrodita">
     <meta name="author" content="Lencería Mi Bella Afrodita">
 
@@ -24,7 +24,7 @@
     <meta property="og:image" content="./images/LOGO.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Framework & Fonts -->
+    <!-- Framework & Fonts (idénticos a index.html) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +45,7 @@
         <div class="promo-announcement-bar">
             <div class="container text-center">
                 <span class="promo-text active" id="promo-msg-0">
-                    <strong>Espacio Natura:</strong> Perfumería, cuerpo, rostro y cabello con promociones exclusivas
+                    <strong>Espacio Natura:</strong> Perfumería, hidratación, rostro y cabello con descuentos % OFF de ciclo
                 </span>
                 <span class="promo-text" id="promo-msg-1">
                     Combiná productos de <strong>Espacio Natura y Lencería</strong> en una sola bolsa y un único envío
@@ -87,7 +87,7 @@
                         <li class="nav-item"><a class="nav-link" href="./productos.html?categoria=BOMBACHAS">BOMBACHAS</a></li>
                         <li class="nav-item"><a class="nav-link" href="./productos.html?categoria=MASCULINO">MASCULINO</a></li>
                         <li class="nav-item"><a class="nav-link" href="./productos.html?categoria=MEDIAS">MEDIAS</a></li>
-                        <li class="nav-item"><a class="nav-link nav-link-natura active" aria-current="page" href="./natura.html">ESPACIO NATURA</a></li>
+                        <li class="nav-item nav-item-natura"><a class="nav-link ba-nav-natura-pill active" aria-current="page" href="./natura.html"><i class="fas fa-leaf" aria-hidden="true"></i><span>ESPACIO NATURA</span></a></li>
                     </ul>
                 </div>
             </div>
@@ -95,7 +95,7 @@
     </header>
 
     <main class="ba-natura-main">
-        <!-- Hero Editorial Espacio Natura -->
+        <!-- 1. HERO EDITORIAL BOTÁNICO DE ESPACIO NATURA -->
         <section class="ba-natura-hero" aria-label="Bienvenida a Espacio Natura">
             <div class="container">
                 <nav aria-label="breadcrumb" class="mb-3">
@@ -105,28 +105,102 @@
                     </ol>
                 </nav>
 
-                <div class="ba-natura-hero-box">
-                    <span class="ba-eyebrow ba-eyebrow-natura">
-                        <i class="fas fa-leaf me-1" aria-hidden="true"></i>ESPACIO NATURA &bull; MI BELLA AFRODITA
-                    </span>
-                    <h1 class="ba-natura-title">Rituales de bienestar, fragancia y cuidado diario</h1>
-                    <p class="ba-natura-subtitle">
-                        Descubrí nuestra selección de productos Natura con stock inmediato en San Juan y descuentos promocionales puntuales. Podés sumarlos a la misma bolsa junto con tu lencería y recibir todo en un solo envío.
-                    </p>
-                    <div class="ba-natura-pillars">
-                        <span><i class="fas fa-tag" aria-hidden="true"></i> Promociones % OFF directas</span>
-                        <span><i class="fas fa-shopping-bag" aria-hidden="true"></i> Bolsa unificada con Lencería</span>
-                        <span><i class="fas fa-motorcycle" aria-hidden="true"></i> Entrega en moto en San Juan</span>
+                <div class="ba-natura-hero-stage" id="ba-natura-hero-stage">
+                    <!-- Luz ambiental cálida reactiva al cursor -->
+                    <div class="ba-natura-ambient" id="ba-natura-ambient" aria-hidden="true"></div>
+
+                    <!-- Ornamento Botánico SVG Editorial -->
+                    <svg class="ba-natura-hero-svg" viewBox="0 0 360 320" fill="none" aria-hidden="true">
+                        <path d="M318 26C242 40 170 104 140 218C214 202 288 134 318 26Z" stroke="currentColor" stroke-width="1.2"/>
+                        <path d="M318 26C252 94 198 158 140 218" stroke="currentColor" stroke-width="1"/>
+                        <path d="M222 122C222 92 238 66 264 52" stroke="currentColor" stroke-width="0.9"/>
+                        <path d="M188 162C218 164 246 150 268 128" stroke="currentColor" stroke-width="0.9"/>
+                        <path d="M126 234C88 228 54 246 38 282C78 286 112 268 126 234Z" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="290" cy="238" r="38" stroke="currentColor" stroke-width="0.7" stroke-dasharray="4 5"/>
+                    </svg>
+
+                    <div class="ba-natura-hero-content">
+                        <span class="ba-natura-eyebrow-pill">
+                            <i class="fas fa-leaf" aria-hidden="true"></i>
+                            ESPACIO NATURA &bull; MI BELLA AFRODITA
+                        </span>
+                        <h1 class="ba-natura-title">Rituales botánicos de fragancia, piel y bienestar diario</h1>
+                        <p class="ba-natura-subtitle">
+                            Selección original de productos Natura en San Juan con promociones exclusivas de ciclo. Sumalos a tu misma bolsa junto con tu lencería y recibí todo en un solo envío discreto.
+                        </p>
+
+                        <div class="ba-natura-value-pills">
+                            <span class="ba-natura-value-pill"><i class="fas fa-check-circle" aria-hidden="true"></i> Stock inmediato en San Juan</span>
+                            <span class="ba-natura-value-pill"><i class="fas fa-tag" aria-hidden="true"></i> Descuentos % OFF de ciclo</span>
+                            <span class="ba-natura-value-pill"><i class="fas fa-shopping-bag" aria-hidden="true"></i> Envío unificado con Lencería</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Barra de Categorías y Búsqueda -->
-        <section class="ba-natura-catalog" aria-label="Catálogo Espacio Natura">
+        <!-- 2. UNIVERSOS / CATEGORÍAS VISUALES NATURA -->
+        <section class="ba-natura-universos" aria-label="Universos de Espacio Natura">
+            <div class="container">
+                <div class="ba-natura-universos-head">
+                    <div>
+                        <span class="ba-eyebrow ba-eyebrow-natura">EXPLORÁ POR UNIVERSO</span>
+                        <h2 class="ba-natura-section-title">Cuatro líneas pensadas para tu ritual</h2>
+                    </div>
+                    <button type="button" class="ba-natura-reset-link d-none" id="btn-natura-ver-todos" onclick="filtrarCategoriaNatura('TODOS')">
+                        Ver todos los universos <i class="fas fa-rotate-left ms-1" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="ba-natura-universos-grid" id="natura-universos-grid">
+                    <button type="button" class="ba-natura-universo-card" data-universo="Perfumería" onclick="toggleUniversoNatura('Perfumería')">
+                        <div class="ba-universo-top">
+                            <span class="ba-universo-icon ba-universo-icon-perfumeria" aria-hidden="true"><i class="fas fa-spray-can-sparkles"></i></span>
+                            <span class="ba-universo-count" id="natura-cnt-perfumeria">0 disponibles</span>
+                        </div>
+                        <h3 class="ba-universo-name">Perfumería</h3>
+                        <p class="ba-universo-desc">Fragancias icónicas, eaux de parfum y aromas envolventes.</p>
+                        <span class="ba-universo-action">Explorar línea <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></span>
+                    </button>
+
+                    <button type="button" class="ba-natura-universo-card" data-universo="Cuerpo e Hidratación" onclick="toggleUniversoNatura('Cuerpo e Hidratación')">
+                        <div class="ba-universo-top">
+                            <span class="ba-universo-icon ba-universo-icon-cuerpo" aria-hidden="true"><i class="fas fa-droplet"></i></span>
+                            <span class="ba-universo-count" id="natura-cnt-cuerpo">0 disponibles</span>
+                        </div>
+                        <h3 class="ba-universo-name">Cuerpo e Hidratación</h3>
+                        <p class="ba-universo-desc">Cremas nutritivas, óleos trifásicos, néctares y jabones vegetales.</p>
+                        <span class="ba-universo-action">Explorar línea <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></span>
+                    </button>
+
+                    <button type="button" class="ba-natura-universo-card" data-universo="Rostro / Maquillaje" onclick="toggleUniversoNatura('Rostro / Maquillaje')">
+                        <div class="ba-universo-top">
+                            <span class="ba-universo-icon ba-universo-icon-rostro" aria-hidden="true"><i class="fas fa-wand-magic-sparkles"></i></span>
+                            <span class="ba-universo-count" id="natura-cnt-rostro">0 disponibles</span>
+                        </div>
+                        <h3 class="ba-universo-name">Rostro / Maquillaje</h3>
+                        <p class="ba-universo-desc">Tratamientos faciales, serums luminosos y color de larga duración.</p>
+                        <span class="ba-universo-action">Explorar línea <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></span>
+                    </button>
+
+                    <button type="button" class="ba-natura-universo-card" data-universo="Cabello" onclick="toggleUniversoNatura('Cabello')">
+                        <div class="ba-universo-top">
+                            <span class="ba-universo-icon ba-universo-icon-cabello" aria-hidden="true"><i class="fas fa-spa"></i></span>
+                            <span class="ba-universo-count" id="natura-cnt-cabello">0 disponibles</span>
+                        </div>
+                        <h3 class="ba-universo-name">Cabello</h3>
+                        <p class="ba-universo-desc">Limpieza botánica, máscaras de reparación y brillo saludable.</p>
+                        <span class="ba-universo-action">Explorar línea <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CATÁLOGO Y FILTROS NATURA -->
+        <section class="ba-natura-catalog" id="natura-catalogo-section" aria-label="Catálogo Espacio Natura">
             <div class="container">
                 <div class="ba-natura-toolbar">
-                    <div class="ba-natura-pills" id="natura-cat-pills" role="tablist" aria-label="Categorías de Espacio Natura">
+                    <div class="ba-natura-pills" id="natura-cat-pills" role="tablist" aria-label="Filtrar por categoría Natura">
                         <button type="button" class="natura-cat-pill active" data-cat="TODOS" onclick="filtrarCategoriaNatura('TODOS')">Todos</button>
                         <button type="button" class="natura-cat-pill" data-cat="Perfumería" onclick="filtrarCategoriaNatura('Perfumería')">Perfumería</button>
                         <button type="button" class="natura-cat-pill" data-cat="Cuerpo e Hidratación" onclick="filtrarCategoriaNatura('Cuerpo e Hidratación')">Cuerpo e Hidratación</button>
@@ -197,7 +271,7 @@
                             </div>
                             <div class="d-grid gap-2">
                                 <button type="button" id="natura-modal-btn-add" class="ba-btn-natura w-100 justify-content-center">
-                                    <i class="fas fa-shopping-bag me-2" aria-hidden="true"></i>Sumar a la bolsa
+                                    <i class="fas fa-shopping-bag me-2" aria-hidden="true"></i>Agregar a mi bolsa
                                 </button>
                                 <a id="natura-modal-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="ba-btn-outline w-100 justify-content-center text-decoration-none">
                                     <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>Consultar por WhatsApp
@@ -210,59 +284,58 @@
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="ba-footer">
+    <!-- Drawer de Bolsa de Compras y Modales compartidos inyectados dinámicamente por js/ux-helpers.js -->
+
+    <!-- Botón Flotante de WhatsApp (Unificado) -->
+    <a href="https://wa.me/5492646121771?text=Hola%20Mi%20Bella%20Afrodita!%20Quisiera%20consultar%20por%20productos%20de%20Espacio%20Natura."
+       target="_blank"
+       rel="noopener noreferrer"
+       class="whatsapp-flotante"
+       title="Asesoramiento Espacio Natura por WhatsApp"
+       aria-label="Consultar Espacio Natura por WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Footer Limpio y Compacto (Idéntico a index.html, productos.html y producto.html) -->
+    <footer class="footer-lenceria ba-footer">
         <div class="container">
-            <div class="ba-footer-grid">
-                <div class="ba-footer-brand">
-                    <a class="ba-brand-wordmark text-decoration-none d-inline-flex mb-2" href="./index.html" aria-label="Lencería Mi Bella Afrodita">
+            <div class="row g-4 align-items-start">
+                <div class="col-12 col-md-4 text-center text-md-start">
+                    <a class="ba-brand-wordmark ba-brand-wordmark-footer text-decoration-none mb-2" href="./index.html">
                         <span class="ba-brand-name">MI BELLA AFRODITA</span>
                         <span class="ba-brand-tagline">LENCERÍA &bull; SAN JUAN</span>
                     </a>
-                    <p class="ba-footer-desc">
-                        Tienda 100% online en San Juan. Lencería minorista/mayorista y Espacio Natura con envíos discretos en el día.
+                    <p class="small text-muted pe-md-4 mb-0 mt-2" style="line-height: 1.65;">
+                        Lencería Mi Bella Afrodita en San Juan, Argentina. Calce anatómico, texturas suaves y atención personalizada 100% online.
                     </p>
                 </div>
-
-                <div class="ba-footer-col">
-                    <h3 class="ba-footer-heading">Explorar</h3>
-                    <ul class="ba-footer-links">
-                        <li><a href="./index.html">Inicio</a></li>
-                        <li><a href="./productos.html?categoria=CONJUNTOS">Conjuntos</a></li>
-                        <li><a href="./productos.html?categoria=BOMBACHAS">Bombachas</a></li>
-                        <li><a href="./natura.html">Espacio Natura</a></li>
+                <div class="col-12 col-sm-6 col-md-4 text-center">
+                    <h5>Centro de Confianza</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="#" onclick="abrirCentroConfianza('higiene'); return false;">Política Sanitaria (Sin Cambio)</a></li>
+                        <li><a href="#" onclick="abrirCentroConfianza('cuidados'); return false;">Cuidados de la Lencería</a></li>
+                        <li><a href="#" onclick="abrirCentroConfianza('faq'); return false;">Preguntas Frecuentes (FAQ)</a></li>
+                        <li><a href="#" onclick="abrirGuiaMedidas(); return false;">Guía de Medidas (cm)</a></li>
                     </ul>
                 </div>
-
-                <div class="ba-footer-col">
-                    <h3 class="ba-footer-heading">Ayuda y Confianza</h3>
-                    <ul class="ba-footer-links">
-                        <li><a href="#" onclick="abrirGuiaMedidas(); return false;">Guía de Talles</a></li>
-                        <li><a href="#" onclick="abrirCentroConfianza('politicas'); return false;">Política Sanitaria (Sin Cambio)</a></li>
-                        <li><a href="#" onclick="abrirCentroConfianza('envios'); return false;">Envíos en San Juan</a></li>
-                        <li><a href="#" onclick="abrirModalSeguimiento(); return false;">Seguir mi Pedido</a></li>
-                    </ul>
+                <div class="col-12 col-sm-6 col-md-4 text-center text-md-end">
+                    <h5>Conectar</h5>
+                    <div class="d-flex justify-content-center justify-content-md-end gap-2 mb-3">
+                        <a href="https://www.instagram.com/mybellaafrodita/" target="_blank" class="footer-social-icon" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="#" class="footer-social-icon" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="#" class="footer-social-icon" title="TikTok" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+                        <a href="https://wa.me/5492646121771" target="_blank" class="footer-social-icon" title="WhatsApp" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                    </div>
+                    <p class="small text-muted mb-0">San Juan &bull; Despachos discretos a todo el país</p>
                 </div>
             </div>
-
-            <div class="ba-footer-bottom">
-                <span>&copy; 2026 Lencería Mi Bella Afrodita &bull; San Juan, Argentina.</span>
-                <div class="ba-footer-social">
-                    <a href="https://wa.me/5492646121771" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                </div>
+            <hr class="my-4" style="border-color: var(--border-subtle);">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-center small text-muted gap-1" style="letter-spacing: 0.8px; font-size: 0.72rem;">
+                <p class="mb-0">&copy; 2026 Lencería Mi Bella Afrodita. Todos los derechos reservados.</p>
+                <p class="mb-0 text-uppercase">San Juan, Argentina</p>
             </div>
         </div>
     </footer>
-
-    <!-- Botón Flotante WhatsApp -->
-    <a href="https://wa.me/5492646121771?text=Hola%20Mi%20Bella%20Afrodita!%20Quisiera%20consultar%20por%20productos%20de%20Espacio%20Natura."
-       class="whatsapp-float-btn"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Consultar por WhatsApp">
-        <i class="fab fa-whatsapp" aria-hidden="true"></i>
-    </a>
 
     <!-- Bootstrap & Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
