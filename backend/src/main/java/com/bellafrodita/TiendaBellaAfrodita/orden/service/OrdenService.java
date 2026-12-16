@@ -51,12 +51,26 @@ public class OrdenService {
             throw new IllegalArgumentException("El carrito no contiene productos.");
         }
 
-        // 1. Contar total de unidades para determinar precio mayorista (>= 3 prendas)
-        int totalUnidades = request.getItems().stream()
-                .mapToInt(item -> item.getCantidad() != null && item.getCantidad() > 0 ? item.getCantidad() : 1)
-                .sum();
+        // 1. Ordenar ítems por productoId ascendente para evitar deadlocks y bloquear filas en BD
+        List<CheckoutItemRequest> itemsOrdenados = new ArrayList<>(request.getItems());
+        itemsOrdenados.sort(Comparator.comparing(CheckoutItemRequest::getProductoId));
 
-        boolean esMayorista = totalUnidades >= 3;
+        record ItemBloqueado(CheckoutItemRequest req, Producto producto, int cantidad) {}
+        List<ItemBloqueado> itemsBloqueados = new ArrayList<>(itemsOrdenados.size());
+        int unidadesLenceria = 0;
+
+        for (CheckoutItemRequest itemReq : itemsOrdenados) {
+            int cantidad = itemReq.getCantidad() != null && itemReq.getCantidad() > 0 ? itemReq.getCantidad() : 1;
+            Producto producto = productoRepository.findByIdForUpdate(itemReq.getProductoId())
+                    .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado con ID: " + itemReq.getProductoId()));
+            if (!producto.esNatura()) {
+                unidadesLenceria += cantidad;
+            }
+            itemsBloqueados.add(new ItemBloqueado(itemReq, producto, cantidad));
+        }
+
+        // El umbral mayorista (>= 3 prendas) aplica EXCLUSIVAMENTE a productos de sección LENCERIA
+        boolean esMayorista = unidadesLenceria >= 3;
 
         // 2. Determinar tipo de entrega y costo logístico (100% Online San Juan)
         TipoEntrega tipoEntrega = request.getTipoEntrega() != null ? request.getTipoEntrega() : TipoEntrega.ENVIO_MOTO_SAN_JUAN;
@@ -91,16 +105,10 @@ public class OrdenService {
         BigDecimal subtotalCalculado = BigDecimal.ZERO;
         BigDecimal totalCalculado = BigDecimal.ZERO;
 
-        // Ordenar ítems por productoId ascendente para evitar deadlocks entre transacciones concurrentes
-        List<CheckoutItemRequest> itemsOrdenados = new ArrayList<>(request.getItems());
-        itemsOrdenados.sort(Comparator.comparing(CheckoutItemRequest::getProductoId));
-
-        for (CheckoutItemRequest itemReq : itemsOrdenados) {
-            int cantidad = itemReq.getCantidad() != null && itemReq.getCantidad() > 0 ? itemReq.getCantidad() : 1;
-
-            // Consultar producto real en BD bajo bloqueo pesimista para evitar sobreventa concurrente
-            Producto producto = productoRepository.findByIdForUpdate(itemReq.getProductoId())
-                    .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado con ID: " + itemReq.getProductoId()));
+        for (ItemBloqueado bloqueado : itemsBloqueados) {
+            CheckoutItemRequest itemReq = bloqueado.req();
+            Producto producto = bloqueado.producto();
+            int cantidad = bloqueado.cantidad();
 
             String talleSolicitado = itemReq.getTalle() != null && !itemReq.getTalle().isBlank()
                     ? itemReq.getTalle().trim()
@@ -131,14 +139,30 @@ public class OrdenService {
                 // Actualizar bandera de stock general y persistir producto
                 producto.setStock(producto.tieneStockGeneral());
                 productoRepository.save(producto);
+            } else if (!Boolean.TRUE.equals(producto.getStock())) {
+                throw new StockInsuficienteException(
+                        "El producto '" + producto.getNombre() + "' se encuentra sin stock disponible."
+                );
             }
 
             BigDecimal precioMinorista = producto.getPrecioMinorista() != null ? producto.getPrecioMinorista() : BigDecimal.ZERO;
-            BigDecimal precioMayorista = (producto.getPrecioMayorista() != null && producto.getPrecioMayorista().compareTo(BigDecimal.ZERO) > 0)
-                    ? producto.getPrecioMayorista()
-                    : null;
+            BigDecimal precioAplicado;
+            String nombreItem = producto.getNombre();
 
-            BigDecimal precioAplicado = (esMayorista && precioMayorista != null) ? precioMayorista : precioMinorista;
+            if (producto.esNatura()) {
+                // Espacio Natura: NO usa precio mayorista; aplica precio regular o % OFF promocional
+                precioAplicado = producto.calcularPrecioFinal();
+                int descPct = producto.getDescuentoPorcentaje() != null ? producto.getDescuentoPorcentaje() : 0;
+                if (descPct > 0) {
+                    nombreItem = producto.getNombre() + " (" + descPct + "% OFF)";
+                }
+            } else {
+                // Lencería: mantiene regla mayorista >= 3 prendas de lencería
+                BigDecimal precioMayorista = (producto.getPrecioMayorista() != null && producto.getPrecioMayorista().compareTo(BigDecimal.ZERO) > 0)
+                        ? producto.getPrecioMayorista()
+                        : null;
+                precioAplicado = (esMayorista && precioMayorista != null) ? precioMayorista : precioMinorista;
+            }
 
             BigDecimal itemSubtotalBase = precioMinorista.multiply(BigDecimal.valueOf(cantidad));
             BigDecimal itemSubtotalFinal = precioAplicado.multiply(BigDecimal.valueOf(cantidad));
@@ -148,7 +172,7 @@ public class OrdenService {
 
             OrdenItem ordenItem = OrdenItem.builder()
                     .productoId(producto.getId())
-                    .productoNombre(producto.getNombre())
+                    .productoNombre(nombreItem)
                     .talle(talleSolicitado)
                     .cantidad(cantidad)
                     .precioUnitario(precioAplicado.setScale(2, RoundingMode.HALF_UP))

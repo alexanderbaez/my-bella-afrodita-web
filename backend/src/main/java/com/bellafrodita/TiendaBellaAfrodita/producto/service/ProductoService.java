@@ -18,10 +18,23 @@ public class ProductoService {
 
     @Transactional(readOnly = true)
     public List<Producto> listarTodos(String categoria) {
+        return listarPorSeccion(Producto.SECCION_LENCERIA, categoria);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Producto> listarPorSeccion(String seccion, String categoria) {
+        String seccionNorm = normalizarSeccion(seccion);
         if (categoria != null && !categoria.isBlank()) {
-            return productoRepository.findByCategoriaIgnoreCase(categoria.trim());
+            return productoRepository.findBySeccionIgnoreCaseAndCategoriaIgnoreCase(seccionNorm, categoria.trim());
         }
-        return productoRepository.findAll();
+        return productoRepository.findBySeccionIgnoreCase(seccionNorm);
+    }
+
+    private String normalizarSeccion(String seccion) {
+        if (seccion != null && Producto.SECCION_NATURA.equalsIgnoreCase(seccion.trim())) {
+            return Producto.SECCION_NATURA;
+        }
+        return Producto.SECCION_LENCERIA;
     }
 
     @Transactional(readOnly = true)
@@ -32,6 +45,7 @@ public class ProductoService {
     @Transactional
     public Producto crearProducto(Producto producto) {
         producto.setId(null);
+        producto.normalizarCamposSeccion();
         if (producto.getStock() == null) {
             producto.setStock(producto.tieneStockGeneral());
         }
@@ -50,6 +64,13 @@ public class ProductoService {
             producto.setEtiqueta(datos.getEtiqueta());
             producto.setVariantes(datos.getVariantes() != null ? datos.getVariantes() : new ArrayList<>());
             producto.setDestacadoInicio(datos.isDestacadoInicio());
+            if (datos.getSeccion() != null && !datos.getSeccion().isBlank()) {
+                producto.setSeccion(datos.getSeccion());
+            }
+            if (datos.getDescuentoPorcentaje() != null) {
+                producto.setDescuentoPorcentaje(datos.getDescuentoPorcentaje());
+            }
+            producto.normalizarCamposSeccion();
 
             if (datos.getStock() != null) {
                 producto.setStock(datos.getStock());
@@ -63,7 +84,12 @@ public class ProductoService {
 
     @Transactional(readOnly = true)
     public List<Producto> listarDestacados() {
-        return productoRepository.findByDestacadoInicioTrue();
+        return listarDestacadosPorSeccion(Producto.SECCION_LENCERIA);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Producto> listarDestacadosPorSeccion(String seccion) {
+        return productoRepository.findBySeccionIgnoreCaseAndDestacadoInicioTrue(normalizarSeccion(seccion));
     }
 
     @Transactional

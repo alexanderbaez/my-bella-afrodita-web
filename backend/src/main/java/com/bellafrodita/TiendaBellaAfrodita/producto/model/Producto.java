@@ -4,6 +4,8 @@ import com.bellafrodita.TiendaBellaAfrodita.producto.dto.ProductoVarianteDto;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -12,6 +14,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,6 +26,9 @@ import java.util.List;
 @AllArgsConstructor
 @Builder
 public class Producto {
+
+    public static final String SECCION_LENCERIA = "LENCERIA";
+    public static final String SECCION_NATURA = "NATURA";
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -59,6 +65,16 @@ public class Producto {
 
     private String etiqueta;
 
+    @Column(name = "seccion", nullable = false, length = 20)
+    @Builder.Default
+    private String seccion = SECCION_LENCERIA;
+
+    @Min(value = 0, message = "El descuento no puede ser menor a 0%")
+    @Max(value = 90, message = "El descuento no puede superar el 90%")
+    @Column(name = "descuento_porcentaje", nullable = false)
+    @Builder.Default
+    private Integer descuentoPorcentaje = 0;
+
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "imagenes", columnDefinition = "json")
     @Builder.Default
@@ -68,6 +84,41 @@ public class Producto {
     @Column(name = "variantes", columnDefinition = "json")
     @Builder.Default
     private List<ProductoVarianteDto> variantes = new ArrayList<>();
+
+    @PrePersist
+    @PreUpdate
+    public void normalizarCamposSeccion() {
+        if (this.seccion == null || !SECCION_NATURA.equalsIgnoreCase(this.seccion.trim())) {
+            this.seccion = SECCION_LENCERIA;
+        } else {
+            this.seccion = SECCION_NATURA;
+        }
+        if (this.descuentoPorcentaje == null || this.descuentoPorcentaje < 0) {
+            this.descuentoPorcentaje = 0;
+        } else if (this.descuentoPorcentaje > 90) {
+            this.descuentoPorcentaje = 90;
+        }
+        if (SECCION_NATURA.equals(this.seccion)) {
+            this.precioMayorista = null;
+        }
+    }
+
+    public boolean esNatura() {
+        return SECCION_NATURA.equalsIgnoreCase(this.seccion);
+    }
+
+    @JsonProperty(value = "precioFinal", access = JsonProperty.Access.READ_ONLY)
+    public BigDecimal calcularPrecioFinal() {
+        BigDecimal base = this.precioMinorista != null ? this.precioMinorista : BigDecimal.ZERO;
+        int desc = (esNatura() && this.descuentoPorcentaje != null && this.descuentoPorcentaje > 0)
+                ? Math.min(90, this.descuentoPorcentaje)
+                : 0;
+        if (desc <= 0) {
+            return base.setScale(2, RoundingMode.HALF_UP);
+        }
+        return base.multiply(BigDecimal.valueOf(100 - desc))
+                .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+    }
 
     public boolean tieneStockGeneral() {
         if (variantes == null || variantes.isEmpty()) {

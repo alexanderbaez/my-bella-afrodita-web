@@ -855,7 +855,11 @@
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4 border-bottom pb-3">
             <div class="d-flex gap-2 admin-tabs-scroll-wrapper">
                 <button class="admin-tab-btn active" id="tab-btn-productos" onclick="cambiarPestana('productos')">
-                    <i class="fas fa-tshirt me-1.5"></i> Catálogo de Productos
+                    <i class="fas fa-tshirt me-1.5"></i> Lencería
+                </button>
+                <button class="admin-tab-btn" id="tab-btn-natura" onclick="cambiarPestana('natura')">
+                    <i class="fas fa-leaf me-1.5" style="color: #5C7A5B;"></i> Espacio Natura
+                    <span class="badge rounded-pill bg-success ms-1" id="badge-natura-count">0</span>
                 </button>
                 <button class="admin-tab-btn" id="tab-btn-pedidos" onclick="cambiarPestana('pedidos')">
                     <i class="fas fa-shopping-bag me-1.5"></i> Gestión de Pedidos
@@ -969,6 +973,107 @@
                                         <span class="visually-hidden">Cargando...</span>
                                     </div>
                                     <div class="text-muted small mt-2">Cargando datos desde MySQL...</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SECCIÓN 1B: ESPACIO NATURA ==================== -->
+        <div id="seccion-natura" class="d-none">
+            <!-- Metric Stat Cards Natura -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="stat-card d-flex align-items-center">
+                        <div class="stat-icon me-3" style="background-color: #eef5ee; color: #4A6B4A;">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div>
+                            <div class="text-muted small fw-semibold text-uppercase" style="font-size: 0.65rem;">Total Natura</div>
+                            <div class="h4 fw-bold mb-0 text-dark" id="stat-natura-total">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card d-flex align-items-center">
+                        <div class="stat-icon me-3 text-success" style="background-color: #eafaf1;">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <div class="text-muted small fw-semibold text-uppercase" style="font-size: 0.65rem;">En Stock</div>
+                            <div class="h4 fw-bold mb-0 text-success" id="stat-natura-en-stock">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card d-flex align-items-center">
+                        <div class="stat-icon me-3" style="background-color: #fef9ec; color: #b7791f;">
+                            <i class="fas fa-percent"></i>
+                        </div>
+                        <div>
+                            <div class="text-muted small fw-semibold text-uppercase" style="font-size: 0.65rem;">Con % OFF</div>
+                            <div class="h4 fw-bold mb-0 text-dark" id="stat-natura-promos">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card d-flex align-items-center">
+                        <div class="stat-icon me-3 text-danger" style="background-color: #fdf0f0;">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div>
+                            <div class="text-muted small fw-semibold text-uppercase" style="font-size: 0.65rem;">Sin Stock</div>
+                            <div class="h4 fw-bold mb-0 text-danger" id="stat-natura-sin-stock">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toolbar Natura -->
+            <div class="row g-2 mb-3 align-items-center">
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="fas fa-search"></i></span>
+                        <input type="text" id="filtro-natura-busqueda" class="form-control border-start-0" placeholder="Buscar producto Natura por nombre o descripción...">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select id="filtro-natura-categoria" class="form-select">
+                        <option value="">Todas las Categorías Natura</option>
+                        <option value="Perfumería">Perfumería</option>
+                        <option value="Cuerpo e Hidratación">Cuerpo e Hidratación</option>
+                        <option value="Rostro / Maquillaje">Rostro / Maquillaje</option>
+                        <option value="Cabello">Cabello</option>
+                    </select>
+                </div>
+                <div class="col-md-4 text-md-end text-muted small" id="contador-natura-mostrados">
+                    Cargando productos Natura...
+                </div>
+            </div>
+
+            <!-- Tabla Espacio Natura -->
+            <div class="table-container shadow-sm">
+                <div class="table-responsive">
+                    <table id="tabla-natura" class="table mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th style="width: 70px;">Foto</th>
+                                <th>Producto &amp; Descripción</th>
+                                <th style="width: 165px;">Categoría</th>
+                                <th style="width: 135px;">Precio Regular</th>
+                                <th style="width: 120px;" class="text-center">% OFF</th>
+                                <th style="width: 135px;">Precio Final</th>
+                                <th style="width: 95px;" class="text-center">Portada</th>
+                                <th style="width: 110px;" class="text-center">Stock</th>
+                                <th style="width: 170px;" class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-natura-body">
+                            <tr class="admin-empty-row">
+                                <td colspan="9" class="text-center py-5 text-muted">
+                                    Cargando catálogo de Espacio Natura...
                                 </td>
                             </tr>
                         </tbody>
@@ -1438,6 +1543,147 @@
                         </button>
                     </div>
                 </form>
+        </div>
+    </div>
+
+    <!-- Modal Form: Crear / Editar Producto Espacio Natura -->
+    <div class="modal fade modal-atelier" id="modalNatura" tabindex="-1" aria-labelledby="modalNaturaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <form class="modal-content" id="form-natura" onsubmit="guardarProductoNatura(event)">
+                <div class="modal-header modal-atelier-header" style="background: linear-gradient(135deg, #1d2820 0%, #2c3e30 100%); border-bottom-color: #C5A059;">
+                    <h5 class="modal-title font-playfair" id="modalNaturaLabel">
+                        <i class="fas fa-leaf me-2" style="color: #DFC08A;"></i> Nuevo Producto · Espacio Natura
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4 bg-light">
+                    <input type="hidden" id="natura-id">
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="atelier-card h-100 d-flex flex-column gap-3">
+                                <div class="d-flex align-items-center justify-content-between border-bottom pb-2">
+                                    <span class="small fw-bold text-uppercase" style="letter-spacing: 0.8px; color: #4A6B4A;">
+                                        <i class="fas fa-leaf me-1"></i> Ficha Espacio Natura
+                                    </span>
+                                    <span class="badge bg-light text-muted border" style="font-size: 0.68rem;">Sin mayorista x3</span>
+                                </div>
+
+                                <div>
+                                    <label for="natura-nombre" class="form-label small fw-bold text-uppercase text-secondary mb-1">Nombre del Producto *</label>
+                                    <input type="text" class="form-control" id="natura-nombre" required placeholder="Ej: Eau de Parfum Essencial Exclusivo 100ml">
+                                </div>
+
+                                <div>
+                                    <label for="natura-categoria" class="form-label small fw-bold text-uppercase text-secondary mb-1">Categoría Natura *</label>
+                                    <select class="form-select" id="natura-categoria" required>
+                                        <option value="Perfumería">Perfumería</option>
+                                        <option value="Cuerpo e Hidratación">Cuerpo e Hidratación</option>
+                                        <option value="Rostro / Maquillaje">Rostro / Maquillaje</option>
+                                        <option value="Cabello">Cabello</option>
+                                    </select>
+                                </div>
+
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <label for="natura-precio" class="form-label small fw-bold text-uppercase text-secondary mb-1">Precio Regular ($) *</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white fw-bold text-muted">$</span>
+                                            <input type="number" step="0.01" min="1" class="form-control fw-bold" id="natura-precio" required placeholder="28900" oninput="actualizarPreviewPrecioNatura()">
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="natura-descuento" class="form-label small fw-bold text-uppercase text-secondary mb-1">Descuento (% OFF)</label>
+                                        <div class="input-group">
+                                            <input type="number" step="1" min="0" max="90" class="form-control fw-bold" id="natura-descuento" value="0" oninput="actualizarPreviewPrecioNatura()">
+                                            <span class="input-group-text bg-white fw-bold text-muted">%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Atajos de % OFF y Vista Previa del Precio Final -->
+                                <div class="p-3 rounded-3 border bg-light">
+                                    <div class="d-flex flex-wrap gap-1.5 mb-2">
+                                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="setDescuentoNatura(0)">0%</button>
+                                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="setDescuentoNatura(10)">10% OFF</button>
+                                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="setDescuentoNatura(15)">15% OFF</button>
+                                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="setDescuentoNatura(20)">20% OFF</button>
+                                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="setDescuentoNatura(30)">30% OFF</button>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="small text-muted fw-semibold">Precio Final al Público:</span>
+                                        <span class="fw-bold fs-5 text-success" id="natura-precio-final-preview">$0</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="natura-descripcion" class="form-label small fw-bold text-uppercase text-secondary mb-1">Descripción / Notas / Beneficios</label>
+                                    <textarea class="form-control" id="natura-descripcion" rows="3" placeholder="Notas olfativas, contenido en ml, modo de uso..."></textarea>
+                                </div>
+
+                                <div class="row g-2 align-items-center p-3 bg-light rounded-3 border mt-auto">
+                                    <div class="col-6">
+                                        <label for="natura-stock-unidades" class="form-label small fw-bold text-uppercase text-secondary mb-1">Unidades en Stock</label>
+                                        <input type="number" min="0" step="1" class="form-control form-control-sm fw-bold" id="natura-stock-unidades" value="5">
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input switch-destacada" type="checkbox" id="natura-destacado">
+                                            <label class="form-check-label fw-bold text-dark small ms-2" for="natura-destacado">Destacar en Portada</label>
+                                        </div>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input switch-aprobada" type="checkbox" id="natura-stock-activo" checked>
+                                            <label class="form-check-label fw-bold text-dark small ms-2" for="natura-stock-activo">Disponible para Venta</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="atelier-card h-100 d-flex flex-column gap-3">
+                                <div class="d-flex align-items-center justify-content-between border-bottom pb-2">
+                                    <span class="small fw-bold text-uppercase" style="letter-spacing: 0.8px; color: #4A6B4A;">
+                                        <i class="fas fa-camera-retro me-1"></i> Galería de Fotos Natura
+                                    </span>
+                                    <span class="badge bg-light text-muted border" style="font-size: 0.68rem;">JPG / PNG / WEBP</span>
+                                </div>
+
+                                <div class="live-preview-box mb-1" id="natura-live-preview-wrapper">
+                                    <img id="natura-img-live-preview" src="" alt="Vista previa Natura" class="d-none" onerror="mostrarPlaceholderNaturaPreview()">
+                                    <div id="natura-live-preview-placeholder" class="live-preview-placeholder">
+                                        <i class="fas fa-leaf fa-3x" style="opacity: 0.35;"></i>
+                                        <span class="small">Vista previa del producto Natura</span>
+                                    </div>
+                                </div>
+
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text bg-white"><i class="fas fa-link text-muted"></i></span>
+                                    <input type="text" class="form-control form-control-sm" id="natura-imagen-url-input" placeholder="Pegar URL de foto (https://...) o subir archivo abajo">
+                                    <button class="btn btn-outline-secondary" type="button" onclick="agregarUrlNaturaDesdeInput()" title="Agregar URL">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+
+                                <div class="dropzone-lenceria py-2 px-3 text-center" id="dropzone-fotos-natura" onclick="document.getElementById('file-upload-natura').click()" style="cursor: pointer; border: 1.5px dashed #5C7A5B; border-radius: 8px;">
+                                    <input type="file" id="file-upload-natura" accept="image/png, image/jpeg, image/jpg, image/webp" multiple class="d-none" onchange="manejarSeleccionArchivosNatura(event)">
+                                    <div class="small fw-semibold" style="color: #4A6B4A;">
+                                        <i class="fas fa-cloud-upload-alt me-1"></i> Subir fotos desde el dispositivo
+                                    </div>
+                                    <div class="text-muted" style="font-size: 0.68rem;">Se guardan automáticamente en el servidor</div>
+                                </div>
+
+                                <div id="natura-galeria-preview-container" class="d-flex flex-wrap gap-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-white border-top py-3 px-4 d-flex justify-content-between align-items-center">
+                    <button type="button" class="btn btn-outline-secondary btn-sm px-3 rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn-guardar-catalogo shadow-sm" id="btn-submit-natura">
+                        <i class="fas fa-save me-1.5"></i> Guardar Producto Natura
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 

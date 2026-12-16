@@ -167,6 +167,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 1. CARGA DE PRENDAS DESTACADAS EN PORTADA (SI EXISTE EL CONTENEDOR EN INDEX.HTML)
     cargarDestacadosInicio();
 
+    // 1.02 CARGA DE PRODUCTOS DESTACADOS DE ESPACIO NATURA EN PORTADA (SPEC 012)
+    cargarDestacadosNaturaInicio();
+
     // 1.05 LOOKBOOK INTERACTIVO EN HERO DE PORTADA (SPEC 010)
     inicializarLookbookHero();
 
@@ -1066,43 +1069,64 @@ window.cerrarCarritoDrawer = function () {
     document.body.style.overflow = '';
 };
 
-// --- CÁLCULO DE TOTALES (EVALÚA MINORISTA VS MAYORISTA Y CALCULA AHORRO) ---
+// --- CÁLCULO DE TOTALES (EVALÚA MINORISTA VS MAYORISTA EN LENCERÍA Y % OFF EN ESPACIO NATURA) ---
 function calcularTotalCarrito() {
     let totalGeneral = 0;
     let totalBaseMinorista = 0;
     let unidadesTotales = carrito.reduce((acc, item) => acc + item.cantidad, 0);
-    let cumpleCriterioCantidad = unidadesTotales >= 3;
+    let unidadesLenceria = carrito.reduce((acc, item) => {
+        const sec = (item.seccion || 'LENCERIA').toUpperCase();
+        return sec === 'NATURA' ? acc : acc + item.cantidad;
+    }, 0);
+    let cumpleCriterioCantidad = unidadesLenceria >= 3;
     let detallesPromo = [];
-    let aplicoAlgunaPromocion = false;
+    let aplicoMayorista = false;
+    let aplicoDescuentoNatura = false;
 
     carrito.forEach(item => {
-        const p = (Array.isArray(PRODUCTOS) && PRODUCTOS.length > 0)
-            ? PRODUCTOS.find(prod => String(prod.id) === String(item.id))
-            : (typeof PRODUCTO_ACTUAL !== 'undefined' && String(PRODUCTO_ACTUAL?.id) === String(item.id) ? PRODUCTO_ACTUAL : null);
+        const esNatura = (item.seccion || 'LENCERIA').toUpperCase() === 'NATURA';
+        const catalogoNatura = Array.isArray(window.PRODUCTOS_NATURA) ? window.PRODUCTOS_NATURA : [];
+        const p = esNatura
+            ? catalogoNatura.find(prod => String(prod.id) === String(item.id))
+            : ((Array.isArray(PRODUCTOS) && PRODUCTOS.length > 0)
+                ? PRODUCTOS.find(prod => String(prod.id) === String(item.id))
+                : (typeof PRODUCTO_ACTUAL !== 'undefined' && String(PRODUCTO_ACTUAL?.id) === String(item.id) ? PRODUCTO_ACTUAL : null));
 
         const precioMinoristaEfectivo = p ? (p.precioMinorista || p.precio) : (item.precioMinorista || item.precio || 0);
-        const precioMayoristaEfectivo = p ? p.precioMayorista : (item.precioMayorista || 0);
-        
         totalBaseMinorista += precioMinoristaEfectivo * item.cantidad;
 
-        if (cumpleCriterioCantidad && precioMayoristaEfectivo && precioMayoristaEfectivo > 0) {
-            totalGeneral += precioMayoristaEfectivo * item.cantidad;
-            aplicoAlgunaPromocion = true;
+        if (esNatura) {
+            const descPct = Math.max(0, Math.min(90, parseInt((p ? p.descuentoPorcentaje : item.descuentoPorcentaje) || 0, 10) || 0));
+            const precioFinalNatura = descPct > 0
+                ? Math.round(precioMinoristaEfectivo * (100 - descPct) / 100)
+                : precioMinoristaEfectivo;
+            totalGeneral += precioFinalNatura * item.cantidad;
+            if (descPct > 0) aplicoDescuentoNatura = true;
         } else {
-            totalGeneral += precioMinoristaEfectivo * item.cantidad;
+            const precioMayoristaEfectivo = p ? p.precioMayorista : (item.precioMayorista || 0);
+            if (cumpleCriterioCantidad && precioMayoristaEfectivo && precioMayoristaEfectivo > 0) {
+                totalGeneral += precioMayoristaEfectivo * item.cantidad;
+                aplicoMayorista = true;
+            } else {
+                totalGeneral += precioMinoristaEfectivo * item.cantidad;
+            }
         }
     });
 
-    if (aplicoAlgunaPromocion) {
+    if (aplicoMayorista) {
         detallesPromo.push("Precio Mayorista Aplicado");
+    }
+    if (aplicoDescuentoNatura) {
+        detallesPromo.push("Promoción Espacio Natura Aplicada");
     }
 
     return {
         total: totalGeneral,
-        ahorro: totalBaseMinorista - totalGeneral,
+        ahorro: Math.max(0, totalBaseMinorista - totalGeneral),
         promos: detallesPromo,
-        esMayorista: aplicoAlgunaPromocion,
-        unidades: unidadesTotales
+        esMayorista: aplicoMayorista,
+        unidades: unidadesTotales,
+        unidadesLenceria: unidadesLenceria
     };
 }
 
@@ -1119,7 +1143,8 @@ window.renderizarListaCarrito = function () {
     const res = calcularTotalCarrito();
     if (drawerBadgeCount) drawerBadgeCount.innerText = res.unidades;
 
-    actualizarBarrasProgresoUX(res.unidades, res.ahorro);
+    // La barra de progreso mayorista x3 cuenta EXCLUSIVAMENTE prendas de lencería
+    actualizarBarrasProgresoUX(res.unidadesLenceria, res.ahorro);
 
     if (carrito.length === 0) {
         container.innerHTML = `
@@ -1143,16 +1168,39 @@ window.renderizarListaCarrito = function () {
     let cartHtml = '';
 
     carrito.forEach((item, index) => {
-        const p = (Array.isArray(PRODUCTOS) && PRODUCTOS.length > 0)
-            ? PRODUCTOS.find(prod => String(prod.id) === String(item.id))
-            : (typeof PRODUCTO_ACTUAL !== 'undefined' && String(PRODUCTO_ACTUAL?.id) === String(item.id) ? PRODUCTO_ACTUAL : null);
+        const esNatura = (item.seccion || 'LENCERIA').toUpperCase() === 'NATURA';
+        const catalogoNatura = Array.isArray(window.PRODUCTOS_NATURA) ? window.PRODUCTOS_NATURA : [];
+        const p = esNatura
+            ? catalogoNatura.find(prod => String(prod.id) === String(item.id))
+            : ((Array.isArray(PRODUCTOS) && PRODUCTOS.length > 0)
+                ? PRODUCTOS.find(prod => String(prod.id) === String(item.id))
+                : (typeof PRODUCTO_ACTUAL !== 'undefined' && String(PRODUCTO_ACTUAL?.id) === String(item.id) ? PRODUCTO_ACTUAL : null));
 
-        const precioUnitarioItem = item.precioMinorista || item.precio || 0;
-        const precioMayoristaItem = item.precioMayorista || p?.precioMayorista || precioUnitarioItem;
-        const precioAplicado = (res.esMayorista && precioMayoristaItem) ? precioMayoristaItem : (p?.precioMinorista || precioUnitarioItem);
+        const precioBaseItem = (p ? (p.precioMinorista || p.precio) : (item.precioMinorista || item.precio || 0));
+        let precioAplicado = precioBaseItem;
+        let etiquetaPromo = '';
+
+        if (esNatura) {
+            const descPct = Math.max(0, Math.min(90, parseInt((p ? p.descuentoPorcentaje : item.descuentoPorcentaje) || 0, 10) || 0));
+            if (descPct > 0) {
+                precioAplicado = Math.round(precioBaseItem * (100 - descPct) / 100);
+                etiquetaPromo = `<span class="badge bg-success ms-1" style="font-size: 0.55rem;">${descPct}% OFF</span>`;
+            }
+        } else {
+            const precioMayoristaItem = item.precioMayorista || p?.precioMayorista || 0;
+            if (res.esMayorista && precioMayoristaItem > 0) {
+                precioAplicado = precioMayoristaItem;
+                etiquetaPromo = '<span class="badge bg-success ms-1" style="font-size: 0.55rem;">MAYORISTA</span>';
+            }
+        }
+
         const subtotalItem = precioAplicado * item.cantidad;
         const fotoCruda = item.imagen || (p?.imagenes && p.imagenes[0]) || '';
         const fotoItem = normalizarUrlImagen(fotoCruda);
+
+        const badgeDetalle = esNatura
+            ? '<span class="badge badge-natura-soft me-1" style="font-size: 0.6rem;">Espacio Natura</span>'
+            : (item.talle ? `<span class="badge bg-light text-dark border me-1">Talle ${item.talle}</span>` : '');
 
         cartHtml += `
             <div class="drawer-cart-item">
@@ -1163,9 +1211,9 @@ window.renderizarListaCarrito = function () {
                 <div class="flex-grow-1 ps-1">
                     <div class="drawer-item-title">${item.nombre}</div>
                     <div class="small text-muted" style="font-size: 0.7rem;">
-                        ${item.talle ? `<span class="badge bg-light text-dark border me-1">Talle ${item.talle}</span>` : ''}
+                        ${badgeDetalle}
                         $${precioAplicado.toLocaleString('es-AR')} c/u
-                        ${res.esMayorista && p?.precioMayorista ? '<span class="badge bg-success ms-1" style="font-size: 0.55rem;">MAYORISTA</span>' : ''}
+                        ${etiquetaPromo}
                     </div>
 
                     <div class="d-flex align-items-center justify-content-between mt-2">
@@ -1212,12 +1260,12 @@ window.renderizarListaCarrito = function () {
     }
 
     if (totalElement) {
-        // En el total del pedido figura el subtotal de prendas
+        // En el total del pedido figura el subtotal de productos
         totalElement.innerText = `$${res.total.toLocaleString('es-AR')}`;
     }
 
     if (savingsContainer && savingsAmount) {
-        if (res.esMayorista && res.ahorro > 0) {
+        if (res.ahorro > 0) {
             savingsContainer.classList.remove('d-none');
             savingsAmount.innerText = `-$${res.ahorro.toLocaleString('es-AR')}`;
         } else {
@@ -1353,6 +1401,8 @@ window.agregarAlCarrito = function (event, id, talleForzado = null, cantidadToAd
             precioMayorista: precioMayoristaNum,
             imagen: foto,
             talle: talleElegido,
+            seccion: (p.seccion || 'LENCERIA').toUpperCase(),
+            descuentoPorcentaje: Number(p.descuentoPorcentaje) || 0,
             stockMax: maxStock,
             cantidad: cantNum
         });
@@ -2763,3 +2813,152 @@ function inicializarAmbienteHero() {
     });
 }
 
+
+// ==========================================================================
+// ESPACIO NATURA — INTEGRACIÓN CON BOLSA UNIFICADA Y PORTADA (SPEC 012)
+// ==========================================================================
+window.agregarProductoNaturaAlCarrito = function (prod, event = null) {
+    if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+    if (!prod || !prod.id) return;
+
+    if (prod.stock === false) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Producto Agotado',
+            text: 'Este producto de Espacio Natura se encuentra momentáneamente sin stock.',
+            confirmButtonColor: '#4A6B4A'
+        });
+        return;
+    }
+
+    const precioBase = Number(prod.precioMinorista || prod.precio || 0);
+    const descPct = Math.max(0, Math.min(90, parseInt(prod.descuentoPorcentaje || 0, 10) || 0));
+    const foto = (Array.isArray(prod.imagenes) && prod.imagenes.length > 0) ? prod.imagenes[0] : '';
+
+    const existe = carrito.find(item => String(item.id) === String(prod.id) && (item.seccion || 'LENCERIA').toUpperCase() === 'NATURA');
+    if (existe) {
+        existe.cantidad += 1;
+        existe.precio = precioBase;
+        existe.precioMinorista = precioBase;
+        existe.precioMayorista = null;
+        existe.descuentoPorcentaje = descPct;
+        existe.seccion = 'NATURA';
+    } else {
+        carrito.push({
+            id: Number(prod.id),
+            nombre: prod.nombre,
+            precio: precioBase,
+            precioMinorista: precioBase,
+            precioMayorista: null,
+            imagen: foto,
+            talle: 'Único',
+            seccion: 'NATURA',
+            descuentoPorcentaje: descPct,
+            stockMax: 999,
+            cantidad: 1
+        });
+    }
+
+    actualizarYGuardar();
+    renderizarListaCarrito();
+    actualizarContadorUI(true);
+
+    const precioFinal = descPct > 0 ? Math.round(precioBase * (100 - descPct) / 100) : precioBase;
+    Swal.fire({
+        toast: true,
+        position: 'top-end',
+        icon: 'success',
+        title: '✓ Sumado a tu bolsa (Espacio Natura)',
+        text: `${prod.nombre} · $${precioFinal.toLocaleString('es-AR')}${descPct > 0 ? ` (${descPct}% OFF)` : ''}`,
+        showConfirmButton: false,
+        timer: 2600,
+        timerProgressBar: true,
+        iconColor: '#4A6B4A',
+        background: '#FAF8F5',
+        color: '#111111',
+        width: '330px'
+    });
+};
+
+window.sumarNaturaDesdeInicio = function (event, id) {
+    if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+    const lista = Array.isArray(window.PRODUCTOS_NATURA_HOME) ? window.PRODUCTOS_NATURA_HOME : [];
+    const prod = lista.find(p => String(p.id) === String(id));
+    if (prod) {
+        window.agregarProductoNaturaAlCarrito(prod, event);
+    }
+};
+
+async function cargarDestacadosNaturaInicio() {
+    const seccion = document.getElementById('espacio-natura-home');
+    const contenedor = document.getElementById('featured-natura-home');
+    if (!seccion || !contenedor) return;
+
+    try {
+        let res = await fetch(`${API_DESTACADOS}?seccion=NATURA`);
+        let productos = res.ok ? await res.json() : [];
+        if (!Array.isArray(productos) || productos.length === 0) {
+            res = await fetch(`${API_PRODUCTOS}?seccion=NATURA`);
+            productos = res.ok ? await res.json() : [];
+        }
+
+        if (!Array.isArray(productos) || productos.length === 0) {
+            seccion.classList.add('d-none');
+            return;
+        }
+
+        const top4 = productos.slice(0, 4);
+        window.PRODUCTOS_NATURA_HOME = top4;
+        if (!Array.isArray(window.PRODUCTOS_NATURA) || window.PRODUCTOS_NATURA.length === 0) {
+            window.PRODUCTOS_NATURA = top4;
+        }
+
+        const esc = (s) => String(s || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+
+        contenedor.innerHTML = top4.map(prod => {
+            const foto = normalizarUrlImagen((Array.isArray(prod.imagenes) && prod.imagenes[0]) ? prod.imagenes[0] : '');
+            const base = Number(prod.precioMinorista || prod.precio || 0);
+            const desc = Math.max(0, Math.min(90, parseInt(prod.descuentoPorcentaje || 0, 10) || 0));
+            const finalPrice = desc > 0 ? Math.round(base * (100 - desc) / 100) : base;
+            const agotado = prod.stock === false;
+
+            return `
+                <div class="col-6 col-md-3 d-flex">
+                    <article class="ba-natura-card w-100 d-flex flex-column">
+                        <a href="./natura.html?categoria=${encodeURIComponent(prod.categoria || '')}" class="ba-natura-card-media text-decoration-none">
+                            <img src="${foto}" alt="${esc(prod.nombre)}" loading="lazy" decoding="async" onerror="imgError(this)">
+                            <div class="ba-natura-badges">
+                                ${desc > 0 ? `<span class="badge-natura-off">${desc}% OFF</span>` : ''}
+                                ${agotado ? '<span class="badge-natura-agotado">Sin stock</span>' : ''}
+                            </div>
+                        </a>
+                        <div class="ba-natura-card-body d-flex flex-column flex-grow-1">
+                            <span class="ba-natura-card-cat">${esc(prod.categoria || 'Espacio Natura')}</span>
+                            <h3 class="ba-natura-card-title">
+                                <a href="./natura.html" class="text-decoration-none text-reset">${esc(prod.nombre)}</a>
+                            </h3>
+                            <div class="natura-price-wrap">
+                                ${desc > 0 ? `<span class="price-original-strike">$${base.toLocaleString('es-AR')}</span>` : ''}
+                                <span class="natura-price-final">$${finalPrice.toLocaleString('es-AR')}</span>
+                            </div>
+                            <div class="mt-auto pt-2">
+                                <button type="button" class="ba-btn-natura-card w-100" ${agotado ? 'disabled' : ''} onclick="sumarNaturaDesdeInicio(event, ${prod.id})">
+                                    ${agotado ? 'Agotado' : '<i class="fas fa-shopping-bag me-1" aria-hidden="true"></i>Sumar'}
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>`;
+        }).join('');
+
+        seccion.classList.remove('d-none');
+    } catch (err) {
+        console.debug('[NATURA-HOME] No se pudo cargar el bloque Espacio Natura:', err);
+        seccion.classList.add('d-none');
+    }
+}

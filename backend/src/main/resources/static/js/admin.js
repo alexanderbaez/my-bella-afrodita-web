@@ -59,12 +59,15 @@ function normalizarUrlImagen(url) {
 const TZ_SAN_JUAN = 'America/Argentina/San_Juan';
 
 let listaProductos = [];
+let listaNatura = [];
 let listaOrdenes = [];
 let listaOrdenesFiltradas = [];
 let pestanaActiva = 'productos';
 let modalInstancia = null;
+let modalNaturaInstancia = null;
 let modalDetallePedidoInstancia = null;
 let imagenesProductoActual = [];
+let imagenesNaturaActual = [];
 
 /**
  * Sanitiza texto contra ataques XSS convirtiendo caracteres especiales en entidades HTML seguras.
@@ -138,6 +141,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     modalInstancia = new bootstrap.Modal(document.getElementById('modalProducto'));
+    const modalNaturaElem = document.getElementById('modalNatura');
+    if (modalNaturaElem) {
+        modalNaturaInstancia = new bootstrap.Modal(modalNaturaElem);
+    }
     const modalPedidoElem = document.getElementById('modalDetallePedido');
     if (modalPedidoElem) {
         modalDetallePedidoInstancia = new bootstrap.Modal(modalPedidoElem);
@@ -193,28 +200,39 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (inputBusquedaResenas) inputBusquedaResenas.addEventListener('input', filtrarYRenderizarResenas);
     if (selectEstadoResenas) selectEstadoResenas.addEventListener('change', filtrarYRenderizarResenas);
 
-    // Cargar productos, órdenes y reseñas
+    // Buscador y filtro de Espacio Natura en tiempo real
+    const inputBusquedaNatura = document.getElementById('filtro-natura-busqueda');
+    const selectCategoriaNatura = document.getElementById('filtro-natura-categoria');
+    if (inputBusquedaNatura) inputBusquedaNatura.addEventListener('input', filtrarYRenderizarNatura);
+    if (selectCategoriaNatura) selectCategoriaNatura.addEventListener('change', filtrarYRenderizarNatura);
+
+    // Cargar productos, Espacio Natura, órdenes y reseñas
     cargarProductos();
+    cargarProductosNatura();
     cargarOrdenes();
     cargarResenasAdmin();
 });
 
-// --- PESTAÑAS: PRODUCTOS VS PEDIDOS VS RESEÑAS ---
+// --- PESTAÑAS: LENCERÍA VS ESPACIO NATURA VS PEDIDOS VS RESEÑAS ---
 window.cambiarPestana = function (pestana) {
     pestanaActiva = pestana;
     const btnProd = document.getElementById('tab-btn-productos');
+    const btnNatura = document.getElementById('tab-btn-natura');
     const btnPed = document.getElementById('tab-btn-pedidos');
     const btnRes = document.getElementById('tab-btn-resenas');
     const secProd = document.getElementById('seccion-productos');
+    const secNatura = document.getElementById('seccion-natura');
     const secPed = document.getElementById('seccion-pedidos');
     const secRes = document.getElementById('seccion-resenas');
     const topAction = document.getElementById('btn-top-action-container');
 
     if (btnProd) btnProd.classList.remove('active');
+    if (btnNatura) btnNatura.classList.remove('active');
     if (btnPed) btnPed.classList.remove('active');
     if (btnRes) btnRes.classList.remove('active');
 
     if (secProd) secProd.classList.add('d-none');
+    if (secNatura) secNatura.classList.add('d-none');
     if (secPed) secPed.classList.add('d-none');
     if (secRes) secRes.classList.add('d-none');
 
@@ -225,6 +243,14 @@ window.cambiarPestana = function (pestana) {
             <button id="btnNuevoProducto" class="btn-atelier-cta shadow-sm" onclick="abrirModalCrearProducto()">
                 + Cargar Nueva Prenda ✨
             </button>`;
+    } else if (pestana === 'natura') {
+        if (btnNatura) btnNatura.classList.add('active');
+        if (secNatura) secNatura.classList.remove('d-none');
+        if (topAction) topAction.innerHTML = `
+            <button id="btnNuevoNatura" class="btn-atelier-cta shadow-sm" onclick="abrirModalCrearNatura()">
+                <i class="fas fa-leaf"></i> + Nuevo Producto Natura
+            </button>`;
+        cargarProductosNatura();
     } else if (pestana === 'pedidos') {
         if (btnPed) btnPed.classList.add('active');
         if (secPed) secPed.classList.remove('d-none');
@@ -2344,5 +2370,377 @@ window.abrirModalEditar = abrirModalEditar;
 window.guardarProducto = guardarProducto;
 window.quitarTalle = quitarTalle;
 window.toggleTalleChip = toggleTalleChip;
+
+// ==========================================================================
+// GESTIÓN INDEPENDIENTE DE ESPACIO NATURA (SPEC 012)
+// ==========================================================================
+
+async function cargarProductosNatura() {
+    const tbody = document.getElementById('tabla-natura-body');
+    if (!tbody) return;
+    try {
+        const res = await fetch(`${API_BASE}?seccion=NATURA`, { credentials: 'include' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        listaNatura = await res.json();
+        if (!Array.isArray(listaNatura)) listaNatura = [];
+        actualizarMetricasNatura(listaNatura);
+        filtrarYRenderizarNatura();
+    } catch (err) {
+        console.error('[ADMIN-NATURA] Error al cargar Espacio Natura:', err);
+        tbody.innerHTML = `
+            <tr class="admin-empty-row">
+                <td colspan="9" class="text-center py-5 text-danger">
+                    No se pudieron cargar los productos de Espacio Natura.
+                </td>
+            </tr>`;
+    }
+}
+
+function actualizarMetricasNatura(lista) {
+    const total = lista.length;
+    const enStock = lista.filter(p => p.stock !== false && (p.stockTotal == null || p.stockTotal > 0)).length;
+    const conPromo = lista.filter(p => (Number(p.descuentoPorcentaje) || 0) > 0).length;
+    const sinStock = total - enStock;
+
+    const elTotal = document.getElementById('stat-natura-total');
+    const elEnStock = document.getElementById('stat-natura-en-stock');
+    const elPromos = document.getElementById('stat-natura-promos');
+    const elSinStock = document.getElementById('stat-natura-sin-stock');
+    const badge = document.getElementById('badge-natura-count');
+
+    if (elTotal) elTotal.innerText = total;
+    if (elEnStock) elEnStock.innerText = enStock;
+    if (elPromos) elPromos.innerText = conPromo;
+    if (elSinStock) elSinStock.innerText = sinStock;
+    if (badge) badge.innerText = total;
+}
+
+function filtrarYRenderizarNatura() {
+    const texto = (document.getElementById('filtro-natura-busqueda')?.value || '').toLowerCase().trim();
+    const cat = document.getElementById('filtro-natura-categoria')?.value || '';
+
+    const filtrados = listaNatura.filter(p => {
+        const matchTexto = !texto ||
+            (p.nombre && p.nombre.toLowerCase().includes(texto)) ||
+            (p.descripcion && p.descripcion.toLowerCase().includes(texto));
+        const matchCat = !cat || (p.categoria && p.categoria.toLowerCase() === cat.toLowerCase());
+        return matchTexto && matchCat;
+    });
+
+    renderizarTablaNatura(filtrados);
+    const contador = document.getElementById('contador-natura-mostrados');
+    if (contador) {
+        contador.innerText = `Mostrando ${filtrados.length} de ${listaNatura.length} producto${listaNatura.length === 1 ? '' : 's'} Natura`;
+    }
+}
+
+function calcularPrecioFinalNatura(precio, descuento) {
+    const base = Number(precio) || 0;
+    const desc = Math.max(0, Math.min(90, Math.round(Number(descuento) || 0)));
+    return Math.round(base * (100 - desc) / 100);
+}
+
+function renderizarTablaNatura(productos) {
+    const tbody = document.getElementById('tabla-natura-body');
+    if (!tbody) return;
+
+    if (productos.length === 0) {
+        tbody.innerHTML = `
+            <tr class="admin-empty-row">
+                <td colspan="9" class="text-center py-5 text-muted">
+                    No hay productos cargados en Espacio Natura con estos filtros.
+                </td>
+            </tr>`;
+        return;
+    }
+
+    tbody.innerHTML = productos.map(p => {
+        const foto = (p.imagenes && p.imagenes.length > 0) ? normalizarUrlImagen(p.imagenes[0]) : IMG_FALLBACK;
+        const desc = Number(p.descuentoPorcentaje) || 0;
+        const precioReg = Number(p.precioMinorista) || 0;
+        const precioFin = calcularPrecioFinalNatura(precioReg, desc);
+        const variantes = Array.isArray(p.variantes) ? p.variantes : [];
+        const stockTotal = variantes.length > 0
+            ? variantes.reduce((acc, v) => acc + (v.stock || 0), 0)
+            : (p.stock !== false ? 1 : 0);
+
+        const badgeDesc = desc > 0
+            ? `<span class="badge bg-success">${desc}% OFF</span>`
+            : `<span class="text-muted small">Sin promo</span>`;
+
+        return `
+            <tr data-id="${p.id}">
+                <td data-label="Foto">
+                    <div class="thumb-img-wrapper">
+                        <img src="${foto}" alt="${escapeHtml(p.nombre)}" class="thumb-img" onerror="this.src=IMG_FALLBACK">
+                    </div>
+                </td>
+                <td data-label="Producto">
+                    <div class="fw-bold text-dark" style="font-size: 0.85rem;">${escapeHtml(p.nombre)}</div>
+                    <div class="text-muted small text-truncate" style="max-width: 280px; font-size: 0.75rem;">
+                        ${escapeHtml(p.descripcion || 'Sin descripción')}
+                    </div>
+                </td>
+                <td data-label="Categoría">
+                    <span class="badge bg-light text-dark border">${escapeHtml(p.categoria || 'Perfumería')}</span>
+                </td>
+                <td data-label="Precio Regular" class="${desc > 0 ? 'text-muted text-decoration-line-through' : 'fw-bold text-dark'}">
+                    $${Math.round(precioReg).toLocaleString('es-AR')}
+                </td>
+                <td data-label="% OFF" class="text-center">${badgeDesc}</td>
+                <td data-label="Precio Final" class="fw-bold text-success">
+                    $${precioFin.toLocaleString('es-AR')}
+                </td>
+                <td data-label="Portada" class="text-center">
+                    <button type="button"
+                            class="btn btn-sm ${p.destacadoInicio ? 'btn-warning text-dark fw-bold' : 'btn-outline-secondary text-muted'}"
+                            style="border-radius: 20px; font-size: 0.72rem; padding: 2px 10px;"
+                            onclick="alternarDestacadoNatura('${p.id}')">
+                        <i class="fas fa-star"></i> ${p.destacadoInicio ? 'Sí' : 'No'}
+                    </button>
+                </td>
+                <td data-label="Stock" class="text-center">
+                    <div class="fw-bold ${stockTotal === 0 ? 'text-danger' : 'text-success'}" style="font-size: 0.85rem;">
+                        ${stockTotal} u.
+                    </div>
+                    <div class="form-check form-switch d-inline-block mt-1">
+                        <input class="form-check-input" type="checkbox" role="switch"
+                               ${p.stock !== false && stockTotal > 0 ? 'checked' : ''}
+                               onchange="toggleStockNatura('${p.id}', this)">
+                    </div>
+                </td>
+                <td data-label="Acciones" class="text-end text-nowrap">
+                    <button class="btn-action-pill btn-action-edit me-1" onclick="editarProductoNatura('${p.id}')">
+                        <i class="fas fa-pencil-alt"></i> Editar
+                    </button>
+                    <button class="btn-action-pill btn-action-del-pill" onclick="eliminarProductoNatura('${p.id}', '${escapeHtml(p.nombre).replace(/'/g, "\\'")}')">
+                        <i class="fas fa-trash-alt"></i> Borrar
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+window.setDescuentoNatura = function (pct) {
+    const input = document.getElementById('natura-descuento');
+    if (input) input.value = pct;
+    actualizarPreviewPrecioNatura();
+};
+
+window.actualizarPreviewPrecioNatura = function () {
+    const precio = document.getElementById('natura-precio')?.value || 0;
+    const desc = document.getElementById('natura-descuento')?.value || 0;
+    const finalVal = calcularPrecioFinalNatura(precio, desc);
+    const preview = document.getElementById('natura-precio-final-preview');
+    if (preview) {
+        preview.innerText = `$${finalVal.toLocaleString('es-AR')}`;
+    }
+};
+
+window.mostrarPlaceholderNaturaPreview = function () {
+    const img = document.getElementById('natura-img-live-preview');
+    const ph = document.getElementById('natura-live-preview-placeholder');
+    if (img) img.classList.add('d-none');
+    if (ph) ph.classList.remove('d-none');
+};
+
+function renderizarGaleriaNatura() {
+    const container = document.getElementById('natura-galeria-preview-container');
+    const imgPrev = document.getElementById('natura-img-live-preview');
+    const ph = document.getElementById('natura-live-preview-placeholder');
+    if (!container) return;
+
+    if (imagenesNaturaActual.length === 0) {
+        container.innerHTML = '';
+        mostrarPlaceholderNaturaPreview();
+        return;
+    }
+
+    if (imgPrev && ph) {
+        imgPrev.src = normalizarUrlImagen(imagenesNaturaActual[0]);
+        imgPrev.classList.remove('d-none');
+        ph.classList.add('d-none');
+    }
+
+    container.innerHTML = imagenesNaturaActual.map((url, idx) => `
+        <div class="gallery-preview-item ${idx === 0 ? 'is-portada' : ''}">
+            ${idx === 0 ? '<span class="badge-portada">PORTADA</span>' : ''}
+            <img src="${normalizarUrlImagen(url)}" alt="Foto Natura ${idx + 1}" onerror="this.src=IMG_FALLBACK">
+            <button type="button" class="btn-remove-thumb" onclick="eliminarFotoNatura(${idx})" title="Quitar foto">&times;</button>
+        </div>
+    `).join('');
+}
+
+window.eliminarFotoNatura = function (idx) {
+    imagenesNaturaActual.splice(idx, 1);
+    renderizarGaleriaNatura();
+};
+
+window.agregarUrlNaturaDesdeInput = function () {
+    const input = document.getElementById('natura-imagen-url-input');
+    const url = (input?.value || '').trim();
+    if (!url) return;
+    imagenesNaturaActual.push(url);
+    input.value = '';
+    renderizarGaleriaNatura();
+};
+
+window.manejarSeleccionArchivosNatura = async function (event) {
+    const files = event.target?.files;
+    if (!files || files.length === 0) return;
+
+    for (const file of files) {
+        const formData = new FormData();
+        formData.append('file', file);
+        try {
+            const res = await fetch(UPLOAD_API, {
+                method: 'POST',
+                credentials: 'include',
+                body: formData
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (data.url) {
+                imagenesNaturaActual.push(data.url);
+                renderizarGaleriaNatura();
+            }
+        } catch (err) {
+            console.error('[ADMIN-NATURA] Error al subir imagen:', err);
+            Swal.fire({ icon: 'error', title: 'Error de subida', text: 'No se pudo subir la imagen seleccionada.' });
+        }
+    }
+    event.target.value = '';
+};
+
+window.abrirModalCrearNatura = function () {
+    document.getElementById('natura-id').value = '';
+    document.getElementById('natura-nombre').value = '';
+    document.getElementById('natura-categoria').value = 'Perfumería';
+    document.getElementById('natura-precio').value = '';
+    document.getElementById('natura-descuento').value = '0';
+    document.getElementById('natura-descripcion').value = '';
+    document.getElementById('natura-stock-unidades').value = '5';
+    document.getElementById('natura-destacado').checked = false;
+    document.getElementById('natura-stock-activo').checked = true;
+    document.getElementById('modalNaturaLabel').innerHTML = '<i class="fas fa-leaf me-2" style="color: #DFC08A;"></i> Nuevo Producto · Espacio Natura';
+    imagenesNaturaActual = [];
+    renderizarGaleriaNatura();
+    actualizarPreviewPrecioNatura();
+    if (modalNaturaInstancia) modalNaturaInstancia.show();
+};
+
+window.editarProductoNatura = function (id) {
+    const prod = listaNatura.find(p => String(p.id) === String(id));
+    if (!prod) return;
+
+    document.getElementById('natura-id').value = prod.id;
+    document.getElementById('natura-nombre').value = prod.nombre || '';
+    document.getElementById('natura-categoria').value = prod.categoria || 'Perfumería';
+    document.getElementById('natura-precio').value = prod.precioMinorista || '';
+    document.getElementById('natura-descuento').value = prod.descuentoPorcentaje || 0;
+    document.getElementById('natura-descripcion').value = prod.descripcion || '';
+    const stockU = Array.isArray(prod.variantes) && prod.variantes.length > 0
+        ? (prod.variantes[0].stock || 0)
+        : (prod.stock !== false ? 1 : 0);
+    document.getElementById('natura-stock-unidades').value = stockU;
+    document.getElementById('natura-destacado').checked = Boolean(prod.destacadoInicio);
+    document.getElementById('natura-stock-activo').checked = prod.stock !== false;
+    document.getElementById('modalNaturaLabel').innerHTML = '<i class="fas fa-leaf me-2" style="color: #DFC08A;"></i> Editar Producto · Espacio Natura';
+
+    imagenesNaturaActual = Array.isArray(prod.imagenes) ? [...prod.imagenes] : [];
+    renderizarGaleriaNatura();
+    actualizarPreviewPrecioNatura();
+    if (modalNaturaInstancia) modalNaturaInstancia.show();
+};
+
+window.guardarProductoNatura = async function (event) {
+    event.preventDefault();
+    const id = document.getElementById('natura-id').value;
+    const stockUnidades = Math.max(0, parseInt(document.getElementById('natura-stock-unidades').value, 10) || 0);
+    const stockActivo = document.getElementById('natura-stock-activo').checked && stockUnidades > 0;
+    const descPct = Math.max(0, Math.min(90, parseInt(document.getElementById('natura-descuento').value, 10) || 0));
+
+    const payload = {
+        nombre: document.getElementById('natura-nombre').value.trim(),
+        categoria: document.getElementById('natura-categoria').value,
+        seccion: 'NATURA',
+        precioMinorista: Number(document.getElementById('natura-precio').value),
+        precioMayorista: null,
+        descuentoPorcentaje: descPct,
+        descripcion: document.getElementById('natura-descripcion').value.trim(),
+        destacadoInicio: document.getElementById('natura-destacado').checked,
+        stock: stockActivo,
+        imagenes: [...imagenesNaturaActual],
+        variantes: [{ talle: 'Único', stock: stockUnidades }]
+    };
+
+    try {
+        const url = id ? `${API_BASE}/${id}` : API_BASE;
+        const method = id ? 'PUT' : 'POST';
+        const res = await fetch(url, {
+            method,
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        if (modalNaturaInstancia) modalNaturaInstancia.hide();
+        await cargarProductosNatura();
+        Swal.fire({
+            icon: 'success',
+            title: id ? 'Producto Natura actualizado' : 'Producto Natura creado',
+            timer: 1500,
+            showConfirmButton: false
+        });
+    } catch (err) {
+        console.error('[ADMIN-NATURA] Error al guardar:', err);
+        Swal.fire({ icon: 'error', title: 'Error', text: 'No se pudo guardar el producto de Espacio Natura.' });
+    }
+};
+
+window.toggleStockNatura = async function (id, switchElem) {
+    try {
+        const res = await fetch(`${API_BASE}/${id}/toggle-stock`, { method: 'PATCH', credentials: 'include' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        await cargarProductosNatura();
+    } catch (err) {
+        if (switchElem) switchElem.checked = !switchElem.checked;
+        Swal.fire({ icon: 'error', title: 'Error', text: 'No se pudo actualizar el stock.' });
+    }
+};
+
+window.alternarDestacadoNatura = async function (id) {
+    try {
+        const res = await fetch(`${API_BASE}/${id}/toggle-destacado`, { method: 'PATCH', credentials: 'include' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        await cargarProductosNatura();
+    } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Error', text: 'No se pudo actualizar el estado destacado.' });
+    }
+};
+
+window.eliminarProductoNatura = async function (id, nombre) {
+    const confirm = await Swal.fire({
+        icon: 'warning',
+        title: '¿Eliminar producto Natura?',
+        text: `Se eliminará "${nombre}" del catálogo de Espacio Natura.`,
+        showCancelButton: true,
+        confirmButtonColor: '#d63031',
+        confirmButtonText: 'Sí, eliminar',
+        cancelButtonText: 'Cancelar'
+    });
+    if (!confirm.isConfirmed) return;
+
+    try {
+        const res = await fetch(`${API_BASE}/${id}`, { method: 'DELETE', credentials: 'include' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        await cargarProductosNatura();
+    } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Error', text: 'No se pudo eliminar el producto Natura.' });
+    }
+};
+
 
 

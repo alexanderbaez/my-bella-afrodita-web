@@ -16,7 +16,13 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
 
     List<Producto> findByCategoriaIgnoreCase(String categoria);
 
+    List<Producto> findBySeccionIgnoreCase(String seccion);
+
+    List<Producto> findBySeccionIgnoreCaseAndCategoriaIgnoreCase(String seccion, String categoria);
+
     List<Producto> findByDestacadoInicioTrue();
+
+    List<Producto> findBySeccionIgnoreCaseAndDestacadoInicioTrue(String seccion);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT p FROM Producto p WHERE p.id = :id")

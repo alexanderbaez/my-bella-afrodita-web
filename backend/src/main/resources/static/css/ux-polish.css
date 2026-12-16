@@ -846,6 +846,7 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
 
     /* Eliminar scroll horizontal forzado transformando tablas en tarjetas apiladas */
     #seccion-productos .table-container,
+    #seccion-natura .table-container,
     #seccion-pedidos .table-container,
     #seccion-resenas .table-container {
         background: transparent !important;
@@ -855,12 +856,14 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
     }
 
     #seccion-productos .table-responsive,
+    #seccion-natura .table-responsive,
     #seccion-pedidos .table-responsive,
     #seccion-resenas .table-responsive {
         overflow-x: visible !important;
     }
 
     #tabla-productos thead,
+    #tabla-natura thead,
     #tabla-pedidos thead,
     #tabla-resenas thead {
         display: none !important;
@@ -868,6 +871,8 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
 
     #tabla-productos,
     #tabla-productos tbody,
+    #tabla-natura,
+    #tabla-natura tbody,
     #tabla-pedidos,
     #tabla-pedidos tbody,
     #tabla-resenas,
@@ -877,6 +882,7 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
     }
 
     #tabla-productos tbody tr:not(.admin-empty-row),
+    #tabla-natura tbody tr:not(.admin-empty-row),
     #tabla-pedidos tbody tr:not(.admin-empty-row),
     #tabla-resenas tbody tr:not(.admin-empty-row) {
         display: block !important;
@@ -890,6 +896,7 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
     }
 
     #tabla-productos tbody tr.admin-empty-row,
+    #tabla-natura tbody tr.admin-empty-row,
     #tabla-pedidos tbody tr.admin-empty-row,
     #tabla-resenas tbody tr.admin-empty-row {
         display: block !important;
@@ -897,6 +904,7 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
     }
 
     #tabla-productos tbody tr.admin-empty-row td,
+    #tabla-natura tbody tr.admin-empty-row td,
     #tabla-pedidos tbody tr.admin-empty-row td,
     #tabla-resenas tbody tr.admin-empty-row td {
         display: block !important;
@@ -905,6 +913,7 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
     }
 
     #tabla-productos tbody tr:not(.admin-empty-row) td,
+    #tabla-natura tbody tr:not(.admin-empty-row) td,
     #tabla-pedidos tbody tr:not(.admin-empty-row) td,
     #tabla-resenas tbody tr:not(.admin-empty-row) td {
         display: flex !important;
@@ -921,6 +930,7 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
     }
 
     #tabla-productos tbody tr:not(.admin-empty-row) td:last-child,
+    #tabla-natura tbody tr:not(.admin-empty-row) td:last-child,
     #tabla-pedidos tbody tr:not(.admin-empty-row) td:last-child,
     #tabla-resenas tbody tr:not(.admin-empty-row) td:last-child {
         border-bottom: none !important;
@@ -932,6 +942,7 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
     }
 
     #tabla-productos tbody tr:not(.admin-empty-row) td::before,
+    #tabla-natura tbody tr:not(.admin-empty-row) td::before,
     #tabla-pedidos tbody tr:not(.admin-empty-row) td::before,
     #tabla-resenas tbody tr:not(.admin-empty-row) td::before {
         content: attr(data-label);
@@ -945,14 +956,16 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
     }
 
     #tabla-productos tbody tr:not(.admin-empty-row) td:last-child::before,
+    #tabla-natura tbody tr:not(.admin-empty-row) td:last-child::before,
     #tabla-pedidos tbody tr:not(.admin-empty-row) td:last-child::before,
     #tabla-resenas tbody tr:not(.admin-empty-row) td:last-child::before {
         align-self: flex-start;
     }
 
-    /* Celdas con bloques amplios (Prenda, Talles, Destino, Comentario) */
+    /* Celdas con bloques amplios (Prenda, Producto, Talles, Destino, Comentario) */
     #tabla-productos td[data-label="Prenda"],
     #tabla-productos td[data-label="Talles"],
+    #tabla-natura td[data-label="Producto"],
     #tabla-pedidos td[data-label="Destino"],
     #tabla-resenas td[data-label="Comentario"] {
         flex-direction: column !important;
@@ -962,6 +975,7 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
 
     #tabla-productos td[data-label="Prenda"] .text-truncate,
     #tabla-productos td[data-label="Talles"] > div,
+    #tabla-natura td[data-label="Producto"] .text-truncate,
     #tabla-pedidos td[data-label="Destino"] > div,
     #tabla-resenas td[data-label="Comentario"] > div {
         max-width: 100% !important;
@@ -982,6 +996,7 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
 
     #tabla-pedidos td[data-label="Acciones"] button,
     #tabla-productos td[data-label="Acciones"] .btn-action-pill,
+    #tabla-natura td[data-label="Acciones"] .btn-action-pill,
     #tabla-resenas td[data-label="Eliminar"] .btn-action-del {
         width: 100% !important;
         min-height: var(--tap) !important;
@@ -3057,3 +3072,475 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
     }
 }
 
+
+/* ==========================================================================
+   18. ESPACIO NATURA — IDENTIDAD BOTÁNICA & CHAMPAGNE (SPEC 012)
+   ========================================================================== */
+:root,
+[data-theme="light"] {
+    --natura-accent: #3F5F42;
+    --natura-accent-hover: #2E4831;
+    --natura-soft: #EEF4EE;
+    --natura-border: rgba(63, 95, 66, 0.22);
+    --natura-hero-bg: linear-gradient(135deg, #F5F7F2 0%, #FAF7F4 62%, #F3EFE6 100%);
+    --natura-badge-bg: #3F5F42;
+    --natura-badge-text: #FFFFFF;
+}
+
+[data-theme="dark"] {
+    --natura-accent: #8FB996;
+    --natura-accent-hover: #A6CBAE;
+    --natura-soft: #1B251D;
+    --natura-border: rgba(143, 185, 150, 0.28);
+    --natura-hero-bg: linear-gradient(135deg, #171D18 0%, #161315 65%, #1E1A16 100%);
+    --natura-badge-bg: #8FB996;
+    --natura-badge-text: #111612;
+}
+
+.nav-link-natura {
+    color: var(--natura-accent) !important;
+    font-weight: 600 !important;
+}
+
+.nav-link-natura.active,
+.nav-link-natura:hover {
+    color: var(--natura-accent-hover) !important;
+}
+
+.ba-eyebrow-natura {
+    color: var(--natura-accent) !important;
+}
+
+.ba-section-link-natura {
+    color: var(--natura-accent) !important;
+}
+
+.badge-natura-soft {
+    background-color: var(--natura-soft) !important;
+    color: var(--natura-accent) !important;
+    border: 1px solid var(--natura-border) !important;
+    font-weight: 600;
+}
+
+/* Bloque de descubrimiento en portada (index.html) */
+.ba-natura-home {
+    padding: 48px 0;
+    background: var(--natura-hero-bg);
+    border-top: 1px solid var(--natura-border);
+    border-bottom: 1px solid var(--natura-border);
+}
+
+.ba-natura-home-lead {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-top: 4px;
+}
+
+/* Página dedicada natura.html */
+.ba-natura-main {
+    padding-top: 112px;
+    padding-bottom: 64px;
+    min-height: 75vh;
+}
+
+.ba-natura-hero {
+    padding: 16px 0 28px;
+}
+
+.ba-natura-hero-box {
+    background: var(--natura-hero-bg);
+    border: 1px solid var(--natura-border);
+    border-radius: 16px;
+    padding: clamp(22px, 4vw, 40px);
+}
+
+.ba-natura-title {
+    font-family: var(--font-serif, 'Cormorant Garamond', serif);
+    font-size: clamp(1.85rem, 4.2vw, 2.85rem);
+    font-weight: 600;
+    line-height: 1.12;
+    color: var(--text-charcoal);
+    margin: 8px 0 12px;
+}
+
+.ba-natura-subtitle {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
+    max-width: 680px;
+    margin-bottom: 18px;
+}
+
+.ba-natura-pillars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-charcoal);
+}
+
+.ba-natura-pillars i {
+    color: var(--natura-accent);
+    margin-right: 6px;
+}
+
+/* Barra de filtros y búsqueda Natura */
+.ba-natura-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.ba-natura-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.natura-cat-pill {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border-control);
+    background-color: var(--bg-white);
+    color: var(--text-charcoal);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-editorial);
+}
+
+.natura-cat-pill:hover {
+    border-color: var(--natura-accent);
+    color: var(--natura-accent);
+}
+
+.natura-cat-pill.active {
+    background-color: var(--natura-accent);
+    border-color: var(--natura-accent);
+    color: var(--natura-badge-text);
+}
+
+.ba-natura-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.ba-natura-search-wrap {
+    position: relative;
+    flex: 1 1 240px;
+}
+
+.ba-natura-search-wrap > .fa-search {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+.ba-natura-search-wrap .form-control {
+    min-height: 44px;
+    padding-left: 38px;
+    padding-right: 44px;
+    border-radius: 10px;
+}
+
+.ba-natura-search-wrap .btn-clear-clean {
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ba-natura-sort {
+    min-height: 44px;
+    flex: 0 1 200px;
+    border-radius: 10px;
+}
+
+/* Tarjeta de Producto Natura (Proporción 3:4 Editorial) */
+.ba-natura-card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.ba-natura-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--natura-border);
+    box-shadow: var(--elev-2);
+}
+
+.ba-natura-card-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background-color: var(--bg-warm-subtle);
+    cursor: pointer;
+}
+
+.ba-natura-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.ba-natura-card:hover .ba-natura-card-media img {
+    transform: scale(1.04);
+}
+
+.ba-natura-badges {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 2;
+}
+
+.badge-natura-off {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background-color: var(--natura-badge-bg);
+    color: var(--natura-badge-text);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.badge-natura-off-inline {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background-color: var(--natura-soft);
+    color: var(--natura-accent);
+    border: 1px solid var(--natura-border);
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.badge-natura-dest {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background-color: rgba(197, 160, 89, 0.92);
+    color: #1F1A1C;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.badge-natura-agotado {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background-color: rgba(31, 26, 28, 0.85);
+    color: #FFFFFF;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.ba-natura-card-body {
+    padding: 12px;
+}
+
+.ba-natura-card-cat {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--natura-accent);
+    margin-bottom: 4px;
+}
+
+.ba-natura-card-title {
+    font-family: var(--font-serif, 'Cormorant Garamond', serif);
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text-charcoal);
+    margin-bottom: 8px;
+    cursor: pointer;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.natura-price-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.price-original-strike {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.natura-price-final {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text-charcoal);
+}
+
+.ba-btn-natura,
+.ba-btn-natura-card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--natura-accent);
+    background-color: var(--natura-accent);
+    color: var(--natura-badge-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition-editorial);
+}
+
+.ba-btn-natura:hover,
+.ba-btn-natura-card:hover:not(:disabled) {
+    background-color: var(--natura-accent-hover);
+    border-color: var(--natura-accent-hover);
+    color: var(--natura-badge-text);
+}
+
+.ba-btn-natura-card:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Modal Detalle Natura */
+.ba-natura-modal-img-wrap {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--bg-warm-subtle);
+    aspect-ratio: 3 / 4;
+    max-height: 420px;
+    margin: 0 auto;
+}
+
+.ba-natura-modal-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.ba-natura-modal-img-wrap .badge-natura-off {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+}
+
+.ba-natura-thumb {
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid var(--border-subtle);
+    background: var(--bg-warm-subtle);
+    cursor: pointer;
+}
+
+.ba-natura-thumb.active {
+    border-color: var(--natura-accent);
+}
+
+.ba-natura-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ba-natura-note-box {
+    background-color: var(--natura-soft);
+    border: 1px solid var(--natura-border);
+    color: var(--text-charcoal);
+}
+
+.ba-natura-note-box i {
+    color: var(--natura-accent);
+}
+
+.ba-natura-empty {
+    text-align: center;
+    padding: 48px 20px;
+    border-radius: 14px;
+    background-color: var(--bg-white);
+    border: 1px dashed var(--natura-border);
+    color: var(--natura-accent);
+}
+
+@media (max-width: 575.98px) {
+    .ba-natura-main {
+        padding-top: 102px;
+    }
+
+    .ba-natura-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .ba-natura-pills::-webkit-scrollbar {
+        display: none;
+    }
+
+    .natura-cat-pill {
+        flex: 0 0 auto;
+    }
+
+    .ba-natura-sort {
+        flex: 1 1 100%;
+    }
+
+    .ba-natura-card-body {
+        padding: 10px;
+    }
+
+    .ba-natura-card-title {
+        font-size: 0.96rem;
+    }
+
+    .ba-btn-natura-card {
+        font-size: 0.72rem;
+        padding: 8px 10px;
+    }
+}

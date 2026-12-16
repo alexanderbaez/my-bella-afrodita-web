@@ -92,8 +92,8 @@ public class SecurityConfig {
                 .requestMatchers("/admin.html", "/admin/**", "/js/admin.js").hasRole("ADMIN")
 
                 // 6. Recursos estáticos y páginas web públicas
-                .requestMatchers(HttpMethod.GET, "/", "/index.html", "/login.html", "/productos.html", "/producto.html", "/producto", "/producto/**", "/catalogo.html", "/favicon.ico", "/error").permitAll()
-                .requestMatchers(HttpMethod.HEAD, "/", "/index.html", "/login.html", "/productos.html", "/producto.html", "/producto", "/producto/**", "/catalogo.html", "/favicon.ico").permitAll()
+                .requestMatchers(HttpMethod.GET, "/", "/index.html", "/login.html", "/productos.html", "/producto.html", "/producto", "/producto/**", "/natura.html", "/catalogo.html", "/favicon.ico", "/error").permitAll()
+                .requestMatchers(HttpMethod.HEAD, "/", "/index.html", "/login.html", "/productos.html", "/producto.html", "/producto", "/producto/**", "/natura.html", "/catalogo.html", "/favicon.ico").permitAll()
                 .requestMatchers("/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/css/**", "/js/**", "/assets/**", "/images/**", "/img/**", "/static/**", "/uploads/**", "/thumbnails/**").permitAll()
                 .requestMatchers(HttpMethod.HEAD, "/css/**", "/js/**", "/assets/**", "/images/**", "/img/**", "/static/**", "/uploads/**", "/thumbnails/**").permitAll()

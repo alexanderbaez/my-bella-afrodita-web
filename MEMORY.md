@@ -13,8 +13,8 @@
 
 ## 2. Comandos Operativos
 - **Build:** `mvn -f backend/pom.xml clean package -DskipTests`
-- **Tests:** `mvn -f backend/pom.xml test` (suite actual: **46/46 tests en verde** en 11 clases de test ejecutadas de forma 100% aislada contra MySQL 8 en `bella_afrodita_test`)
-- **Lint / Chequeo:** `mvn -f backend/pom.xml test-compile` + `node --check` sobre `backend/src/main/resources/static/js/*.js` (5/5 archivos JS sin errores de sintaxis)
+- **Tests:** `mvn -f backend/pom.xml test` (suite actual: **50/50 tests en verde** en 12 clases de test ejecutadas de forma 100% aislada contra MySQL 8 en `bella_afrodita_test`)
+- **Lint / Chequeo:** `mvn -f backend/pom.xml test-compile` + `node --check` sobre `backend/src/main/resources/static/js/*.js` (6/6 archivos JS sin errores de sintaxis)
 - **Deploy:** `.\deploy.ps1 "mensaje de commit"` (script local Windows ignorado por Git a partir de `deploy.ps1.example`; realiza `git push origin main` y ejecuta `deploy.sh` en el VPS vía SSH sin detener `bella-afrodita` si falla `git pull` o el build). **Importante:** si la Spec incluye cambios en columnas/tipos de entidades JPA, ejecutar primero el `ALTER TABLE` en el MySQL de producción antes de desplegar (`ddl-auto=validate`). Arranque systemd: `java -jar /opt/bella-afrodita/app.jar --spring.profiles.active=prod`.
 
 ## 3. Arquitectura y Módulos en Producción
@@ -37,8 +37,8 @@
   - Entidad `Resena` (`resenas`) con moderación previa (`aprobada=false`, `destacadaHome=false`) y sanitización XSS mediante `HtmlUtils.htmlEscape`.
   - `ResenaController`: envío público (`POST /api/resenas`), lectura pública de destacadas (`GET`/`HEAD /api/resenas/destacadas`) y moderación administrativa (`/api/resenas/admin/**`).
 - **Frontend Estático (`backend/src/main/resources/static/`):**
-  - Páginas activas: `index.html`, `productos.html`, `producto.html`, `login.html`, `admin.html` (todas con `<meta name="color-scheme" content="light dark">` y script síncrono anti-FOUC en `<head>`).
-  - Scripts: `ux-helpers.js` (inyección compartida de `#cart-drawer`, `#modalGuiaMedidas`, `#modalCentroConfianza` + toggle de tema `alternarTemaTienda`), `script.js`, `producto.js`, `admin.js` (tablas con `data-label`, toggle de tema, filtros por fecha en `America/Argentina/San_Juan`, exportación contable CSV client-side y ranking Top 5 prendas), `login.js`.
+  - Páginas activas: `index.html`, `productos.html`, `producto.html`, `natura.html`, `login.html`, `admin.html` (todas con `<meta name="color-scheme" content="light dark">` y script síncrono anti-FOUC en `<head>`).
+  - Scripts: `ux-helpers.js` (inyección compartida de `#cart-drawer`, `#modalGuiaMedidas`, `#modalCentroConfianza` + toggle de tema `alternarTemaTienda`), `script.js` (catálogo lencería, carrito unificado Lencería + Espacio Natura, descubrimiento Natura en portada), `natura.js` (catálogo dedicado Espacio Natura con filtros, búsqueda, orden y detalle rápido), `producto.js`, `admin.js` (tablas con `data-label`, pestaña dedicada `Espacio Natura`, toggle de tema, filtros por fecha en `America/Argentina/San_Juan`, exportación contable CSV client-side y ranking Top 5 prendas), `login.js`.
   - Estilos: `index.css`, `producto.css`, `ux-polish.css` (siempre cargado último; contiene bloques herméticos `:root, [data-theme="light"]` / `[data-theme="dark"]`, tarjetas móviles `< 576px` del backoffice y ergonomía táctil `44x44px`).
 
 ## 4. Historial de Specs Implementadas
@@ -113,9 +113,15 @@
   - Reflejo radial reactivo al puntero en píldoras `#ba-hero-tabs .ba-hero-tab` y botón secundario `.ba-link-secondary`.
   - Eficiencia y accesibilidad: tracking activo solo en `(hover: hover) and (pointer: fine)`, pausa automática del loop al salir del viewport vía `IntersectionObserver` y frame estático si `prefers-reduced-motion: reduce` está activo.
   - Validación completa: 0 dependencias nuevas, `node --check` 5/5 JS sin errores, 0 `"boutique"` en `static/` y **46/46 tests en verde**.
+- **Spec 012 — `012-espacio-natura` (2026-12-16, Implementada):**
+  - Modelo de datos y migración SQL: agregados `seccion` (`VARCHAR(20) NOT NULL DEFAULT 'LENCERIA'`, valores `LENCERIA` / `NATURA`) y `descuentoPorcentaje` (`INT NOT NULL DEFAULT 0`, rango `0..90`) + `@JsonProperty(READ_ONLY) calcularPrecioFinal()` en `Producto.java`, junto al script idempotente `specs/012-espacio-natura/migration.sql` para producción (`ddl-auto=validate`).
+  - Aislamiento de catálogos y precios independientes: `GET /api/productos` y `/destacados` filtran por `LENCERIA` por defecto y soportan `?seccion=NATURA` (+ `&categoria=`). En `OrdenService` y carrito unificado (`script.js`), las unidades `NATURA` **nunca** suman para el umbral mayorista x3 de lencería ni usan `precioMayorista`; aplican su precio regular o `% OFF` promocional (reflejado en el ítem y en el resumen de WhatsApp).
+  - Panel Admin independiente (`admin.html` + `admin.js`): pestaña separada **`Espacio Natura`** (`#seccion-natura`, `#tabla-natura`, `#modalNatura`) con CRUD completo, carga de fotos, categorías cerradas (`Perfumería`, `Cuerpo e Hidratación`, `Rostro / Maquillaje`, `Cabello`), selector de `% OFF` con vista previa del precio final y soporte mobile-first en tarjetas `< 576px`.
+  - Tienda pública (`natura.html`, `js/natura.js`, `index.html`, `css/ux-polish.css`): enlace `ESPACIO NATURA` en todos los headers públicos, catálogo editorial con acento botánico/champagne (`light`/`dark`), sección *"Completá tu ritual • Espacio Natura"* en portada y bolsa unificada.
+  - Validación completa: `node --check` 6/6 archivos JS sin errores, 0 `"boutique"` en `static/`, marcadores Open Graph intactos y **50/50 tests en verde** con `EspacioNaturaIntegrationTest`.
 
 ## 5. Reglas de Dominio Invariables
-- **Precio Mayorista Automático:** Se activa al llevar `>= 3` unidades en el carrito; si un producto tiene `precioMayorista > 0`, se aplica ese importe; de lo contrario conserva `precioMinorista`.
+- **Precio Mayorista Automático (Solo Lencería):** Se activa al llevar `>= 3` unidades de `seccion = 'LENCERIA'` en el carrito; los ítems de `Espacio Natura` (`NATURA`) no suman para este umbral ni usan `precioMayorista`, aplicando su precio regular o `descuentoPorcentaje` (`% OFF`).
 - **Integridad de Precios y Stock:** El backend recalcula subtotales, descuentos y totales desde MySQL y descuenta stock por talle dentro de `@Transactional` bajo bloqueo pesimista (`findByIdForUpdate`); si el stock disponible es menor al solicitado lanza `StockInsuficienteException` provocando rollback total.
 - **Concurrencia e Idempotencia de Inventario:**
   - Los ítems de compra y actualización se ordenan siempre por `productoId` ascendente para eliminar riesgo de deadlocks entre transacciones concurrentes.
@@ -146,6 +152,9 @@
     ALTER TABLE ordenes MODIFY COLUMN tipo_entrega VARCHAR(50) NOT NULL;
     UPDATE ordenes SET tipo_entrega = 'ENVIO_MOTO_SAN_JUAN' WHERE tipo_entrega = 'ENVIO_SAN_JUAN';
     ALTER TABLE ordenes ADD COLUMN fecha_actualizacion DATETIME NULL;
+    -- Spec 012 (Espacio Natura): ejecutar specs/012-espacio-natura/migration.sql antes de reiniciar prod
+    ALTER TABLE productos ADD COLUMN seccion VARCHAR(20) NOT NULL DEFAULT 'LENCERIA';
+    ALTER TABLE productos ADD COLUMN descuento_porcentaje INT NOT NULL DEFAULT 0;
     ```
 - **Variables de entorno obligatorias en producción (`/etc/systemd/system/bella-afrodita.service`):**
   - `SPRING_PROFILES_ACTIVE=prod`
@@ -182,5 +191,5 @@
   3. ~~`specs/006-panel-admin-metricas-export/`~~ *(Implementada 2026-11-30)*.
 
 ## 9. Próximos Pasos (Backlog Priorizado)
-1. **Specs 001 a 011 implementadas y validadas en verde (46/46 tests):** seguridad, concurrencia de stock, aislamiento de tests, limpieza de huérfanos/modales, UX mobile backoffice & temas, métricas/CSV, rediseño editorial, identidad mobile-first, reconstrucción estructural de portada, lookbook interactivo y aura luminosa ambiental de **Lencería Mi Bella Afrodita**.
+1. **Specs 001 a 012 implementadas y validadas en verde (50/50 tests):** seguridad, concurrencia de stock, aislamiento de tests, limpieza de huérfanos/modales, UX mobile backoffice & temas, métricas/CSV, rediseño editorial, identidad mobile-first, reconstrucción estructural de portada, lookbook interactivo, aura luminosa ambiental y **Espacio Natura** de **Lencería Mi Bella Afrodita**.
 2. **Próximas iniciativas opcionales de negocio:** Integración de pasarela de pagos (Mercado Pago Checkout Pro / Webhook) o auto-hospedaje de fuentes críticas.

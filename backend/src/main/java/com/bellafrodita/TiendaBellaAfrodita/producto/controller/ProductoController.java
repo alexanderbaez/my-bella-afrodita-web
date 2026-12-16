@@ -21,13 +21,15 @@ public class ProductoController {
 
     @GetMapping
     public ResponseEntity<List<Producto>> obtenerTodos(
-            @RequestParam(required = false) String categoria) {
-        return ResponseEntity.ok(productoService.listarTodos(categoria));
+            @RequestParam(required = false) String categoria,
+            @RequestParam(required = false) String seccion) {
+        return ResponseEntity.ok(productoService.listarPorSeccion(seccion, categoria));
     }
 
     @GetMapping("/destacados")
-    public ResponseEntity<List<Producto>> obtenerDestacados() {
-        return ResponseEntity.ok(productoService.listarDestacados());
+    public ResponseEntity<List<Producto>> obtenerDestacados(
+            @RequestParam(required = false) String seccion) {
+        return ResponseEntity.ok(productoService.listarDestacadosPorSeccion(seccion));
     }
 
     @GetMapping("/{id}")

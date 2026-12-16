@@ -1,10 +1,10 @@
 # AGENTS.md — Guía Operativa y Guardarraíles de Ingeniería (Mi Bella Afrodita)
 
 ## 1. Stack y Estructura
-- **Proyecto:** `Mi Bella Afrodita` (`TiendaBellaAfrodita`) — tienda online de lencería en San Juan, Argentina (venta minorista y mayorista).
+- **Proyecto:** `Mi Bella Afrodita` (`TiendaBellaAfrodita`) — tienda online de lencería (venta minorista y mayorista) y **Espacio Natura** en San Juan, Argentina.
 - **Arquitectura de Carpetas:** Monolito Spring Boot bajo `backend/`:
   - `backend/src/main/java/com/bellafrodita/TiendaBellaAfrodita/` organizado por dominio: `config`, `media`, `orden`, `producto`, `resena`, `security`, `usuario`.
-  - `backend/src/main/resources/static/` contiene el frontend completo (`index.html`, `productos.html`, `producto.html`, `catalogo.html`, `login.html`, `admin.html`, `css/`, `js/`, `images/`).
+  - `backend/src/main/resources/static/` contiene el frontend completo (`index.html`, `productos.html`, `producto.html`, `natura.html`, `login.html`, `admin.html`, `css/`, `js/`, `images/`).
   - `backend/src/test/java/com/bellafrodita/TiendaBellaAfrodita/` contiene la suite de tests de integración y controladores (JUnit 5 + Spring Boot Test + Spring Security Test).
 - **Backend:** `Java 21 / Spring Boot 3.4.3 (Maven, Spring Web, Spring Data JPA / Hibernate, Spring Security, Bean Validation, Lombok)`
 - **Frontend:** `HTML5, CSS3, Vanilla JavaScript (ES6+), Bootstrap 5.3, Font Awesome 6.5, SweetAlert2` (servido desde `backend/src/main/resources/static/`)
