@@ -4961,3 +4961,331 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
         padding: 8px 10px;
     }
 }
+
+/* ==========================================================================
+   22. SPEC 016 — PULIDO MOBILE-FIRST (360px–767px) · DESKTOP INTACTO (>= 992px)
+   ========================================================================== */
+@media (max-width: 767.98px) {
+    html,
+    body {
+        overflow-x: hidden !important;
+        max-width: 100%;
+    }
+
+    /* 22.1 Barra de Anuncios 1 Línea Limpia sin Cortes */
+    .promo-announcement-bar {
+        padding: 4px 8px !important;
+        min-height: 24px !important;
+        overflow: hidden;
+    }
+
+    .promo-announcement-bar .promo-text {
+        font-size: 0.69rem !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.02em !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
+
+    /* 22.2 Header Compacto en 1 Sola Fila (~56–62px, nunca salta a segunda línea) */
+    .ba-navbar {
+        padding: 6px 0 !important;
+        min-height: 54px;
+    }
+
+    .ba-navbar > .container {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 0 6px !important;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .ba-navbar .ba-brand-wordmark {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 2px 0;
+        gap: 1px;
+    }
+
+    .ba-navbar .ba-brand-name {
+        font-size: clamp(0.82rem, 3.7vw, 0.98rem) !important;
+        letter-spacing: 0.08em !important;
+        line-height: 1.05;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .ba-navbar .ba-brand-tagline {
+        font-size: 0.48rem !important;
+        letter-spacing: 0.16em !important;
+        line-height: 1.1;
+    }
+
+    .ba-navbar .header-actions-wrap {
+        flex: 0 0 auto;
+        display: flex !important;
+        align-items: center !important;
+        gap: 2px !important;
+        margin-left: auto;
+    }
+
+    .ba-navbar .btn-theme-toggle,
+    .ba-navbar .nav-icon-link,
+    .ba-navbar .navbar-toggler {
+        width: 36px !important;
+        height: 38px !important;
+        min-width: 36px !important;
+        min-height: 38px !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 0.95rem !important;
+    }
+
+    .ba-navbar .navbar-collapse {
+        flex-basis: 100%;
+        padding-top: 8px;
+    }
+
+    /* Compensación exacta para el header compacto (~82px total) */
+    .ba-main-home {
+        padding-top: 82px !important;
+    }
+
+    .ba-natura-main-compact {
+        padding-top: 82px !important;
+    }
+
+    .catalogo-main-section {
+        padding-top: 12px !important;
+        margin-top: 72px !important;
+    }
+
+    /* 22.3 Hero Mobile-First: Menos Texto y Foto Protagonista en Primer Pantallazo */
+    .ba-hero {
+        padding: 8px 0 18px !important;
+    }
+
+    .ba-hero-grid {
+        gap: 12px !important;
+    }
+
+    .ba-hero-copy {
+        gap: 7px !important;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .ba-hero-eyebrow {
+        font-size: 0.62rem !important;
+        letter-spacing: 0.16em !important;
+    }
+
+    .ba-hero-title {
+        font-size: clamp(1.48rem, 6.2vw, 1.88rem) !important;
+        line-height: 1.08 !important;
+    }
+
+    .ba-hero-subtitle-mobile {
+        font-size: 0.8rem !important;
+        line-height: 1.35 !important;
+        margin: 0 !important;
+    }
+
+    .ba-hero-actions {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin-top: 2px !important;
+        width: 100%;
+    }
+
+    .ba-hero-actions .ba-btn-primary {
+        flex: 0 1 auto !important;
+        min-height: 42px !important;
+        padding: 8px 15px !important;
+        font-size: 0.7rem !important;
+        letter-spacing: 0.09em !important;
+        white-space: nowrap;
+    }
+
+    .ba-hero-actions .ba-link-secondary {
+        flex: 0 0 auto;
+        font-size: 0.72rem !important;
+        white-space: nowrap;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    /* Píldoras de Lookbook en 1 sola fila horizontal deslizable */
+    .ba-hero-tabs-wrap {
+        width: 100%;
+        margin-top: 2px !important;
+        min-width: 0;
+    }
+
+    .ba-hero-tabs-label {
+        display: none !important;
+    }
+
+    #ba-hero-tabs,
+    .ba-hero-tabs {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px !important;
+        padding-bottom: 2px;
+        max-width: 100%;
+    }
+
+    #ba-hero-tabs::-webkit-scrollbar,
+    .ba-hero-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    #ba-hero-tabs .ba-hero-tab {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+        min-height: 36px !important;
+        padding: 5px 12px !important;
+        font-size: 0.7rem !important;
+    }
+
+    /* Foto protagonista visible en 384x830 + tarjeta Natura intacta debajo */
+    .ba-hero-dual-media {
+        gap: 10px !important;
+    }
+
+    .ba-hero-dual-media .ba-hero-frame {
+        aspect-ratio: 4 / 3.75 !important;
+        max-height: 345px !important;
+    }
+
+    /* 22.4 Tira de 3 Beneficios en Carrusel Horizontal Compacto (scroll-snap) */
+    .ba-trust-strip {
+        padding: 12px 0 !important;
+    }
+
+    .ba-trust-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 10px !important;
+        padding-bottom: 2px;
+    }
+
+    .ba-trust-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .ba-trust-item {
+        flex: 0 0 78% !important;
+        max-width: 78% !important;
+        scroll-snap-align: start;
+        padding: 10px 12px !important;
+        gap: 10px !important;
+    }
+
+    .ba-trust-icon {
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 0.85rem !important;
+    }
+
+    .ba-trust-title {
+        font-size: 0.8rem !important;
+    }
+
+    .ba-trust-desc {
+        font-size: 0.7rem !important;
+    }
+
+    /* 22.5 Bloque de 3 Pasos Mayoristas Compacto (legible en < 1 pantalla) */
+    .ba-wholesale-band {
+        padding: 22px 0 !important;
+    }
+
+    .ba-wholesale-box {
+        padding: 18px 14px !important;
+        border-radius: 12px !important;
+    }
+
+    .ba-wholesale-head {
+        margin-bottom: 14px !important;
+    }
+
+    .ba-wholesale-head .ba-section-title {
+        font-size: 1.32rem !important;
+        line-height: 1.16 !important;
+    }
+
+    .ba-wholesale-lead {
+        font-size: 0.78rem !important;
+        line-height: 1.4 !important;
+        margin-top: 6px !important;
+    }
+
+    .ba-steps-grid {
+        gap: 8px !important;
+    }
+
+    .ba-step-card {
+        display: grid !important;
+        grid-template-columns: 34px minmax(0, 1fr);
+        column-gap: 10px;
+        row-gap: 2px;
+        align-items: start;
+        padding: 10px 12px !important;
+        text-align: left !important;
+    }
+
+    .ba-step-num {
+        grid-row: 1 / span 2;
+        font-size: 1.15rem !important;
+        line-height: 1.1 !important;
+        margin: 0 !important;
+    }
+
+    .ba-step-title {
+        font-size: 0.84rem !important;
+        margin: 0 !important;
+    }
+
+    .ba-step-desc {
+        font-size: 0.72rem !important;
+        line-height: 1.35 !important;
+        margin: 0 !important;
+    }
+
+    .ba-wholesale-box .mt-4 {
+        margin-top: 14px !important;
+    }
+
+    /* 22.6 Botón Flotante WhatsApp Discreto sin Tapar Precios/Botones */
+    .whatsapp-flotante {
+        width: 44px !important;
+        height: 44px !important;
+        bottom: 12px !important;
+        right: 12px !important;
+        font-size: 1.2rem !important;
+        opacity: 0.94;
+    }
+
+    .footer-lenceria {
+        padding-bottom: 68px !important;
+    }
+}

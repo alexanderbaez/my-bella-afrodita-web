@@ -136,6 +136,11 @@
   - Cards de cosmética en `natura.js` y `ux-polish.css`: lienzo claro `#FBF8F5` permanente incluso en `[data-theme="dark"]` con `object-fit: contain`, micro-etiqueta de categoría, nombre 2 líneas, precio tachado + final + pill `-X% OFF` inline y botón outline `"Agregar a mi bolsa"` con relleno suave en hover.
   - Estado vacío editorial liviano (`.ba-natura-empty-lite`, sin bordes punteados ni cajas sobredimensionadas) con CTA directo a WhatsApp.
   - Validación completa: `node --check` 6/6 JS sin errores, 0 `"boutique"` en `static/`, header/footer/WhatsApp intactos y **50/50 tests en verde**.
+- **Spec 016 — `016-mobile-first-polish` (2026-12-17, Implementada):**
+  - Header móvil (`< 768px`) compactado en 1 sola fila (`~54–62px`) sin salto a segunda línea en `360px–414px`, y textos cortos exclusivos móvil (`d-sm-none`) en `.promo-announcement-bar` de las 4 vistas públicas evitando truncados.
+  - Hero mobile-first en `index.html`: `H1` compacto (`clamp`, máx. 2 líneas), subtítulo 1 línea (`"Minorista y mayorista desde 3 prendas surtidas."`), CTA `"Ver Colección →"` + `"Mayorista x3"` en una sola fila y `#ba-hero-tabs` en carrusel horizontal deslizable (1 línea), priorizando la foto de la modelo y `#ba-hero-natura-card` en el primer pantallazo (`384x830`).
+  - Compactación vertical en móvil: `.ba-trust-strip` convertido en carrusel `scroll-snap`, `.ba-wholesale-band` (`01`, `02`, `03`) en filas horizontales densas legibles en `< 1` pantalla, `overflow-x: hidden` verificado y botón WhatsApp (`44px`) con margen inferior limpio en footer sin tapar cards.
+  - Validación completa: desktop (`>= 992px`) intacto, `node --check` 6/6 JS sin errores, 0 `"boutique"` en `static/`, Open Graph intactos y **50/50 tests en verde**.
 
 ## 5. Reglas de Dominio Invariables
 - **Precio Mayorista Automático (Solo Lencería):** Se activa al llevar `>= 3` unidades de `seccion = 'LENCERIA'` en el carrito; los ítems de `Espacio Natura` (`NATURA`) no suman para este umbral ni usan `precioMayorista`, aplicando su precio regular o `descuentoPorcentaje` (`% OFF`).
@@ -208,5 +213,5 @@
   3. ~~`specs/006-panel-admin-metricas-export/`~~ *(Implementada 2026-11-30)*.
 
 ## 9. Próximos Pasos (Backlog Priorizado)
-1. **Specs 001 a 015 implementadas y validadas en verde (50/50 tests):** seguridad, concurrencia de stock, aislamiento de tests, limpieza de huérfanos/modales, UX mobile backoffice & temas, métricas/CSV, rediseño editorial, identidad mobile-first, reconstrucción estructural de portada, lookbook interactivo, aura luminosa ambiental, **Espacio Natura**, identidad botánica, logo protagonista cálido y rediseño editorial de cosmética en **Lencería Mi Bella Afrodita**.
+1. **Specs 001 a 016 implementadas y validadas en verde (50/50 tests):** seguridad, concurrencia de stock, aislamiento de tests, limpieza de huérfanos/modales, UX mobile backoffice & temas, métricas/CSV, rediseño editorial, identidad mobile-first, reconstrucción estructural de portada, lookbook interactivo, aura luminosa ambiental, **Espacio Natura** (catálogo, identidad cálida con logo y rediseño cosmética) y pulido mobile-first en **Lencería Mi Bella Afrodita**.
 2. **Próximas iniciativas opcionales de negocio:** Integración de pasarela de pagos (Mercado Pago Checkout Pro / Webhook) o auto-hospedaje de fuentes críticas.
