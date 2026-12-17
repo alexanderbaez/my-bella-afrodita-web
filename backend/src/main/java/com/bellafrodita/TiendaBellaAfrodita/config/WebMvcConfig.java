@@ -48,6 +48,10 @@ public class WebMvcConfig implements WebMvcConfigurer {
             registry.addResourceHandler("/images/**")
                     .addResourceLocations(imagesResourceLocation, "classpath:/static/images/")
                     .setCacheControl(cacheImagenes);
+        } else {
+            registry.addResourceHandler("/images/**")
+                    .addResourceLocations("classpath:/static/images/")
+                    .setCacheControl(cacheImagenes);
         }
 
         if (thumbnailsDir != null && !thumbnailsDir.trim().isEmpty()) {

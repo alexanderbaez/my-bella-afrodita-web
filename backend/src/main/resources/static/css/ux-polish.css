@@ -4159,3 +4159,332 @@ button:not(:disabled):not(.btn-close):not(.swal2-close):active,
         font-size: 0.72rem;
     }
 }
+
+/* ==========================================================================
+   20. SPEC 014 — PALETA CÁLIDA NATURA (#EA6A1F → #D95814) & LOGO PROTAGONISTA
+   ========================================================================== */
+:root,
+[data-theme="light"] {
+    --natura-accent: #D95814;
+    --natura-accent-hover: #B8430D;
+    --natura-flame: #EA6A1F;
+    --natura-flame-deep: #D95814;
+    --natura-soft: #FFF1E8;
+    --natura-border: rgba(234, 106, 31, 0.28);
+    --natura-badge-bg: #D95814;
+    --natura-badge-text: #FFFFFF;
+    --natura-olive: #B8430D;
+    --natura-olive-deep: #8F3208;
+    --natura-terracotta: #EA6A1F;
+    --natura-terracotta-soft: rgba(234, 106, 31, 0.14);
+    --natura-pill-bg: linear-gradient(135deg, rgba(234, 106, 31, 0.14) 0%, rgba(217, 88, 20, 0.08) 100%);
+    --natura-pill-border: rgba(234, 106, 31, 0.42);
+    --natura-card-hero-bg: linear-gradient(155deg, #FFF7F1 0%, #FDEEE2 100%);
+    --natura-stage-bg: linear-gradient(135deg, #FFF5EC 0%, #FCE9D9 52%, #F9DFCA 100%);
+}
+
+[data-theme="dark"] {
+    --natura-accent: #F48037;
+    --natura-accent-hover: #FF9552;
+    --natura-flame: #EA6A1F;
+    --natura-flame-deep: #D95814;
+    --natura-soft: rgba(234, 106, 31, 0.18);
+    --natura-border: rgba(244, 128, 55, 0.36);
+    --natura-badge-bg: #EA6A1F;
+    --natura-badge-text: #FFFFFF;
+    --natura-olive: #FFAA70;
+    --natura-olive-deep: #FFC499;
+    --natura-terracotta: #F48037;
+    --natura-terracotta-soft: rgba(244, 128, 55, 0.18);
+    --natura-pill-bg: linear-gradient(135deg, rgba(234, 106, 31, 0.22) 0%, rgba(217, 88, 20, 0.14) 100%);
+    --natura-pill-border: rgba(244, 128, 55, 0.52);
+    --natura-card-hero-bg: linear-gradient(155deg, #241712 0%, #1C1310 100%);
+    --natura-stage-bg: linear-gradient(135deg, #27160F 0%, #1F1410 55%, #2B170F 100%);
+}
+
+/* 20.1 Píldora de Cabecera en Acento Cálido Naranja/Terracota Natura */
+.ba-nav-natura-pill {
+    background: var(--natura-pill-bg) !important;
+    border: 1px solid var(--natura-pill-border) !important;
+    color: var(--natura-olive) !important;
+    box-shadow: 0 2px 10px rgba(234, 106, 31, 0.10);
+}
+
+.ba-nav-natura-pill i {
+    color: var(--natura-flame) !important;
+}
+
+.ba-nav-natura-pill:hover {
+    border-color: var(--natura-flame) !important;
+    box-shadow: 0 4px 16px rgba(234, 106, 31, 0.24);
+}
+
+.ba-nav-natura-pill.active {
+    background: linear-gradient(135deg, #EA6A1F 0%, #D95814 100%) !important;
+    border-color: #EA6A1F !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 16px rgba(234, 106, 31, 0.30);
+}
+
+.ba-nav-natura-pill.active i {
+    color: #FFFFFF !important;
+}
+
+/* 20.2 Tarjeta #ba-hero-natura-card en Portada (Bloque Naranja Protagonista + Logo) */
+.ba-hero-natura-card {
+    padding: 0;
+    gap: 0;
+    border-radius: 16px;
+    background: var(--bg-white);
+    border: 1px solid rgba(234, 106, 31, 0.38);
+    box-shadow: 0 10px 28px rgba(217, 88, 20, 0.14);
+}
+
+[data-theme="dark"] .ba-hero-natura-card {
+    background: #1C1512;
+    border-color: rgba(244, 128, 55, 0.45);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.ba-hero-natura-card:hover {
+    transform: translateY(-3px);
+    border-color: #EA6A1F;
+    box-shadow: 0 14px 34px rgba(234, 106, 31, 0.24);
+}
+
+.ba-hero-natura-stage {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 14px 14px;
+    background: linear-gradient(155deg, #FF6B00 0%, #F56400 58%, #E45700 100%);
+    overflow: hidden;
+    min-height: 176px;
+}
+
+.ba-hero-natura-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 22% 16%, rgba(255, 255, 255, 0.16), transparent 56%);
+    pointer-events: none;
+}
+
+.ba-hero-natura-pill-top {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    color: #FFFFFF;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.ba-hero-natura-logo-wrap {
+    position: relative;
+    z-index: 1;
+    width: 132px;
+    height: 132px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #FF6B00;
+}
+
+.ba-hero-natura-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.ba-natura-logo-fallback {
+    font-family: var(--font-serif, 'Cormorant Garamond', serif);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+    color: #FFFFFF;
+    line-height: 1;
+}
+
+.ba-natura-logo-fallback-lg {
+    font-size: 2.8rem;
+}
+
+.ba-hero-natura-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 14px 16px;
+}
+
+.ba-hero-natura-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: var(--natura-soft);
+    border: 1px solid var(--natura-border);
+    color: var(--natura-olive);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.ba-natura-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #EA6A1F;
+    box-shadow: 0 0 0 3px rgba(234, 106, 31, 0.22);
+    flex-shrink: 0;
+}
+
+.ba-hero-natura-title {
+    font-family: var(--font-serif, 'Cormorant Garamond', serif);
+    font-size: 1.24rem;
+    font-weight: 600;
+    line-height: 1.18;
+    color: var(--text-charcoal);
+    margin: 0;
+}
+
+.ba-hero-natura-cta {
+    background: linear-gradient(135deg, #EA6A1F 0%, #D95814 100%);
+    color: #FFFFFF;
+    border: none;
+    box-shadow: 0 4px 12px rgba(217, 88, 20, 0.24);
+}
+
+.ba-hero-natura-card:hover .ba-hero-natura-cta {
+    background: linear-gradient(135deg, #D95814 0%, #B8430D 100%);
+    color: #FFFFFF;
+}
+
+/* Composición compacta inmediata en celular (360px–767px) */
+@media (max-width: 767.98px) {
+    .ba-hero-natura-card {
+        display: grid;
+        grid-template-columns: 118px minmax(0, 1fr);
+        align-items: stretch;
+        padding: 0;
+        gap: 0;
+    }
+
+    .ba-hero-natura-stage {
+        min-height: 124px;
+        padding: 12px 10px;
+    }
+
+    .ba-hero-natura-pill-top {
+        font-size: 0.52rem;
+        padding: 2px 7px;
+        margin-bottom: 8px;
+        letter-spacing: 0.08em;
+    }
+
+    .ba-hero-natura-logo-wrap {
+        width: 82px;
+        height: 82px;
+        border-radius: 10px;
+    }
+
+    .ba-hero-natura-logo {
+        width: 100%;
+        height: 100%;
+    }
+
+    .ba-natura-logo-fallback {
+        font-size: 1.45rem;
+    }
+
+    .ba-hero-natura-content {
+        padding: 11px 12px;
+        gap: 7px;
+        justify-content: center;
+    }
+
+    .ba-hero-natura-title {
+        font-size: 1.04rem;
+        margin: 0;
+    }
+
+    .ba-hero-natura-cta {
+        min-height: 40px;
+        font-size: 0.68rem;
+        padding: 6px 10px;
+    }
+}
+
+/* 20.3 Hero de natura.html con Logo Completo Protagonista y Paleta Cálida */
+.ba-natura-hero-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 104px;
+    height: 104px;
+    margin: 6px 0 14px;
+    border-radius: 18px;
+    background: #FF6B00;
+    border: 1px solid rgba(255, 107, 0, 0.35);
+    box-shadow: 0 10px 26px rgba(234, 98, 0, 0.24);
+    overflow: hidden;
+}
+
+.ba-natura-hero-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.ba-natura-ambient {
+    background:
+        radial-gradient(380px circle at var(--nx, 50%) var(--ny, 50%), rgba(234, 106, 31, 0.20), transparent 65%),
+        radial-gradient(560px circle at var(--nx, 50%) var(--ny, 50%), rgba(217, 88, 20, 0.10), transparent 72%);
+}
+
+[data-theme="dark"] .ba-natura-ambient {
+    background:
+        radial-gradient(380px circle at var(--nx, 50%) var(--ny, 50%), rgba(244, 128, 55, 0.22), transparent 65%),
+        radial-gradient(560px circle at var(--nx, 50%) var(--ny, 50%), rgba(234, 106, 31, 0.12), transparent 72%);
+}
+
+.ba-btn-natura,
+.ba-btn-natura-card {
+    background: linear-gradient(135deg, #EA6A1F 0%, #D95814 100%);
+    border-color: #D95814;
+    color: #FFFFFF;
+}
+
+.ba-btn-natura:hover,
+.ba-btn-natura-card:hover:not(:disabled) {
+    background: linear-gradient(135deg, #D95814 0%, #B8430D 100%);
+    border-color: #B8430D;
+    color: #FFFFFF;
+}
+
+.natura-cat-pill.active {
+    background: linear-gradient(135deg, #EA6A1F 0%, #D95814 100%);
+    border-color: #D95814;
+    color: #FFFFFF;
+}
+
+.badge-natura-off {
+    background: linear-gradient(135deg, #EA6A1F 0%, #C7490F 100%);
+    color: #FFFFFF;
+}

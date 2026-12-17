@@ -125,6 +125,11 @@
   - Rediseño editorial completo de `natura.html` y `natura.js`: Hero botánico inmersivo (`.ba-natura-hero-stage`) con SVG foliar + aura cálida reactiva al cursor (`.ba-natura-ambient`), 4 tarjetas visuales de universos Natura (`Perfumería`, `Cuerpo e Hidratación`, `Rostro / Maquillaje`, `Cabello`) con contadores dinámicos interactivos, estado vacío editorial con CTA principal a WhatsApp y tarjetas de producto Natura con badge `% OFF` terracota y CTA `"Agregar a mi bolsa"`.
   - Unificación estricta de `<footer class="footer-lenceria ba-footer">` y `.whatsapp-flotante` en las 4 vistas públicas (`index.html`, `productos.html`, `producto.html`, `natura.html`).
   - Validación completa: `node --check` 6/6 JS sin errores, 0 `"boutique"` en `static/`, marcadores Open Graph intactos y **50/50 tests en verde**.
+- **Spec 014 — `014-logo-natura-impacto` (2026-12-17, Implementada):**
+  - Identidad visual cálida Natura (`#FF6B00` → `#E45700` / `#EA6A1F` → `#D95814`) en `ux-polish.css` (`light` y `dark`) reemplazando el verde apagado anterior en `#ba-hero-natura-card`, `.ba-nav-natura-pill` y `natura.html`.
+  - Logo completo de Natura (`/images/logo-natura.jpg`, `object-fit: contain`, integrado sin bordes bruscos sobre `#FF6B00`) en `#ba-hero-natura-card` de `index.html` (bloque naranja cálido + `"Consultora • Promos % OFF"` + `"Perfumería, cremas y cuidado diario"` + `"EXPLORAR NATURA →"`, composición dual desktop y horizontal compacta en móvil) y en `.ba-natura-hero-stage` de `natura.html` (*"Perfumería, cremas, maquillaje y cuidado diario • Stock en San Juan"*).
+  - Respaldo `onerror` limpio (muestra wordmark tipográfico `natura` sin ícono roto si la imagen falta) y servicio unificado `/images/**` en `WebMvcConfig.java` (`file.images-dir` + `classpath:/static/images/` con caché 30 días) y `SecurityConfig.java` (`permitAll()` en GET/HEAD).
+  - Validación completa: 0 referencias a rutas obsoletas, `node --check` 6/6 JS sin errores, 0 `"boutique"` en `static/`, marcadores Open Graph intactos y **50/50 tests en verde**.
 
 ## 5. Reglas de Dominio Invariables
 - **Precio Mayorista Automático (Solo Lencería):** Se activa al llevar `>= 3` unidades de `seccion = 'LENCERIA'` en el carrito; los ítems de `Espacio Natura` (`NATURA`) no suman para este umbral ni usan `precioMayorista`, aplicando su precio regular o `descuentoPorcentaje` (`% OFF`).
@@ -197,5 +202,5 @@
   3. ~~`specs/006-panel-admin-metricas-export/`~~ *(Implementada 2026-11-30)*.
 
 ## 9. Próximos Pasos (Backlog Priorizado)
-1. **Specs 001 a 013 implementadas y validadas en verde (50/50 tests):** seguridad, concurrencia de stock, aislamiento de tests, limpieza de huérfanos/modales, UX mobile backoffice & temas, métricas/CSV, rediseño editorial, identidad mobile-first, reconstrucción estructural de portada, lookbook interactivo, aura luminosa ambiental, **Espacio Natura** y su rediseño UX/identidad botánica en **Lencería Mi Bella Afrodita**.
+1. **Specs 001 a 014 implementadas y validadas en verde (50/50 tests):** seguridad, concurrencia de stock, aislamiento de tests, limpieza de huérfanos/modales, UX mobile backoffice & temas, métricas/CSV, rediseño editorial, identidad mobile-first, reconstrucción estructural de portada, lookbook interactivo, aura luminosa ambiental, **Espacio Natura**, identidad botánica y logo protagonista cálido Natura en **Lencería Mi Bella Afrodita**.
 2. **Próximas iniciativas opcionales de negocio:** Integración de pasarela de pagos (Mercado Pago Checkout Pro / Webhook) o auto-hospedaje de fuentes críticas.

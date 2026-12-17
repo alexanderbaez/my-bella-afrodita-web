@@ -95,8 +95,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/", "/index.html", "/login.html", "/productos.html", "/producto.html", "/producto", "/producto/**", "/natura.html", "/catalogo.html", "/favicon.ico", "/error").permitAll()
                 .requestMatchers(HttpMethod.HEAD, "/", "/index.html", "/login.html", "/productos.html", "/producto.html", "/producto", "/producto/**", "/natura.html", "/catalogo.html", "/favicon.ico").permitAll()
                 .requestMatchers("/error").permitAll()
-                .requestMatchers(HttpMethod.GET, "/css/**", "/js/**", "/assets/**", "/images/**", "/img/**", "/static/**", "/uploads/**", "/thumbnails/**").permitAll()
-                .requestMatchers(HttpMethod.HEAD, "/css/**", "/js/**", "/assets/**", "/images/**", "/img/**", "/static/**", "/uploads/**", "/thumbnails/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/css/**", "/js/**", "/assets/**", "/images/**", "/static/**", "/uploads/**", "/thumbnails/**").permitAll()
+                .requestMatchers(HttpMethod.HEAD, "/css/**", "/js/**", "/assets/**", "/images/**", "/static/**", "/uploads/**", "/thumbnails/**").permitAll()
 
                 // 7. Endpoints de administración protegidos estrictamente para ROLE_ADMIN
                 .requestMatchers("/api/admin", "/api/admin/**").hasRole("ADMIN")
