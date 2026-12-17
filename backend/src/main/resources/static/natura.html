@@ -94,133 +94,87 @@
         </nav>
     </header>
 
-    <main class="ba-natura-main">
-        <!-- 1. HERO EDITORIAL BOTÁNICO DE ESPACIO NATURA -->
-        <section class="ba-natura-hero" aria-label="Bienvenida a Espacio Natura">
+    <main class="ba-natura-main ba-natura-main-compact">
+        <!-- 1. HERO EDITORIAL COMPACTO (2 COLUMNAS DESKTOP / MÍNIMO SCROLL MÓVIL) -->
+        <section class="ba-natura-hero ba-natura-hero-compact" aria-label="Espacio Natura">
             <div class="container">
-                <nav aria-label="breadcrumb" class="mb-3">
+                <nav aria-label="breadcrumb" class="mb-2">
                     <ol class="breadcrumb breadcrumb-lenceria mb-0">
                         <li class="breadcrumb-item"><a href="./index.html">Inicio</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Espacio Natura</li>
                     </ol>
                 </nav>
 
-                <div class="ba-natura-hero-stage" id="ba-natura-hero-stage">
-                    <!-- Luz ambiental cálida reactiva al cursor -->
+                <div class="ba-natura-hero-stage ba-natura-hero-editorial" id="ba-natura-hero-stage">
                     <div class="ba-natura-ambient" id="ba-natura-ambient" aria-hidden="true"></div>
 
-                    <!-- Ornamento Botánico SVG Editorial -->
-                    <svg class="ba-natura-hero-svg" viewBox="0 0 360 320" fill="none" aria-hidden="true">
-                        <path d="M318 26C242 40 170 104 140 218C214 202 288 134 318 26Z" stroke="currentColor" stroke-width="1.2"/>
-                        <path d="M318 26C252 94 198 158 140 218" stroke="currentColor" stroke-width="1"/>
-                        <path d="M222 122C222 92 238 66 264 52" stroke="currentColor" stroke-width="0.9"/>
-                        <path d="M188 162C218 164 246 150 268 128" stroke="currentColor" stroke-width="0.9"/>
-                        <path d="M126 234C88 228 54 246 38 282C78 286 112 268 126 234Z" stroke="currentColor" stroke-width="1"/>
-                        <circle cx="290" cy="238" r="38" stroke="currentColor" stroke-width="0.7" stroke-dasharray="4 5"/>
-                    </svg>
+                    <div class="ba-natura-hero-grid">
+                        <!-- Columna Izquierda: Identidad y Titular Breve -->
+                        <div class="ba-natura-hero-left">
+                            <div class="ba-natura-identity-row">
+                                <div class="ba-natura-hero-brand-sm">
+                                    <img src="/images/logo-natura.jpg"
+                                         alt="Natura"
+                                         class="ba-natura-hero-logo"
+                                         loading="eager"
+                                         decoding="async"
+                                         onerror="this.classList.add('d-none'); if(this.nextElementSibling){this.nextElementSibling.classList.remove('d-none');}">
+                                    <span class="ba-natura-logo-fallback d-none" aria-hidden="true">natura</span>
+                                </div>
+                                <span class="ba-natura-eyebrow-pill mb-0">
+                                    <span class="ba-natura-dot" aria-hidden="true"></span>
+                                    ESPACIO NATURA
+                                </span>
+                            </div>
 
-                    <div class="ba-natura-hero-content">
-                        <span class="ba-natura-eyebrow-pill">
-                            <span class="ba-natura-dot" aria-hidden="true"></span>
-                            ESPACIO NATURA &bull; CONSULTORA EN SAN JUAN
-                        </span>
-                        <div class="ba-natura-hero-brand">
-                            <img src="/images/logo-natura.jpg"
-                                 alt="Espacio Natura"
-                                 class="ba-natura-hero-logo"
-                                 loading="eager"
-                                 decoding="async"
-                                 onerror="this.classList.add('d-none'); if(this.nextElementSibling){this.nextElementSibling.classList.remove('d-none');}">
-                            <span class="ba-natura-logo-fallback ba-natura-logo-fallback-lg d-none" aria-hidden="true">natura</span>
+                            <h1 class="ba-natura-title-compact">Perfumería, piel y cuidado diario</h1>
+
+                            <p class="ba-natura-meta-line">
+                                <span><i class="fas fa-location-dot" aria-hidden="true"></i> Stock en San Juan</span>
+                                <span class="ba-meta-sep" aria-hidden="true">&bull;</span>
+                                <span><i class="fas fa-bag-shopping" aria-hidden="true"></i> Mismo envío con Lencería</span>
+                            </p>
                         </div>
-                        <h1 class="ba-natura-title">Perfumería, cremas, maquillaje y cuidado diario &bull; Stock en San Juan</h1>
-                        <p class="ba-natura-subtitle">
-                            Productos originales Natura con promociones % OFF de ciclo. Sumalos a tu misma bolsa junto con tu lencería y recibí todo en un solo envío discreto.
-                        </p>
 
-                        <div class="ba-natura-value-pills">
-                            <span class="ba-natura-value-pill"><i class="fas fa-check-circle" aria-hidden="true"></i> Stock inmediato en San Juan</span>
-                            <span class="ba-natura-value-pill"><i class="fas fa-tag" aria-hidden="true"></i> Descuentos % OFF de ciclo</span>
-                            <span class="ba-natura-value-pill"><i class="fas fa-shopping-bag" aria-hidden="true"></i> Envío unificado con Lencería</span>
+                        <!-- Columna Derecha: Spotlight Editorial Cálido (o Preview Producto Destacado) -->
+                        <div class="ba-natura-hero-right" id="natura-hero-spotlight">
+                            <div class="ba-natura-spotlight-card">
+                                <span class="ba-spotlight-eyebrow">CICLO VIGENTE &bull; PROMOS % OFF</span>
+                                <p class="ba-spotlight-title">Fragancias, hidratantes y cuidado facial originales</p>
+                                <span class="ba-spotlight-note">Sumalos a tu bolsa sin modificar tu descuento en lencería.</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. UNIVERSOS / CATEGORÍAS VISUALES NATURA -->
-        <section class="ba-natura-universos" aria-label="Universos de Espacio Natura">
-            <div class="container">
-                <div class="ba-natura-universos-head">
-                    <div>
-                        <span class="ba-eyebrow ba-eyebrow-natura">EXPLORÁ POR UNIVERSO</span>
-                        <h2 class="ba-natura-section-title">Cuatro líneas pensadas para tu ritual</h2>
-                    </div>
-                    <button type="button" class="ba-natura-reset-link d-none" id="btn-natura-ver-todos" onclick="filtrarCategoriaNatura('TODOS')">
-                        Ver todos los universos <i class="fas fa-rotate-left ms-1" aria-hidden="true"></i>
-                    </button>
-                </div>
-
-                <div class="ba-natura-universos-grid" id="natura-universos-grid">
-                    <button type="button" class="ba-natura-universo-card" data-universo="Perfumería" onclick="toggleUniversoNatura('Perfumería')">
-                        <div class="ba-universo-top">
-                            <span class="ba-universo-icon ba-universo-icon-perfumeria" aria-hidden="true"><i class="fas fa-spray-can-sparkles"></i></span>
-                            <span class="ba-universo-count" id="natura-cnt-perfumeria">0 disponibles</span>
-                        </div>
-                        <h3 class="ba-universo-name">Perfumería</h3>
-                        <p class="ba-universo-desc">Fragancias icónicas, eaux de parfum y aromas envolventes.</p>
-                        <span class="ba-universo-action">Explorar línea <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></span>
-                    </button>
-
-                    <button type="button" class="ba-natura-universo-card" data-universo="Cuerpo e Hidratación" onclick="toggleUniversoNatura('Cuerpo e Hidratación')">
-                        <div class="ba-universo-top">
-                            <span class="ba-universo-icon ba-universo-icon-cuerpo" aria-hidden="true"><i class="fas fa-droplet"></i></span>
-                            <span class="ba-universo-count" id="natura-cnt-cuerpo">0 disponibles</span>
-                        </div>
-                        <h3 class="ba-universo-name">Cuerpo e Hidratación</h3>
-                        <p class="ba-universo-desc">Cremas nutritivas, óleos trifásicos, néctares y jabones vegetales.</p>
-                        <span class="ba-universo-action">Explorar línea <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></span>
-                    </button>
-
-                    <button type="button" class="ba-natura-universo-card" data-universo="Rostro / Maquillaje" onclick="toggleUniversoNatura('Rostro / Maquillaje')">
-                        <div class="ba-universo-top">
-                            <span class="ba-universo-icon ba-universo-icon-rostro" aria-hidden="true"><i class="fas fa-wand-magic-sparkles"></i></span>
-                            <span class="ba-universo-count" id="natura-cnt-rostro">0 disponibles</span>
-                        </div>
-                        <h3 class="ba-universo-name">Rostro / Maquillaje</h3>
-                        <p class="ba-universo-desc">Tratamientos faciales, serums luminosos y color de larga duración.</p>
-                        <span class="ba-universo-action">Explorar línea <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></span>
-                    </button>
-
-                    <button type="button" class="ba-natura-universo-card" data-universo="Cabello" onclick="toggleUniversoNatura('Cabello')">
-                        <div class="ba-universo-top">
-                            <span class="ba-universo-icon ba-universo-icon-cabello" aria-hidden="true"><i class="fas fa-spa"></i></span>
-                            <span class="ba-universo-count" id="natura-cnt-cabello">0 disponibles</span>
-                        </div>
-                        <h3 class="ba-universo-name">Cabello</h3>
-                        <p class="ba-universo-desc">Limpieza botánica, máscaras de reparación y brillo saludable.</p>
-                        <span class="ba-universo-action">Explorar línea <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. CATÁLOGO Y FILTROS NATURA -->
+        <!-- 2. BARRA UNIFICADA DE CATEGORÍAS + BUSCADOR + ORDEN Y GRILLA -->
         <section class="ba-natura-catalog" id="natura-catalogo-section" aria-label="Catálogo Espacio Natura">
             <div class="container">
-                <div class="ba-natura-toolbar">
+                <div class="ba-natura-toolbar-unified">
                     <div class="ba-natura-pills" id="natura-cat-pills" role="tablist" aria-label="Filtrar por categoría Natura">
-                        <button type="button" class="natura-cat-pill active" data-cat="TODOS" onclick="filtrarCategoriaNatura('TODOS')">Todos</button>
-                        <button type="button" class="natura-cat-pill" data-cat="Perfumería" onclick="filtrarCategoriaNatura('Perfumería')">Perfumería</button>
-                        <button type="button" class="natura-cat-pill" data-cat="Cuerpo e Hidratación" onclick="filtrarCategoriaNatura('Cuerpo e Hidratación')">Cuerpo e Hidratación</button>
-                        <button type="button" class="natura-cat-pill" data-cat="Rostro / Maquillaje" onclick="filtrarCategoriaNatura('Rostro / Maquillaje')">Rostro / Maquillaje</button>
-                        <button type="button" class="natura-cat-pill" data-cat="Cabello" onclick="filtrarCategoriaNatura('Cabello')">Cabello</button>
+                        <button type="button" class="natura-cat-pill active" data-cat="TODOS" onclick="filtrarCategoriaNatura('TODOS')">
+                            Todos <span class="natura-pill-cnt" id="natura-pill-cnt-todos"></span>
+                        </button>
+                        <button type="button" class="natura-cat-pill" data-cat="Perfumería" onclick="filtrarCategoriaNatura('Perfumería')">
+                            Perfumería <span class="natura-pill-cnt" id="natura-pill-cnt-perfumeria"></span>
+                        </button>
+                        <button type="button" class="natura-cat-pill" data-cat="Cuerpo e Hidratación" onclick="filtrarCategoriaNatura('Cuerpo e Hidratación')">
+                            Cuerpo e Hidratación <span class="natura-pill-cnt" id="natura-pill-cnt-cuerpo"></span>
+                        </button>
+                        <button type="button" class="natura-cat-pill" data-cat="Rostro / Maquillaje" onclick="filtrarCategoriaNatura('Rostro / Maquillaje')">
+                            Rostro / Maquillaje <span class="natura-pill-cnt" id="natura-pill-cnt-rostro"></span>
+                        </button>
+                        <button type="button" class="natura-cat-pill" data-cat="Cabello" onclick="filtrarCategoriaNatura('Cabello')">
+                            Cabello <span class="natura-pill-cnt" id="natura-pill-cnt-cabello"></span>
+                        </button>
                     </div>
 
-                    <div class="ba-natura-controls">
+                    <div class="ba-natura-controls-compact">
                         <div class="ba-natura-search-wrap">
                             <i class="fas fa-search" aria-hidden="true"></i>
-                            <input type="search" id="natura-search-input" class="form-control" placeholder="Buscar fragancia, crema, serum..." aria-label="Buscar productos Natura">
+                            <input type="search" id="natura-search-input" class="form-control" placeholder="Buscar producto..." aria-label="Buscar productos Natura">
                             <button type="button" id="natura-search-clear" class="btn-clear-clean d-none" onclick="limpiarBusquedaNatura()" aria-label="Limpiar búsqueda">
                                 <i class="fas fa-times" aria-hidden="true"></i>
                             </button>
@@ -235,14 +189,14 @@
                 </div>
 
                 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                    <p class="small text-muted mb-0" id="natura-count-label">Cargando productos de Espacio Natura...</p>
+                    <p class="small text-muted mb-0" id="natura-count-label">Cargando productos...</p>
                     <a href="./productos.html" class="small text-decoration-none fw-semibold" style="color: var(--color-secondary);">
                         Ver catálogo de Lencería <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
                     </a>
                 </div>
 
-                <!-- Grilla de Productos Natura -->
-                <div class="row g-3 align-items-stretch" id="natura-productos-grid" style="min-height: 260px;">
+                <!-- Grilla de Productos Natura (Estándar Cosmética) -->
+                <div class="row g-3 align-items-stretch" id="natura-productos-grid" style="min-height: 220px;">
                     <div class="col-12 text-center py-5">
                         <div class="spinner-border" role="status" style="width: 2rem; height: 2rem; color: var(--natura-accent);">
                             <span class="visually-hidden">Cargando Espacio Natura...</span>

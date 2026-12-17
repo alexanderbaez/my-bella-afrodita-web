@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ESPACIO NATURA — CATÁLOGO EDITORIAL E IDENTIDAD BOTÁNICA (SPEC 012 & 013)
+   ESPACIO NATURA — CATÁLOGO EDITORIAL DE PERFUMERÍA Y COSMÉTICA (SPEC 015)
    Lencería Mi Bella Afrodita · San Juan
    ========================================================================== */
 
@@ -69,13 +69,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const catParam = params.get('categoria');
     if (catParam) {
         naturaCategoriaActiva = catParam;
-        actualizarPillsYUniversosNatura();
+        actualizarPillsNatura();
     }
 
     cargarCatalogoNatura();
 });
 
-// Luz ambiental cálida reactiva al cursor en el Hero Botánico de Espacio Natura
+// Luz ambiental cálida reactiva al cursor en el Hero de Espacio Natura
 function inicializarAmbienteNatura() {
     const stage = document.getElementById('ba-natura-hero-stage');
     const ambient = document.getElementById('ba-natura-ambient');
@@ -109,22 +109,23 @@ async function cargarCatalogoNatura() {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         PRODUCTOS_NATURA = await res.json();
         window.PRODUCTOS_NATURA = PRODUCTOS_NATURA;
-        actualizarContadoresUniversosNatura();
-        actualizarPillsYUniversosNatura();
+        actualizarContadoresPillsNatura();
+        actualizarSpotlightHeroNatura();
+        actualizarPillsNatura();
         renderizarCatalogoNatura();
     } catch (err) {
         console.error('[NATURA] Error al cargar catálogo:', err);
         if (countLabel) countLabel.textContent = 'No pudimos cargar el catálogo';
+        const waMsg = encodeURIComponent('Hola Mi Bella Afrodita! Quisiera consultar el stock disponible de Espacio Natura.');
         grid.innerHTML = `
             <div class="col-12">
-                <div class="ba-natura-empty-editorial">
-                    <span class="ba-natura-empty-icon" aria-hidden="true"><i class="fas fa-leaf"></i></span>
-                    <h3 class="ba-natura-empty-title">No pudimos conectar con Espacio Natura</h3>
-                    <p class="ba-natura-empty-desc">Intentá recargar la página o escribinos por WhatsApp para conocer el stock disponible del día.</p>
-                    <div class="ba-natura-empty-actions">
-                        <button type="button" class="ba-btn-natura" onclick="cargarCatalogoNatura()">Reintentar</button>
-                        <a href="https://wa.me/5492646121771?text=Hola%20Mi%20Bella%20Afrodita!%20Quisiera%20consultar%20el%20cat%C3%A1logo%20de%20Espacio%20Natura." target="_blank" rel="noopener noreferrer" class="ba-natura-empty-link">
-                            <i class="fab fa-whatsapp me-1" aria-hidden="true"></i>Consultar por WhatsApp
+                <div class="ba-natura-empty-lite">
+                    <p class="ba-natura-empty-lite-title">No pudimos conectar con Espacio Natura</p>
+                    <p class="ba-natura-empty-lite-desc">Intentá nuevamente o escribinos por WhatsApp para conocer el stock del día.</p>
+                    <div class="ba-natura-empty-lite-actions">
+                        <button type="button" class="ba-btn-natura-outline" onclick="cargarCatalogoNatura()">Reintentar</button>
+                        <a href="https://wa.me/5492646121771?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="ba-btn-natura">
+                            <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>Consultar por WhatsApp
                         </a>
                     </div>
                 </div>
@@ -132,12 +133,17 @@ async function cargarCatalogoNatura() {
     }
 }
 
-function actualizarContadoresUniversosNatura() {
+function actualizarContadoresPillsNatura() {
+    const totalEl = document.getElementById('natura-pill-cnt-todos');
+    if (totalEl) {
+        totalEl.textContent = PRODUCTOS_NATURA.length > 0 ? `(${PRODUCTOS_NATURA.length})` : '';
+    }
+
     const mapa = [
-        { id: 'natura-cnt-perfumeria', cat: 'Perfumería' },
-        { id: 'natura-cnt-cuerpo', cat: 'Cuerpo e Hidratación' },
-        { id: 'natura-cnt-rostro', cat: 'Rostro / Maquillaje' },
-        { id: 'natura-cnt-cabello', cat: 'Cabello' }
+        { id: 'natura-pill-cnt-perfumeria', cat: 'Perfumería' },
+        { id: 'natura-pill-cnt-cuerpo', cat: 'Cuerpo e Hidratación' },
+        { id: 'natura-pill-cnt-rostro', cat: 'Rostro / Maquillaje' },
+        { id: 'natura-pill-cnt-cabello', cat: 'Cabello' }
     ];
 
     mapa.forEach(({ id, cat }) => {
@@ -145,11 +151,51 @@ function actualizarContadoresUniversosNatura() {
         if (!el) return;
         const catNorm = normalizarTextoNatura(cat);
         const total = PRODUCTOS_NATURA.filter(p => normalizarTextoNatura(p.categoria) === catNorm).length;
-        el.textContent = total === 1 ? '1 disponible' : `${total} disponibles`;
+        el.textContent = total > 0 ? `(${total})` : '';
     });
 }
 
-function actualizarPillsYUniversosNatura() {
+// Si hay productos cargados, enriquece la columna derecha del Hero con una preview destacada
+function actualizarSpotlightHeroNatura() {
+    const mount = document.getElementById('natura-hero-spotlight');
+    if (!mount || PRODUCTOS_NATURA.length === 0) return;
+
+    const disponibles = PRODUCTOS_NATURA.filter(p => p.stock !== false);
+    const pool = disponibles.length > 0 ? disponibles : PRODUCTOS_NATURA;
+    const destacado = [...pool].sort((a, b) => {
+        const dA = (a.destacadoInicio ? 2 : 0) + ((a.descuentoPorcentaje || 0) > 0 ? 1 : 0);
+        const dB = (b.destacadoInicio ? 2 : 0) + ((b.descuentoPorcentaje || 0) > 0 ? 1 : 0);
+        if (dB !== dA) return dB - dA;
+        return (b.descuentoPorcentaje || 0) - (a.descuentoPorcentaje || 0);
+    })[0];
+
+    if (!destacado) return;
+
+    const foto = obtenerFotoNatura(destacado, 0);
+    const nombreEsc = escaparHtmlNatura(destacado.nombre);
+    const catEsc = escaparHtmlNatura(destacado.categoria || 'Espacio Natura');
+    const base = Number(destacado.precioMinorista || destacado.precio || 0);
+    const desc = Math.max(0, Math.min(90, parseInt(destacado.descuentoPorcentaje || 0, 10) || 0));
+    const finalPrice = calcularPrecioFinalNatura(destacado);
+
+    mount.innerHTML = `
+        <button type="button" class="ba-natura-spotlight-prod" onclick="abrirDetalleNatura(${destacado.id})" aria-label="Ver destacado: ${nombreEsc}">
+            <div class="ba-spotlight-thumb">
+                <img src="${foto}" alt="${nombreEsc}" loading="eager" decoding="async" onerror="imgError(this)">
+            </div>
+            <div class="ba-spotlight-info">
+                <span class="ba-spotlight-eyebrow">DESTACADO &bull; ${catEsc}</span>
+                <span class="ba-spotlight-prod-name">${nombreEsc}</span>
+                <div class="ba-spotlight-price-row">
+                    ${desc > 0 ? `<span class="ba-spotlight-strike">$${base.toLocaleString('es-AR')}</span>` : ''}
+                    <span class="ba-spotlight-price">$${finalPrice.toLocaleString('es-AR')}</span>
+                    ${desc > 0 ? `<span class="ba-natura-off-pill">-${desc}% OFF</span>` : ''}
+                </div>
+            </div>
+        </button>`;
+}
+
+function actualizarPillsNatura() {
     const activeNorm = normalizarTextoNatura(naturaCategoriaActiva);
 
     document.querySelectorAll('#natura-cat-pills .natura-cat-pill').forEach(btn => {
@@ -158,36 +204,11 @@ function actualizarPillsYUniversosNatura() {
         btn.classList.toggle('active', isActive);
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
     });
-
-    document.querySelectorAll('#natura-universos-grid .ba-natura-universo-card').forEach(card => {
-        const univ = card.getAttribute('data-universo') || '';
-        const isActive = activeNorm !== 'todos' && normalizarTextoNatura(univ) === activeNorm;
-        card.classList.toggle('active', isActive);
-        card.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-    });
-
-    const resetBtn = document.getElementById('btn-natura-ver-todos');
-    if (resetBtn) {
-        resetBtn.classList.toggle('d-none', activeNorm === 'todos' || !activeNorm);
-    }
 }
-
-window.toggleUniversoNatura = function (categoria) {
-    const actualNorm = normalizarTextoNatura(naturaCategoriaActiva);
-    const nuevaNorm = normalizarTextoNatura(categoria);
-    naturaCategoriaActiva = (actualNorm === nuevaNorm) ? 'TODOS' : categoria;
-    actualizarPillsYUniversosNatura();
-    renderizarCatalogoNatura();
-
-    const catalogEl = document.getElementById('natura-catalogo-section');
-    if (catalogEl && window.innerWidth < 768) {
-        catalogEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-};
 
 window.filtrarCategoriaNatura = function (categoria) {
     naturaCategoriaActiva = categoria || 'TODOS';
-    actualizarPillsYUniversosNatura();
+    actualizarPillsNatura();
     renderizarCatalogoNatura();
 };
 
@@ -240,21 +261,20 @@ function renderizarCatalogoNatura() {
     if (filtrados.length === 0) {
         const hayProductosEnCatalogo = PRODUCTOS_NATURA.length > 0;
         const hayFiltros = catNorm !== 'todos' || busqNorm.length > 0;
-        const waMsg = encodeURIComponent('Hola Mi Bella Afrodita! Quisiera consultar el catálogo y encargos disponibles de Espacio Natura.');
+        const waMsg = encodeURIComponent('Hola Mi Bella Afrodita! Quisiera consultar por stock y encargos del ciclo vigente de Espacio Natura.');
 
         if (hayProductosEnCatalogo && hayFiltros) {
             grid.innerHTML = `
                 <div class="col-12">
-                    <div class="ba-natura-empty-editorial">
-                        <span class="ba-natura-empty-icon" aria-hidden="true"><i class="fas fa-magnifying-glass"></i></span>
-                        <h3 class="ba-natura-empty-title">Sin coincidencias en este filtro</h3>
-                        <p class="ba-natura-empty-desc">No encontramos productos de Espacio Natura con esa combinación. Probá ver todas las líneas o consultanos por encargos de ciclo.</p>
-                        <div class="ba-natura-empty-actions">
-                            <button type="button" class="ba-btn-natura" onclick="filtrarCategoriaNatura('TODOS'); limpiarBusquedaNatura();">
+                    <div class="ba-natura-empty-lite">
+                        <p class="ba-natura-empty-lite-title">No hay productos en esta selección</p>
+                        <p class="ba-natura-empty-lite-desc">Probá ver todas las líneas o consultanos por encargos del ciclo vigente.</p>
+                        <div class="ba-natura-empty-lite-actions">
+                            <button type="button" class="ba-btn-natura-outline" onclick="filtrarCategoriaNatura('TODOS'); limpiarBusquedaNatura();">
                                 Ver todo Espacio Natura
                             </button>
-                            <a href="https://wa.me/5492646121771?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="ba-natura-empty-link">
-                                <i class="fab fa-whatsapp me-1" aria-hidden="true"></i>Consultar encargos por WhatsApp
+                            <a href="https://wa.me/5492646121771?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="ba-btn-natura">
+                                <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>Consultar por WhatsApp
                             </a>
                         </div>
                     </div>
@@ -262,19 +282,12 @@ function renderizarCatalogoNatura() {
         } else {
             grid.innerHTML = `
                 <div class="col-12">
-                    <div class="ba-natura-empty-editorial">
-                        <span class="ba-natura-empty-icon" aria-hidden="true"><i class="fas fa-leaf"></i></span>
-                        <span class="ba-eyebrow ba-eyebrow-natura mb-1">ESPACIO NATURA &bull; CICLO ACTIVO</span>
-                        <h3 class="ba-natura-empty-title">Estamos renovando el stock de Espacio Natura</h3>
-                        <p class="ba-natura-empty-desc">
-                            Muy pronto vas a ver aquí nuestras fragancias, hidratantes, cuidado facial y cabello con entrega inmediata en San Juan. Mientras tanto, consultanos por stock del día o encargos del ciclo vigente.
-                        </p>
-                        <div class="ba-natura-empty-actions">
+                    <div class="ba-natura-empty-lite">
+                        <p class="ba-natura-empty-lite-title">Consultá el stock y encargos del ciclo vigente</p>
+                        <p class="ba-natura-empty-lite-desc">Estamos actualizando los ingresos de Espacio Natura en San Juan. Escribinos directo para conocer disponibilidad inmediata o encargar tu línea favorita.</p>
+                        <div class="ba-natura-empty-lite-actions">
                             <a href="https://wa.me/5492646121771?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="ba-btn-natura">
-                                <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>Consultar catálogo y encargos Natura por WhatsApp
-                            </a>
-                            <a href="./productos.html" class="ba-natura-empty-link">
-                                Explorar colección de Lencería <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+                                <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>Consultar stock y encargos por WhatsApp
                             </a>
                         </div>
                     </div>
@@ -295,41 +308,39 @@ function construirTarjetaNaturaHtml(prod) {
     const finalPrice = calcularPrecioFinalNatura(prod);
     const agotado = prod.stock === false;
 
-    const badgePromo = desc > 0
-        ? `<span class="badge-natura-off">${desc}% OFF</span>`
-        : (prod.destacadoInicio ? '<span class="badge-natura-dest">Destacado</span>' : '');
-
     const badgeAgotado = agotado ? '<span class="badge-natura-agotado">Sin stock</span>' : '';
 
     const bloquePrecio = desc > 0
-        ? `<div class="natura-price-wrap">
+        ? `<div class="ba-cosmetic-price-block">
                <span class="price-original-strike">$${base.toLocaleString('es-AR')}</span>
-               <span class="natura-price-final">$${finalPrice.toLocaleString('es-AR')}</span>
+               <div class="ba-cosmetic-price-row">
+                   <span class="natura-price-final">$${finalPrice.toLocaleString('es-AR')}</span>
+                   <span class="ba-natura-off-pill">-${desc}% OFF</span>
+               </div>
            </div>`
-        : `<div class="natura-price-wrap">
-               <span class="natura-price-final">$${base.toLocaleString('es-AR')}</span>
+        : `<div class="ba-cosmetic-price-block">
+               <div class="ba-cosmetic-price-row">
+                   <span class="natura-price-final">$${base.toLocaleString('es-AR')}</span>
+               </div>
            </div>`;
 
     return `
         <div class="col-6 col-md-4 col-lg-3 d-flex">
-            <article class="ba-natura-card w-100 d-flex flex-column">
-                <div class="ba-natura-card-media" onclick="abrirDetalleNatura(${prod.id})" role="button" tabindex="0" aria-label="Ver detalles de ${nombreEsc}">
+            <article class="ba-natura-card ba-cosmetic-card w-100 d-flex flex-column">
+                <div class="ba-cosmetic-media" onclick="abrirDetalleNatura(${prod.id})" role="button" tabindex="0" aria-label="Ver detalles de ${nombreEsc}">
                     <img src="${foto}" alt="${nombreEsc}" loading="lazy" decoding="async" onerror="imgError(this)">
-                    <div class="ba-natura-badges">
-                        ${badgePromo}
-                        ${badgeAgotado}
-                    </div>
+                    ${badgeAgotado ? `<div class="ba-natura-badges">${badgeAgotado}</div>` : ''}
                 </div>
-                <div class="ba-natura-card-body d-flex flex-column flex-grow-1">
-                    <span class="ba-natura-card-cat"><i class="fas fa-leaf me-1" aria-hidden="true"></i>${catEsc}</span>
-                    <h3 class="ba-natura-card-title" onclick="abrirDetalleNatura(${prod.id})">${nombreEsc}</h3>
+                <div class="ba-cosmetic-body d-flex flex-column flex-grow-1">
+                    <span class="ba-cosmetic-cat">${catEsc}</span>
+                    <h3 class="ba-cosmetic-title" onclick="abrirDetalleNatura(${prod.id})">${nombreEsc}</h3>
                     ${bloquePrecio}
                     <div class="mt-auto pt-2">
                         <button type="button"
-                                class="ba-btn-natura-card w-100"
+                                class="ba-btn-cosmetic-outline w-100"
                                 ${agotado ? 'disabled' : ''}
                                 onclick="sumarNaturaDesdeCatalogo(event, ${prod.id})">
-                            ${agotado ? 'Agotado' : '<i class="fas fa-shopping-bag me-1" aria-hidden="true"></i>Agregar a mi bolsa'}
+                            ${agotado ? 'Sin stock' : 'Agregar a mi bolsa'}
                         </button>
                     </div>
                 </div>
@@ -378,7 +389,7 @@ window.abrirDetalleNatura = function (id) {
 
     if (badgeOffEl) {
         if (desc > 0) {
-            badgeOffEl.textContent = `${desc}% OFF`;
+            badgeOffEl.textContent = `-${desc}% OFF`;
             badgeOffEl.classList.remove('d-none');
         } else {
             badgeOffEl.classList.add('d-none');
@@ -400,7 +411,7 @@ window.abrirDetalleNatura = function (id) {
             ? `<div class="d-flex align-items-baseline gap-2 flex-wrap">
                    <span class="natura-price-final fs-3">$${finalPrice.toLocaleString('es-AR')}</span>
                    <span class="price-original-strike fs-6">$${base.toLocaleString('es-AR')}</span>
-                   <span class="badge-natura-off-inline">Ahorrás $${(base - finalPrice).toLocaleString('es-AR')}</span>
+                   <span class="ba-natura-off-pill">-${desc}% OFF</span>
                </div>`
             : `<div class="natura-price-final fs-3">$${base.toLocaleString('es-AR')}</div>`;
     }
