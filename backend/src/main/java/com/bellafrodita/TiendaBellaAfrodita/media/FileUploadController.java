@@ -1,5 +1,7 @@
 package com.bellafrodita.TiendaBellaAfrodita.media;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +14,7 @@ import java.util.*;
 @RequestMapping("/api/upload")
 public class FileUploadController {
 
+    private static final Logger log = LoggerFactory.getLogger(FileUploadController.class);
     private final FileStorageService fileStorageService;
 
     public FileUploadController(FileStorageService fileStorageService) {
@@ -41,8 +44,9 @@ public class FileUploadController {
         } catch (IllegalArgumentException ex) {
             return ResponseEntity.badRequest().body(Map.of("error", ex.getMessage()));
         } catch (Exception ex) {
+            log.error("Error interno al procesar subida de imagen", ex);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "Error al procesar la imagen: " + ex.getMessage()));
+                    .body(Map.of("error", "Error interno al procesar la imagen. Intenta nuevamente."));
         }
     }
 

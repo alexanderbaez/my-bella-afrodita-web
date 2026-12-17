@@ -26,6 +26,17 @@ window.API_CHECKOUT = API_CHECKOUT;
 window.API_RESENAS = API_RESENAS;
 window.API_RESENAS_DESTACADAS = API_RESENAS_DESTACADAS;
 
+function escapeHtml(texto) {
+    if (texto == null) return '';
+    return String(texto)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+window.escapeHtml = escapeHtml;
+
 function normalizarUrlImagen(url) {
     if (!url) return IMG_FALLBACK;
     let clean = String(url).trim();
@@ -684,23 +695,26 @@ function dibujarProductos(lista) {
                </a>`
             : '';
 
+        const nombreEsc = escapeHtml(p.nombre);
+        const catEsc = escapeHtml(p.categoria || 'Colección');
+
         divCol.innerHTML = `
-            <div class="product-card-lenceria w-100 d-flex flex-column" onclick="navegarAProducto('${p.id}')" title="Ver ${p.nombre}">
+            <div class="product-card-lenceria w-100 d-flex flex-column" onclick="navegarAProducto('${p.id}')" title="Ver ${nombreEsc}">
                 <!-- Contenedor Imagen 3:4 con Dual Hover Crossfade y Talles -->
                 <div class="product-media-container position-relative is-loading">
                     ${adminBtnHtml}
                     ${badgeHtml}
                     ${stockBadgeHtml}
 
-                    <img src="${fotoPrincipal}" alt="${p.nombre}" class="img-primary" width="600" height="800" loading="lazy" decoding="async" onload="imgLoaded(this)" onerror="imgError(this)">
-                    ${fotoSecundaria ? `<img src="${fotoSecundaria}" alt="${p.nombre} dorsal" class="img-secondary" width="600" height="800" loading="lazy" decoding="async" onerror="imgError(this)">` : ''}
+                    <img src="${fotoPrincipal}" alt="${nombreEsc}" class="img-primary" width="600" height="800" loading="lazy" decoding="async" onload="imgLoaded(this)" onerror="imgError(this)">
+                    ${fotoSecundaria ? `<img src="${fotoSecundaria}" alt="${nombreEsc} dorsal" class="img-secondary" width="600" height="800" loading="lazy" decoding="async" onerror="imgError(this)">` : ''}
                     ${tallesHtml}
                 </div>
 
                 <!-- Detalles: Categoría, Título, Precios y CTA Elegir talle -->
                 <div class="product-info-wrap d-flex flex-column flex-grow-1">
-                    <div class="product-category-label">${p.categoria || 'Colección'}</div>
-                    <h3 class="product-title-luxury" title="${p.nombre}">${p.nombre}</h3>
+                    <div class="product-category-label">${catEsc}</div>
+                    <h3 class="product-title-luxury" title="${nombreEsc}">${nombreEsc}</h3>
                     <div class="product-pricing-box mt-auto">
                         <span class="price-retail-highlight">$${Number(p.precioMinorista).toLocaleString('es-AR')}</span>
                         ${wholesaleHtml}
@@ -908,20 +922,24 @@ async function cargarDestacadosInicio() {
                     ? p.variantes.filter(v => (v.stock || 0) > 0).map(v => v.talle).join(' · ')
                     : (Array.isArray(p.talles) && p.talles.length > 0 ? p.talles.join(' · ') : 'Único');
 
+                const nombreFavEsc = escapeHtml(p.nombre);
+                const catFavEsc = escapeHtml(p.categoria || 'Colección');
+                const tallesFavEsc = escapeHtml(tallesDisponibles || 'Disponibles');
+
                 const divCol = document.createElement('div');
                 divCol.className = 'col-6 col-md-3 d-flex align-items-stretch product-item-card';
                 divCol.innerHTML = `
-                    <a href="./producto.html?id=${p.id}" class="product-card-lenceria w-100 d-flex flex-column text-decoration-none" title="Ver ${p.nombre}">
+                    <a href="./producto.html?id=${encodeURIComponent(p.id)}" class="product-card-lenceria w-100 d-flex flex-column text-decoration-none" title="Ver ${nombreFavEsc}">
                         <div class="product-media-container position-relative is-loading">
                             <span class="badge-featured-subtle">Destacado</span>
-                            <img src="${fotoPrincipal}" alt="${p.nombre}" class="img-primary" width="600" height="800" loading="lazy" decoding="async" onload="imgLoaded(this)" onerror="imgError(this)">
-                            ${fotoSecundaria ? `<img src="${fotoSecundaria}" alt="${p.nombre} dorsal" class="img-secondary" width="600" height="800" loading="lazy" decoding="async" onerror="imgError(this)">` : ''}
+                            <img src="${fotoPrincipal}" alt="${nombreFavEsc}" class="img-primary" width="600" height="800" loading="lazy" decoding="async" onload="imgLoaded(this)" onerror="imgError(this)">
+                            ${fotoSecundaria ? `<img src="${fotoSecundaria}" alt="${nombreFavEsc} dorsal" class="img-secondary" width="600" height="800" loading="lazy" decoding="async" onerror="imgError(this)">` : ''}
                         </div>
                         <div class="product-info-wrap d-flex flex-column flex-grow-1">
-                            <div class="product-category-label">${p.categoria || 'Colección'}</div>
-                            <h3 class="product-title-luxury mb-1" title="${p.nombre}">${p.nombre}</h3>
+                            <div class="product-category-label">${catFavEsc}</div>
+                            <h3 class="product-title-luxury mb-1" title="${nombreFavEsc}">${nombreFavEsc}</h3>
                             <div class="product-talles-available">
-                                <span class="talles-label">Talles:</span> <strong class="talles-values">${tallesDisponibles || 'Disponibles'}</strong>
+                                <span class="talles-label">Talles:</span> <strong class="talles-values">${tallesFavEsc}</strong>
                             </div>
                             <div class="product-pricing-box mt-auto pt-1">
                                 <span class="price-retail-highlight">$${Number(p.precioMinorista).toLocaleString('es-AR')}</span>
@@ -1198,18 +1216,20 @@ window.renderizarListaCarrito = function () {
         const fotoCruda = item.imagen || (p?.imagenes && p.imagenes[0]) || '';
         const fotoItem = normalizarUrlImagen(fotoCruda);
 
+        const nombreItemEsc = escapeHtml(item.nombre);
+        const talleItemEsc = escapeHtml(item.talle);
         const badgeDetalle = esNatura
             ? '<span class="badge badge-natura-soft me-1" style="font-size: 0.6rem;">Espacio Natura</span>'
-            : (item.talle ? `<span class="badge bg-light text-dark border me-1">Talle ${item.talle}</span>` : '');
+            : (item.talle ? `<span class="badge bg-light text-dark border me-1">Talle ${talleItemEsc}</span>` : '');
 
         cartHtml += `
             <div class="drawer-cart-item">
                 <!-- Miniatura 3:4 -->
-                <img src="${fotoItem}" alt="${item.nombre}" class="drawer-item-img" width="68" height="90" loading="lazy" decoding="async" onerror="imgError(this)">
+                <img src="${fotoItem}" alt="${nombreItemEsc}" class="drawer-item-img" width="68" height="90" loading="lazy" decoding="async" onerror="imgError(this)">
 
                 <!-- Info Producto -->
                 <div class="flex-grow-1 ps-1">
-                    <div class="drawer-item-title">${item.nombre}</div>
+                    <div class="drawer-item-title">${nombreItemEsc}</div>
                     <div class="small text-muted" style="font-size: 0.7rem;">
                         ${badgeDetalle}
                         $${precioAplicado.toLocaleString('es-AR')} c/u
@@ -1974,9 +1994,11 @@ function renderizarResenasCards(lista) {
     carruselResenasTotalItems = lista.length;
 
     contenedor.innerHTML = lista.map(resena => {
-        const iniciales = obtenerIniciales(resena.nombreCliente);
+        const iniciales = escapeHtml(obtenerIniciales(resena.nombreCliente));
         const estrellasHtml = generarHtmlEstrellas(resena.estrellas);
-        const depto = resena.departamento ? `${resena.departamento}, San Juan` : 'San Juan';
+        const depto = escapeHtml(resena.departamento ? `${resena.departamento}, San Juan` : 'San Juan');
+        const comentarioEsc = escapeHtml(resena.comentario);
+        const nombreClienteEsc = escapeHtml(resena.nombreCliente);
 
         return `
             <div class="review-slide-item">
@@ -1986,14 +2008,14 @@ function renderizarResenasCards(lista) {
                             ${estrellasHtml}
                         </div>
                         <p class="testimonial-quote">
-                            "${resena.comentario}"
+                            "${comentarioEsc}"
                         </p>
                     </div>
                     <div class="testimonial-author-wrap">
                         <div class="author-identity-group d-flex align-items-center gap-2">
                             <div class="author-avatar-badge">${iniciales}</div>
                             <div class="author-info-text">
-                                <div class="author-name">${resena.nombreCliente}</div>
+                                <div class="author-name">${nombreClienteEsc}</div>
                                 <div class="author-location"><i class="fas fa-map-marker-alt me-1" style="color: var(--gold-dark, #C5A059);"></i> ${depto}</div>
                             </div>
                         </div>
@@ -2421,13 +2443,14 @@ function abrirHotspotHero(idx) {
         ? `./producto.html?id=${encodeURIComponent(prod.id)}`
         : `./productos.html?categoria=${encodeURIComponent(escena.categoriaFallback)}`;
 
+    const nombreHotspotEsc = escapeHtml(nombre);
     card.innerHTML = `
         <button type="button" class="ba-hotspot-close" onclick="cerrarHotspotHero()" aria-label="Cerrar detalle">&times;</button>
         <div class="ba-hotspot-card-body">
-            <img src="${thumb}" alt="${nombre.replace(/"/g, '&quot;')}" class="ba-hotspot-thumb" onerror="imgError(this)">
+            <img src="${thumb}" alt="${nombreHotspotEsc}" class="ba-hotspot-thumb" onerror="imgError(this)">
             <div class="ba-hotspot-meta">
                 <span class="ba-hotspot-eyebrow">Comprá el look</span>
-                <div class="ba-hotspot-title">${nombre}</div>
+                <div class="ba-hotspot-title">${nombreHotspotEsc}</div>
                 <div class="ba-hotspot-price">${precioMin}</div>
                 ${precioMayHtml}
                 <a href="${hrefDestino}" class="ba-hotspot-cta">

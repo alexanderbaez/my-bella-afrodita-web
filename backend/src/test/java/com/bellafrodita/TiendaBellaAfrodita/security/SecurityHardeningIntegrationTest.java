@@ -194,4 +194,20 @@ public class SecurityHardeningIntegrationTest {
                 "https://bellaafrodita.baezpos.com"
         ));
     }
+
+    @Test
+    @DisplayName("Cabeceras HTTP de seguridad y restricción estricta de POST /api/ordenes/**")
+    void cabecerasSeguridadYRestriccionPostOrdenes() throws Exception {
+        mockMvc.perform(get("/api/productos"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("X-Frame-Options", "DENY"))
+                .andExpect(header().string("Referrer-Policy", "strict-origin-when-cross-origin"));
+
+        // Solo POST /api/ordenes y POST /api/ordenes/checkout son públicos; subrutas arbitrarias exigen ROLE_ADMIN
+        mockMvc.perform(post("/api/ordenes/999/accion-protegida")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{}"))
+                .andExpect(status().isUnauthorized());
+    }
 }

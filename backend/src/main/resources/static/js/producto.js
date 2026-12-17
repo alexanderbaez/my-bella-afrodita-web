@@ -160,6 +160,13 @@ function renderizarPaginaProducto(p) {
         `;
     }
 
+    const esc = typeof window.escapeHtml === 'function'
+        ? window.escapeHtml
+        : (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const nombreEsc = esc(p.nombre);
+    const catEsc = esc(p.categoria || 'Lencería');
+    const descEsc = esc(p.descripcion || 'Prenda de lencería diseñada para ofrecer confort anatómico inigualable, soporte suave y realce natural con telas de textura sedosa.');
+
     mount.innerHTML = `
         <div class="product-detail-wrapper">
             <div class="product-detail-grid">
@@ -173,7 +180,7 @@ function renderizarPaginaProducto(p) {
                                 ${badgeEtiqueta}
                                 ${badgeStockOut}
                             </div>
-                            <img src="${fotos[0]}" alt="${p.nombre}" class="product-zoom-img" id="main-zoom-image" width="600" height="800" fetchpriority="high" decoding="async" onload="imgLoaded(this)" onerror="imgError(this)">
+                            <img src="${fotos[0]}" alt="${nombreEsc}" class="product-zoom-img" id="main-zoom-image" width="600" height="800" fetchpriority="high" decoding="async" onload="imgLoaded(this)" onerror="imgError(this)">
                             <div class="zoom-hint-badge">
                                 <i class="fas fa-search-plus"></i> Desliza para zoom
                             </div>
@@ -182,8 +189,8 @@ function renderizarPaginaProducto(p) {
                         <!-- b) Tira de Miniaturas Refinadas (Chips 3:4 con micro-interacciones) -->
                         <div class="product-thumbnails-strip" id="gallery-thumbs">
                             ${fotos.map((img, idx) => `
-                                <div class="product-thumb-item thumb-item ${idx === 0 ? 'active' : ''}" onclick="cambiarFotoPrincipal('${img}', this)">
-                                    <img src="${img}" alt="${p.nombre} vista ${idx + 1}" width="75" height="100" loading="lazy" decoding="async" onerror="imgError(this)">
+                                <div class="product-thumb-item thumb-item ${idx === 0 ? 'active' : ''}" onclick="cambiarFotoPrincipal('${esc(img)}', this)">
+                                    <img src="${img}" alt="${nombreEsc} vista ${idx + 1}" width="75" height="100" loading="lazy" decoding="async" onerror="imgError(this)">
                                 </div>
                             `).join('')}
                         </div>
@@ -195,14 +202,14 @@ function renderizarPaginaProducto(p) {
                     <div class="product-detail-info">
                         <!-- Header del Producto: Categoría y Botón Compartir -->
                         <div class="product-header-row">
-                            <span class="product-category-eyebrow">${p.categoria || 'Lencería'} &bull; Mi Bella Afrodita</span>
+                            <span class="product-category-eyebrow">${catEsc} &bull; Mi Bella Afrodita</span>
                             <button type="button" class="btn-share-icon" onclick="compartirFichaProducto()" title="Compartir prenda" aria-label="Compartir prenda">
                                 <i class="fas fa-share-nodes"></i>
                             </button>
                         </div>
 
                         <!-- Título de la Prenda en Cormorant Garamond -->
-                        <h1 class="product-title-detail">${p.nombre}</h1>
+                        <h1 class="product-title-detail">${nombreEsc}</h1>
 
                         <!-- Precios: Minorista Destacado + Píldora Mayorista de Lujo -->
                         <div class="product-pricing-box-clean">
@@ -280,7 +287,7 @@ function renderizarPaginaProducto(p) {
                                 </h2>
                                 <div id="collapseDesc" class="accordion-collapse collapse show" data-bs-parent="#accordionDetalles">
                                     <div class="accordion-body">
-                                        ${p.descripcion || 'Prenda de lencería diseñada para ofrecer confort anatómico inigualable, soporte suave y realce natural con telas de textura sedosa.'}
+                                        ${descEsc}
                                     </div>
                                 </div>
                             </div>
@@ -571,17 +578,24 @@ async function cargarProductosRelacionados() {
                 ? `<span class="price-wholesale-subtle">x3 $${Number(p.precioMayorista).toLocaleString('es-AR')}</span>`
                 : '';
 
+            const escCross = typeof window.escapeHtml === 'function'
+                ? window.escapeHtml
+                : (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            const nombreCrossEsc = escCross(p.nombre);
+            const catCrossEsc = escCross(p.categoria || 'Colección');
+            const etiqCrossEsc = p.etiqueta ? escCross(p.etiqueta) : '';
+
             return `
                 <div class="col-6 col-md-3 d-flex align-items-stretch product-item-card">
-                    <div class="product-card-lenceria w-100" onclick="window.location.href='./producto.html?id=${p.id}'" title="Ver ${p.nombre}">
+                    <div class="product-card-lenceria w-100" onclick="window.location.href='./producto.html?id=${encodeURIComponent(p.id)}'" title="Ver ${nombreCrossEsc}">
                         <div class="product-media-container position-relative is-loading">
-                            ${p.etiqueta ? `<span class="badge-luxury-tag">${p.etiqueta}</span>` : ''}
-                            <img src="${foto1}" alt="${p.nombre}" class="img-primary" width="600" height="800" loading="lazy" decoding="async" onload="imgLoaded(this)" onerror="imgError(this)">
-                            ${foto2 ? `<img src="${foto2}" alt="${p.nombre} dorso" class="img-secondary" width="600" height="800" loading="lazy" decoding="async" onerror="imgError(this)">` : ''}
+                            ${etiqCrossEsc ? `<span class="badge-luxury-tag">${etiqCrossEsc}</span>` : ''}
+                            <img src="${foto1}" alt="${nombreCrossEsc}" class="img-primary" width="600" height="800" loading="lazy" decoding="async" onload="imgLoaded(this)" onerror="imgError(this)">
+                            ${foto2 ? `<img src="${foto2}" alt="${nombreCrossEsc} dorso" class="img-secondary" width="600" height="800" loading="lazy" decoding="async" onerror="imgError(this)">` : ''}
                         </div>
                         <div class="product-info-wrap">
-                            <div class="product-category-label">${p.categoria || 'Colección'}</div>
-                            <h3 class="product-title-luxury" title="${p.nombre}">${p.nombre}</h3>
+                            <div class="product-category-label">${catCrossEsc}</div>
+                            <h3 class="product-title-luxury" title="${nombreCrossEsc}">${nombreCrossEsc}</h3>
                             <div class="product-pricing-box">
                                 <span class="price-retail-highlight">$${Number(p.precioMinorista || 0).toLocaleString('es-AR')}</span>
                                 ${wholesaleHtml}

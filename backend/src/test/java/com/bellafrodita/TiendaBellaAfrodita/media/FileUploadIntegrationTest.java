@@ -132,4 +132,17 @@ public class FileUploadIntegrationTest {
             Assertions.assertTrue(Files.exists(fileStorageService.getFileStorageLocation().resolve(fname)));
         }
     }
+
+    @Test
+    @DisplayName("Seguridad: Archivo con extensión .jpg pero MIME falsificado (text/html) es rechazado con 400")
+    @WithMockUser(username = "admin@bellafrodita.com", roles = {"ADMIN"})
+    public void testUploadMimeSpoofingRechazado() throws Exception {
+        MockMultipartFile spoofed = new MockMultipartFile(
+                "file", "falsa_imagen.jpg", "text/html", "<script>alert(1)</script>".getBytes()
+        );
+
+        mockMvc.perform(multipart("/api/upload").file(spoofed))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error", containsString("MIME")));
+    }
 }

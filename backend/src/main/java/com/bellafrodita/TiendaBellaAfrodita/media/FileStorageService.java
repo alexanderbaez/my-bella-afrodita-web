@@ -25,6 +25,8 @@ public class FileStorageService {
     private Path fileStorageLocation;
 
     private static final List<String> ALLOWED_EXTENSIONS = List.of(".jpg", ".jpeg", ".png", ".webp");
+    private static final List<String> ALLOWED_CONTENT_TYPES = List.of("image/jpeg", "image/jpg", "image/png", "image/webp");
+    private static final long MAX_FILE_SIZE_BYTES = 15L * 1024 * 1024;
 
     @PostConstruct
     public void init() {
@@ -48,7 +50,18 @@ public class FileStorageService {
             throw new IllegalArgumentException("El archivo subido se encuentra vacío.");
         }
 
-        String originalFilename = StringUtils.cleanPath(Objects.requireNonNull(file.getOriginalFilename()));
+        if (file.getSize() > MAX_FILE_SIZE_BYTES) {
+            throw new IllegalArgumentException("El archivo supera el tamaño máximo permitido de 15 MB.");
+        }
+
+        String rawFilename = file.getOriginalFilename();
+        if (rawFilename == null || rawFilename.isBlank()) {
+            throw new IllegalArgumentException("El nombre del archivo es obligatorio.");
+        }
+        String originalFilename = StringUtils.cleanPath(rawFilename);
+        if (originalFilename.contains("..")) {
+            throw new IllegalArgumentException("Nombre de archivo inválido.");
+        }
 
         // Validación de extensión segura
         String extension = "";
@@ -59,6 +72,12 @@ public class FileStorageService {
 
         if (!ALLOWED_EXTENSIONS.contains(extension)) {
             throw new IllegalArgumentException("Extensión de archivo '" + extension + "' no admitida. Extensiones permitidas: " + ALLOWED_EXTENSIONS);
+        }
+
+        // Validación de tipo MIME real declarado
+        String contentType = file.getContentType();
+        if (contentType == null || !ALLOWED_CONTENT_TYPES.contains(contentType.toLowerCase())) {
+            throw new IllegalArgumentException("Tipo MIME '" + contentType + "' no admitido. Solo se permiten imágenes JPG, PNG o WebP.");
         }
 
         // Generar nombre único con UUID para evitar colisiones
